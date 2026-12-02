@@ -158,7 +158,7 @@ function paginaRegali() {
   const voci = REGALI.map(r => {
     const url = linkDi(r);
     const testo = `🎁 Idea regalo: «${r.n}» (${r.p}) — ${r.d}\n\nSi regala online in un minuto, il voucher arriva subito:`;
-    return `<article class="regalo">
+    return `<article class="regalo" id="regalo-${r.id}">
   <img src="cartoline/regalo-${r.id}.png" alt="Cartolina: ${esc(r.n)}" loading="lazy" width="1080" height="1080">
   <div class="corpo">
     <div class="nome">${esc(r.n)} <span class="prezzo">${esc(r.p)}</span></div>
@@ -188,7 +188,7 @@ function paginaRegali() {
     h1 { font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 600; }
     .intro { color: #5C6B64; font-size: 15px; line-height: 1.5; margin-top: 8px; }
     .intro strong { color: #2F5D51; }
-    .regalo { background: #fff; border: 1px solid #DDE0D2; border-radius: 16px; overflow: hidden; margin-top: 22px; box-shadow: 0 2px 10px rgba(34,48,43,0.07); }
+    .regalo { scroll-margin-top: 16px; background: #fff; border: 1px solid #DDE0D2; border-radius: 16px; overflow: hidden; margin-top: 22px; box-shadow: 0 2px 10px rgba(34,48,43,0.07); }
     .regalo img { display: block; width: 100%; height: auto; }
     .corpo { padding: 16px; }
     .nome { font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; }

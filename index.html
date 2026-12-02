@@ -810,6 +810,7 @@
       <h2>🎁 Il regalo che si sente addosso</h2>
       <p>Paghi online con carta, ricevi <strong>subito il voucher</strong> da stampare o inviare su WhatsApp. Chi lo riceve prenota quando vuole. Tocca un regalo per i dettagli.</p>
       <div id="gifts-list" style="margin-top:8px"></div>
+      <div style="text-align:center; margin-top:14px"><a class="text-btn" href="condividi/regali.html" target="_blank" rel="noopener">🖼 Tutte le cartoline dei regali, pronte per i social →</a></div>
     </div>
   </section>
 
@@ -2984,6 +2985,7 @@
       gHtml += accItem(g.n, g.p,
         '<p>' + g.d + '</p>' +
         '<div style="margin-top:12px">' + giftBtn(g) + '</div>' +
+        '<div style="text-align:center; margin-top:8px"><a class="text-btn" href="condividi/regali.html#regalo-' + g.id + '" target="_blank" rel="noopener">🖼 La cartolina di questo regalo, da pubblicare →</a></div>' +
         '<div class="share-bar sb-sm" data-giftshare="' + i + '"></div>',
         'data-regalo="' + g.id + '"');
     });
