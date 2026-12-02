@@ -20,7 +20,7 @@
     .intro h1 { font-family: 'Fraunces', Georgia, serif; font-size: 30px; font-weight: 700; margin-top: 6px; color: var(--brand); }
     .intro p { font-size: 15px; color: var(--muted); margin-top: 8px; max-width: 54ch; margin-inline: auto; }
     .packs { display: grid; gap: 16px; }
-    .pack { background: var(--surface); border: 2px solid var(--brand); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 30px rgba(34, 48, 43, .12); }
+    .pack { scroll-margin-top: 16px; background: var(--surface); border: 2px solid var(--brand); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 30px rgba(34, 48, 43, .12); }
     .pack.top { border-color: var(--accent); }
     .p-head { background: var(--brand); color: var(--brand-ink); padding: 18px 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
     .pack.top .p-head { background: var(--accent); color: var(--accent-ink); }
@@ -71,7 +71,7 @@
     <div class="packs">
 
       <!-- 1 · Primo passo -->
-      <div class="pack">
+      <div class="pack" id="primo-passo">
         <div class="p-head">
           <div><div class="small">Voucher 1 · per cominciare</div><h2>Primo passo</h2></div>
           <div class="p-price"><div class="now">269 €</div><div class="was">anziché 370 €</div></div>
@@ -96,7 +96,7 @@
       </div>
 
       <!-- 2 · Percorso -->
-      <div class="pack">
+      <div class="pack" id="percorso">
         <div class="p-head">
           <div><div class="small">Voucher 2 · il più scelto</div><h2>Percorso</h2></div>
           <div class="p-price"><div class="now">549 €</div><div class="was">anziché 730 €</div></div>
@@ -123,7 +123,7 @@
       </div>
 
       <!-- 3 · Completo -->
-      <div class="pack top">
+      <div class="pack top" id="percorso-completo">
         <div class="p-head">
           <div><div class="small">Voucher 3 · il regalo grande</div><h2>Percorso completo</h2></div>
           <div class="p-price"><div class="now">999 €</div><div class="was">anziché 1.540 €</div></div>
@@ -165,7 +165,7 @@
       <p>Il voucher vale 6 mesi dalla data di emissione e non è convertibile in denaro. Le sedute con Morena si svolgono nella sala accanto allo studio, Via Capilupi 21, Modena. Il percorso parte sempre dalla valutazione con Davide: è lì che si decide il ritmo giusto per la persona.</p>
     </div>
 
-    <p class="foot">Kinesiologia Studio · Dott. Davide Scuderi e Dott.ssa Morena Anastasi · <a href="index.html">torna al sito</a></p>
+    <p class="foot">Kinesiologia Studio · Dott. Davide Scuderi e Dott.ssa Morena Anastasi · <a href="index.html">torna al sito</a> · <a href="condividi/regali.html">cartoline per i social</a></p>
   </div>
 </body>
 </html>
