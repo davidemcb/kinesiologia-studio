@@ -2,41 +2,11 @@
 // Prenota (index.html, GIFTS). Se cambia un regalo, va cambiato in tutti e
 // due i posti e poi rigenerate le cartoline: node scripts/genera-cartoline-regali.mjs
 // L'id e' quello che finisce nel link: ?vai=regalo-<id>
-// Si possono rigenerare solo alcune cartoline: node scripts/genera-cartoline-regali.mjs natale-percorso ...
+// Si possono rigenerare solo alcune cartoline: node scripts/genera-cartoline-regali.mjs kit-rinascita ...
 
 export const SITE = 'https://davidemcb.github.io/kinesiologia-studio/';
 
-// I tre percorsi di Natale di Che Postura! (natale.html): si regalano scrivendo
-// a Davide, non con il pagamento online, e il link della cartolina porta alla
-// pagina di Natale. "era" e' il prezzo pieno, barrato sulla cartolina.
 export const REGALI = [
-  {
-    id: 'natale-primo-passo',
-    n: 'Primo passo',
-    p: '269 €',
-    era: '370 €',
-    d: 'Valutazione posturale completa con trattamento con Davide e 3 sedute di movimento con Morena. Per chi si trascina un fastidio e non ha mai capito da dove viene.',
-    natale: true,
-    pagina: 'natale.html#primo-passo'
-  },
-  {
-    id: 'natale-percorso',
-    n: 'Percorso',
-    p: '549 €',
-    era: '730 €',
-    d: '2 trattamenti con Davide, 5 sedute di movimento con Morena, scheda degli esercizi e app con i consigli quotidiani. Per chi vuole risolvere, non solo capire.',
-    natale: true,
-    pagina: 'natale.html#percorso'
-  },
-  {
-    id: 'natale-percorso-completo',
-    n: 'Percorso completo',
-    p: '999 €',
-    era: '1.540 €',
-    d: '4 trattamenti con Davide + 1 in omaggio, 10 sedute con Morena + 1 in omaggio, scheda, app e rivalutazione a tre mesi. Per chi ha un problema di vecchia data.',
-    natale: true,
-    pagina: 'natale.html#percorso-completo'
-  },
   {
     id: 'mezzora-per-te',
     n: 'Mezz’ora per te',

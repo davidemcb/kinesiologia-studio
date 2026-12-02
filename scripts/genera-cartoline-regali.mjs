@@ -13,8 +13,8 @@
 // index.html, GIFTS): node scripts/genera-cartoline-regali.mjs
 // Con uno o piu' id dopo il comando rifa' solo quelle cartoline (la pagina
 // regali.html viene comunque riscritta tutta).
-// I regali di Natale di Che Postura! (natale: true in regali.mjs) hanno la
-// cartolina con i due nomi, il prezzo pieno barrato e il link alla pagina di Natale.
+// Un regalo con natale: true (e era: prezzo pieno, pagina: dove porta il link)
+// esce con i due nomi e il prezzo barrato; oggi i percorsi di Natale vivono sul sito Che Postura!.
 // Servono Playwright (con Chromium) e il pacchetto qrcode; se qrcode non e'
 // installato accanto al progetto si puo' indicare dove sta con
 // QRCODE_DIR=/cartella/con/node_modules
@@ -233,7 +233,7 @@ function paginaRegali() {
 <body>
 <div class="wrap">
   <h1>Cartoline dei regali</h1>
-  <p class="intro">Una cartolina per ogni idea regalo, pronta per Instagram, Facebook o WhatsApp. <strong>Nel post metti il link del regalo</strong> (o nella bio): chi lo tocca entra nell’app direttamente su quel regalo, con il tasto per regalarlo online. Sulla cartolina c’è anche il QR, per le storie e per chi la vede stampata. <strong>I tre regali di Natale di Che Postura!</strong> portano invece alla <a href="../natale.html">pagina di Natale</a>, con Davide e Morena.</p>
+  <p class="intro">Una cartolina per ogni idea regalo, pronta per Instagram, Facebook o WhatsApp. <strong>Nel post metti il link del regalo</strong> (o nella bio): chi lo tocca entra nell’app direttamente su quel regalo, con il tasto per regalarlo online. Sulla cartolina c’è anche il QR, per le storie e per chi la vede stampata. I tre percorsi di Natale di Che Postura! hanno le loro cartoline sul <a href="https://davidemcb.github.io/che-postura/regali/cartoline.html">sito Che Postura!</a>.</p>
 ${voci}
   <p class="nota">Per cambiare un regalo o una cartolina: scripts/regali.mjs e poi <code>node scripts/genera-cartoline-regali.mjs</code>.</p>
 </div>
