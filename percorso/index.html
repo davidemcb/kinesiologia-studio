@@ -133,7 +133,11 @@ td:first-child small{display:block;font-weight:400;color:var(--testo-tenue)}
   .griglia,.prezzi{gap:18px}
   .card{padding:18px 22px;border-radius:14px}.card h3{font-size:19px;margin-bottom:8px}.card h3.display{font-size:28px}
   .card li,.card p{font-size:14px;margin:3px 0}
-  table{display:table;min-width:0;font-size:13.5px}th{padding:9px 14px}td{padding:9px 14px}td:first-child{white-space:nowrap}
+  table{display:table;font-size:13.5px}thead{display:table-header-group}tbody{display:table-row-group}
+  tr{display:table-row;background:none;border:0;padding:0;margin:0;border-radius:0}
+  th{padding:9px 14px}td{display:table-cell;padding:9px 14px;border-bottom:1px solid var(--crema-bordo);font-size:13.5px}
+  tr:nth-child(even) td{background:rgba(226,220,203,.35)!important}.scuro tr:nth-child(even) td{background:rgba(255,255,255,.04)!important}
+  td:first-child{white-space:nowrap;font-size:13.5px;padding-bottom:9px}td:not(:first-child)::before{content:none}
   .nota{font-size:14px;margin-top:14px}.avviso{font-size:14px;padding:12px 18px;margin-top:14px}
   .prezzo{padding:24px 26px}.prezzo .valore{font-size:68px;margin-bottom:10px}.prezzo .valore small{font-size:14px}.prezzo p{font-size:14px}
   .contatti ul{font-size:16px}.persona .nome{font-size:19px}.persona .riga{font-size:14px}
