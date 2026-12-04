@@ -116,12 +116,8 @@
     .b-firma { text-align: center; margin-top: 10px; font-size: 14px; color: var(--muto); }
     .b-firma strong { font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 600; color: var(--verde-scuro); display: block; margin-top: 2px; }
 
-    .b-codice {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: #E8EFE9; border-radius: 12px; padding: 12px 16px; margin: 22px 0 16px;
-    }
-    .b-codice .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde-scuro); }
-    .b-codice .cod { font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 700; color: var(--verde-scuro); letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+    .b-come { margin-top: 22px; border-top: 1px dashed var(--linea); padding-top: 16px; }
+    .b-come a { color: var(--verde-scuro); font-weight: 700; text-decoration: underline; text-decoration-color: var(--oro); text-underline-offset: 3px; }
     .b-come { font-size: 13.5px; color: var(--muto); line-height: 1.6; }
     .b-come strong { color: var(--inchiostro); }
     .b-fine { font-size: 11px; color: #8B968F; margin-top: 12px; line-height: 1.5; }
@@ -194,7 +190,7 @@
       .intro, .actions, .hint, .editor { display: none !important; }
       .buono { box-shadow: none; border: 1px solid #999; border-radius: 12px; break-inside: avoid; }
       .b-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .b-cosa, .b-codice, .b-timbro { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .b-cosa, .b-timbro { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -236,7 +232,7 @@
       </div>
       <div class="f">
         <label for="e-msg">Due righe personali</label>
-        <textarea id="e-msg" placeholder="es. Grazie per la fiducia di quest'anno: questo è un piccolo pensiero per te. Ti aspetto in studio."></textarea>
+        <textarea id="e-msg" placeholder="es. Un piccolo pensiero per te. Ti aspetto in studio.">Un piccolo pensiero per te. Ti aspetto in studio.</textarea>
       </div>
       <div class="due">
         <div class="f">
@@ -285,13 +281,9 @@
         <p class="b-msg" id="b-msg" hidden></p>
         <div class="b-firma">Con affetto,<strong id="b-da">Davide</strong></div>
 
-        <div class="b-codice">
-          <span class="lbl">Codice</span>
-          <span class="cod" id="b-cod">—</span>
-        </div>
         <p class="b-come">
-          <strong>Come si usa:</strong> prenota su <strong>calendly.com/infokinesiologia</strong>
-          oppure scrivi al <strong>348&nbsp;151&nbsp;4382</strong>, e mostra questo buono quando arrivi in studio.
+          <strong>Come si usa:</strong> prenota su <a href="https://calendly.com/infokinesiologia/consulenza" target="_blank" rel="noopener">calendly.com/infokinesiologia</a>
+          oppure scrivi al <a href="https://wa.me/393481514382">348&nbsp;151&nbsp;4382</a>, e mostra questo buono quando arrivi in studio.
         </p>
         <p class="b-fine" id="b-fine"></p>
       </div>
@@ -306,7 +298,7 @@
       <a class="btn btn-accent" id="a-wa" href="#" target="_blank" rel="noopener">Invia il buono su WhatsApp</a>
       <button class="btn btn-ghost" id="a-copia" type="button">Copia il link del buono</button>
       <button class="btn btn-primary" type="button" onclick="window.print()">Stampa o salva in PDF</button>
-      <p class="hint">Il link apre il buono già compilato, con il nome e il tuo messaggio. Segnati il codice: te lo mostrano in studio.</p>
+      <p class="hint">Il link apre il buono già compilato, con il nome e il tuo messaggio.</p>
     </div>
 
     <!-- azioni del paziente -->
@@ -333,26 +325,21 @@
       var TEL = '393481514382';
 
       var q = new URLSearchParams(location.search);
-      var paziente = q.has('c'); // ha aperto il link del buono: non si compila, si legge
+      var paziente = q.has('e'); // ha aperto il link del buono: non si compila, si legge
 
       // stato del buono: dal link se c'è, altrimenti dalla compilazione
       var S = {
         nome: q.get('a') || '',
         tipo: TIPI[q.get('t')] ? q.get('t') : 'm',
         altro: q.get('x') || '',
-        msg: q.get('m') || '',
+        msg: q.has('m') ? q.get('m') : 'Un piccolo pensiero per te. Ti aspetto in studio.',
         da: q.get('da') || 'Davide',
         mesi: parseInt(q.get('v'), 10) || 6,
-        cod: q.get('c') || '',
         em: q.get('e') || '' // data di emissione AAMMGG
       };
-      if (!S.cod) {
+      if (!/^\d{6}$/.test(S.em)) {
         var d = new Date();
-        var stamp = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate());
-        var alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', rand = '';
-        for (var i = 0; i < 4; i++) rand += alphabet[Math.floor(Math.random() * alphabet.length)];
-        S.cod = 'OM-' + stamp + '-' + rand;
-        S.em = stamp;
+        S.em = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate());
       }
 
       function emissione() {
@@ -366,10 +353,9 @@
         if (S.nome) p.set('a', S.nome);
         p.set('t', S.tipo);
         if (S.tipo === 'x' && S.altro) p.set('x', S.altro);
-        if (S.msg) p.set('m', S.msg);
+        p.set('m', S.msg);
         if (S.da && S.da !== 'Davide') p.set('da', S.da);
         if (S.mesi !== 6) p.set('v', S.mesi);
-        p.set('c', S.cod);
         p.set('e', S.em);
         return location.origin + location.pathname + '?' + p.toString();
       }
@@ -386,9 +372,8 @@
         $('b-msg').textContent = S.msg;
         $('b-msg').hidden = !S.msg;
         $('b-da').textContent = S.da || 'Davide';
-        $('b-cod').textContent = S.cod;
         var em = emissione(), sc = new Date(em.getFullYear(), em.getMonth() + S.mesi, em.getDate());
-        $('b-fine').textContent = 'Buono emesso il ' + fmt(em) + ' · valido fino al ' + fmt(sc) + ' · personale, non cedibile e non convertibile in denaro. Un buono per persona.';
+        $('b-fine').textContent = 'Buono emesso il ' + fmt(em) + ' · valido fino al ' + fmt(sc) + ' · personale, non cedibile e non convertibile in denaro.';
         document.title = (S.nome ? 'Un regalo per ' + S.nome : 'Buono omaggio') + ' — Kinesiologia Studio';
 
         if (!paziente) {
@@ -397,7 +382,7 @@
             'Ho pensato a te: ti regalo ' + cosa + ' in studio, in omaggio.' +
             (S.msg ? '\n\n' + S.msg : '') +
             '\n\nQuesto è il tuo buono: ' + linkBuono() +
-            '\n\nPrenota quando vuoi su ' + CALENDLY + ' e mostramelo quando arrivi.' +
+            '\n\nPrenota quando vuoi, direttamente da qui: ' + CALENDLY + '\nE mostrami il buono quando arrivi.' +
             '\n📍 Via Capilupi 21, Modena\n\nA presto, ' + (S.da || 'Davide');
           $('a-wa').href = 'https://wa.me/?text=' + encodeURIComponent(testo);
         }
@@ -410,7 +395,7 @@
         $('intro-paziente').hidden = false;
         $('az-paziente').hidden = false;
         var saluto = (S.nome ? 'Ciao ' + (S.da || 'Davide') + ', sono ' + S.nome + '. ' : 'Ciao, ') +
-          'ho ricevuto il buono omaggio ' + S.cod + ': quando potrei venire in studio?';
+          'ho ricevuto il tuo buono omaggio: quando potrei venire in studio?';
         $('a-scrivi').href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(saluto);
         render();
         return;
