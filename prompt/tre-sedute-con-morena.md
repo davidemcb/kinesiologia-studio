@@ -30,12 +30,12 @@ COSTO DI TRASFERTA: [0 € | 10 € a seduta | …]
 PAGAMENTO: [seduta per seduta o in un'unica soluzione]
 
 DOVE SI FANNO LE SEDUTE (una o più opzioni, in ordine di preferenza; se vuoto: Morena's Gym):
-  - [Morena's Gym, lo studio di Morena a casa sua, indirizzo o zona: …]
+  - [Morena's Gym, lo studio di Morena a casa sua; indirizzo o zona li scrive Morena: …]
   - [a casa del cliente, indirizzo o zona: …]
   - [studio di Davide, Via Capilupi 21, Modena]
   - [palestra: nome, indirizzo, quota di iscrizione …]
 
-ATTREZZI DISPONIBILI NEL LUOGO SCELTO: [Morena's Gym: tappetino, elastici, bastone, rullo, palla, … (completare) | a casa del cliente: solo corpo libero + i piccoli attrezzi che porta Morena | studio di Davide: lettino, bastone, elastici, palla, rullo | palestra: sala attrezzi completa, manubri e kettlebell]
+ATTREZZI DISPONIBILI NEL LUOGO SCELTO (li scrive Morena): [Morena's Gym: … | a casa del cliente: solo corpo libero + i piccoli attrezzi che porta Morena | studio di Davide: lettino, bastone, elastici, palla, rullo | palestra: sala attrezzi completa, manubri e kettlebell]
 
 DURATA SEDUTA: [60 minuti]
 FREQUENZA: [una a settimana]
@@ -43,7 +43,7 @@ FREQUENZA: [una a settimana]
 NOTE DI MORENA O DAVIDE (facoltative, hanno la precedenza sul questionario): [es. "evitare flessioni del tronco", "ha già un lettino a casa", "vuole lavorare anche sul piede"…]
 ```
 
-Se un parametro è lasciato tra parentesi quadre o vuoto, usa il valore scritto come esempio. Non inventare mai un prezzo, un indirizzo o un attrezzo che non è nei parametri.
+Se un parametro è lasciato tra parentesi quadre o vuoto, usa il valore scritto come esempio. Non inventare mai un prezzo, un indirizzo o un attrezzo che non è nei parametri. Se per il Morena's Gym mancano indirizzo o attrezzi: non scrivere un indirizzo ("Morena ti manda l'indirizzo su WhatsApp") e parla di attrezzi in modo generico ("i piccoli attrezzi del Morena's Gym"), senza nominarne di specifici.
 
 ## Come ragionare prima di scrivere
 
