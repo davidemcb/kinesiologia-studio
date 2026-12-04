@@ -3,7 +3,7 @@ try {
   importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
 } catch (e) {}
 
-var CACHE = 'ks-v57';
+var CACHE = 'ks-v58';
 var ASSETS = [
   './',
   './index.html',
@@ -35,6 +35,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; // fonts, Calendly: rete diretta
   if (url.pathname.indexOf('/chepostura/') !== -1) return; // Che Postura, area riservata: sempre dalla rete, mai dalla cache
+  if (url.pathname.indexOf('/percorso/') !== -1) return; // Percorso del cliente: i piani cambiano, sempre dalla rete
 
   if (e.request.mode === 'navigate') {
     // network-first: l'app si aggiorna appena pubblichiamo, offline usa la cache

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Il tuo percorso — Che Postura!</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#244A3E; --verde-card:#2F5A4C; --verde-scuro:#1C3A31;
+  --crema:#F7F4EC; --crema-card:#EFEBE0; --crema-bordo:#E2DCCB;
+  --arancio:#E9A45E; --ruggine:#A24A22;
+  --testo:#2A2A25; --testo-tenue:#4E554F; --chiaro:#F7F4EC; --chiaro-tenue:#D3D8CF;
+  --font-display:"Fraunces",Georgia,serif; --font-body:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-body);color:var(--testo);background:var(--crema);line-height:1.5;-webkit-font-smoothing:antialiased}
+.slide{min-height:100vh;display:flex;flex-direction:column;padding:72px 80px 56px;position:relative}
+.slide.scuro{background:var(--verde);color:var(--chiaro)}
+.slide.chiaro{background:var(--crema);color:var(--testo)}
+.corpo{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1440px;width:100%;margin:0 auto}
+.eyebrow{font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
+.chiaro .eyebrow{color:var(--ruggine)}
+.scuro .eyebrow{color:var(--arancio)}
+h1,h2{font-family:var(--font-display);font-variation-settings:"opsz" 144;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0 0 28px}
+h1{font-size:clamp(44px,7vw,112px);margin-bottom:24px}
+h2{font-size:clamp(32px,4.2vw,64px)}
+.chiaro h1,.chiaro h2{color:var(--verde)}
+.sottotitolo{font-family:var(--font-display);font-variation-settings:"opsz" 60;font-weight:600;font-size:clamp(22px,2.6vw,36px);line-height:1.2;margin:0 0 24px}
+.intro{font-size:clamp(17px,1.5vw,22px);max-width:1000px;margin:0;color:inherit}
+.scuro .intro{color:var(--chiaro-tenue)}
+.pie{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:36px auto 0;max-width:1440px;width:100%;font-size:15px;opacity:.85}
+.scuro .pie{color:var(--chiaro-tenue)}
+.pie .num{font-variant-numeric:tabular-nums}
+.bollino{position:absolute;top:64px;right:80px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.bollino .omino{width:72px;height:72px}
+.bollino .pill{background:var(--arancio);color:var(--verde);font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.15;text-align:center;padding:14px 18px;border-radius:22px;min-width:120px}
+.griglia{display:grid;gap:24px}
+.griglia.c2{grid-template-columns:repeat(2,1fr)}
+.griglia.c3{grid-template-columns:repeat(3,1fr)}
+.card{border-radius:18px;padding:28px 32px}
+.chiaro .card{background:var(--crema-card);border:1px solid var(--crema-bordo)}
+.scuro .card{background:var(--verde-card)}
+.card h3{margin:0 0 14px;font-size:clamp(20px,1.6vw,26px);font-weight:700;line-height:1.2}
+.chiaro .card h3{color:var(--verde)}
+.scuro .card h3{color:var(--chiaro)}
+.card h3.display{font-family:var(--font-display);font-variation-settings:"opsz" 60;font-size:clamp(26px,2.4vw,40px);color:var(--arancio)}
+.card ul{margin:0;padding-left:22px}
+.card li{margin:6px 0;font-size:clamp(15px,1.25vw,19px)}
+.chiaro .card li{color:var(--testo-tenue)}
+.scuro .card li{color:var(--chiaro-tenue)}
+.card p{margin:0;font-size:clamp(15px,1.25vw,19px)}
+.scuro .card p{color:var(--chiaro-tenue)}
+.card .accento{margin-top:14px;font-weight:500}
+.chiaro .card .accento{color:var(--ruggine)}
+.scuro .card .accento{color:var(--arancio)}
+table{width:100%;border-collapse:collapse;font-size:clamp(14px,1.15vw,18px)}
+th{background:var(--verde);color:var(--chiaro);text-align:left;font-weight:600;padding:14px 18px}
+th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td{padding:14px 18px;vertical-align:top;border-bottom:1px solid var(--crema-bordo);color:var(--testo-tenue)}
+tr:nth-child(even) td{background:rgba(226,220,203,.35)}
+td:first-child{font-weight:600;color:var(--verde);white-space:nowrap}
+td:first-child small{display:block;font-weight:400;color:var(--testo-tenue)}
+.scuro table th{background:var(--verde-scuro)}
+.scuro td{color:var(--chiaro-tenue);border-color:rgba(255,255,255,.12)}
+.scuro tr:nth-child(even) td{background:rgba(255,255,255,.04)}
+.scuro td:first-child{color:var(--chiaro)}
+.nota{margin:22px 0 0;font-size:clamp(15px,1.2vw,19px);color:var(--testo-tenue);max-width:1200px}
+.scuro .nota{color:var(--chiaro-tenue)}
+.avviso{margin:24px 0 0;padding:20px 26px;border-left:5px solid var(--arancio);border-radius:12px;font-size:clamp(15px,1.2vw,19px)}
+.chiaro .avviso{background:#E8E3D4;color:var(--testo)}
+.scuro .avviso{background:var(--verde-card);color:var(--chiaro)}
+.avviso strong{font-weight:700}
+.prezzi{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prezzo{border-radius:18px;padding:34px 36px;background:var(--verde-card)}
+.prezzo.evidenza{background:var(--crema);color:var(--testo)}
+.prezzo .eti{font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--arancio);margin:0 0 14px}
+.prezzo.evidenza .eti{color:var(--ruggine)}
+.prezzo .valore{font-family:var(--font-display);font-variation-settings:"opsz" 144;font-weight:700;font-size:clamp(44px,5.5vw,92px);line-height:1;margin:0 0 16px;color:var(--chiaro)}
+.prezzo.evidenza .valore{color:var(--verde)}
+.prezzo .valore small{display:block;font-family:var(--font-body);font-weight:500;font-size:clamp(14px,1.2vw,18px);opacity:.85;margin-top:8px}
+.prezzo p{margin:0;font-size:clamp(15px,1.25vw,19px);color:var(--chiaro-tenue)}
+.prezzo.evidenza p{color:var(--testo-tenue)}
+.contatti{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center}
+.contatti ul{margin:0 0 28px;padding-left:22px;font-size:clamp(16px,1.3vw,20px);color:var(--chiaro-tenue)}
+.contatti li{margin:6px 0}
+.persone{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.persona{border-left:4px solid var(--arancio);padding-left:18px}
+.persona .ruolo{font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--arancio);margin:0 0 6px}
+.persona .nome{font-weight:700;font-size:clamp(18px,1.5vw,24px);margin:0 0 4px;color:var(--chiaro)}
+.persona .riga{margin:0;color:var(--chiaro-tenue);font-size:clamp(15px,1.25vw,19px)}
+.qr{background:var(--crema);color:var(--testo);border-radius:22px;padding:28px;text-align:center;max-width:380px;margin-left:auto}
+.qr img{width:100%;max-width:280px;height:auto;display:block;margin:0 auto 14px;border-radius:8px}
+.qr .t{font-weight:700;color:var(--verde);margin:0 0 6px;font-size:18px}
+.qr .l{margin:0;color:var(--testo-tenue);word-break:break-all;font-size:15px}
+.qr a{color:inherit;text-decoration:none}
+.barra{position:fixed;right:18px;bottom:18px;display:flex;gap:10px;z-index:9}
+.barra button{font:inherit;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;border:0;cursor:pointer;background:var(--verde);color:var(--chiaro);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.errore{padding:80px 24px;text-align:center;font-size:18px;max-width:640px;margin:0 auto}
+.errore code{background:var(--crema-card);padding:2px 6px;border-radius:6px}
+@media (max-width:1000px){
+  .slide{padding:56px 32px 40px;min-height:0}
+  .griglia.c2,.griglia.c3,.prezzi,.contatti{grid-template-columns:1fr}
+  .bollino{position:static;flex-direction:row;margin-bottom:24px}
+  .bollino .omino{width:48px;height:48px}
+  td:first-child{white-space:normal}
+  table,tbody{display:block}thead{display:none}
+  tr{display:block;margin-bottom:14px;border-radius:14px;padding:14px 16px;background:var(--crema-card);border:1px solid var(--crema-bordo)}
+  .scuro tr{background:var(--verde-card);border-color:transparent}
+  td{display:block;border:0;padding:3px 0;background:none!important}
+  td:first-child{font-size:18px;padding-bottom:6px}
+  td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ruggine);margin-top:8px}
+  .scuro td:not(:first-child)::before{color:var(--arancio)}
+  .qr{margin-left:0}
+}
+@media print{
+  @page{size:338.67mm 190.5mm;margin:0}
+  html,body{background:#fff}
+  .slide{height:190.5mm;min-height:0;overflow:hidden;break-after:page;page-break-after:always;padding:44px 60px 32px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .barra{display:none}
+  .corpo{max-width:none}
+  .eyebrow{font-size:12px;margin-bottom:12px}
+  h1{font-size:84px;margin-bottom:18px}h2{font-size:44px;margin-bottom:18px}
+  .sottotitolo{font-size:28px;margin-bottom:16px}.intro{font-size:17px}
+  .griglia.c2{grid-template-columns:repeat(2,1fr)}.griglia.c3{grid-template-columns:repeat(3,1fr)}
+  .prezzi{grid-template-columns:repeat(3,1fr)}.contatti{grid-template-columns:1.6fr 1fr}
+  .griglia,.prezzi{gap:18px}
+  .card{padding:18px 22px;border-radius:14px}.card h3{font-size:19px;margin-bottom:8px}.card h3.display{font-size:28px}
+  .card li,.card p{font-size:14px;margin:3px 0}
+  table{display:table;min-width:0;font-size:13.5px}th{padding:9px 14px}td{padding:9px 14px}td:first-child{white-space:nowrap}
+  .nota{font-size:14px;margin-top:14px}.avviso{font-size:14px;padding:12px 18px;margin-top:14px}
+  .prezzo{padding:24px 26px}.prezzo .valore{font-size:68px;margin-bottom:10px}.prezzo .valore small{font-size:14px}.prezzo p{font-size:14px}
+  .contatti ul{font-size:16px}.persona .nome{font-size:19px}.persona .riga{font-size:14px}
+  .qr{max-width:300px;padding:20px;margin-left:auto}.qr img{max-width:220px}
+  .bollino{position:absolute;top:40px;right:60px;flex-direction:column;margin:0}.bollino .omino{width:60px;height:60px}.bollino .pill{font-size:17px;padding:10px 14px}
+  .pie{font-size:13px;margin-top:16px;max-width:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="barra"><button type="button" onclick="window.print()">Salva in PDF</button></div>
+<script>
+(function(){
+  var slug = new URLSearchParams(location.search).get('p') || '';
+  var app = document.getElementById('app');
+  if(!/^[a-z0-9-]{1,40}$/.test(slug)){
+    app.innerHTML = '<div class="errore"><p>Manca il nome del piano nell’indirizzo.</p><p>Esempio: <code>percorso/?p=sara</code></p></div>';
+    return;
+  }
+  var s = document.createElement('script');
+  s.src = 'piani/' + slug + '.js?v=' + Date.now();
+  s.onload = function(){ if(window.PIANO) render(window.PIANO); else errore(); };
+  s.onerror = errore;
+  document.head.appendChild(s);
+  function errore(){ app.innerHTML = '<div class="errore"><p>Non trovo il piano <code>' + slug + '</code>.</p><p>Il file deve stare in <code>percorso/piani/' + slug + '.js</code>.</p></div>'; }
+
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  // testo con **grassetto** e a capo
+  function md(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+  function lista(punti){ return punti && punti.length ? '<ul>' + punti.map(function(p){return '<li>' + md(p) + '</li>';}).join('') + '</ul>' : ''; }
+  function card(c){
+    return '<div class="card">' +
+      (c.titolo ? '<h3' + (c.display ? ' class="display"' : '') + '>' + md(c.titolo) + '</h3>' : '') +
+      (c.sottotitolo ? '<p style="font-weight:600;margin-bottom:12px">' + md(c.sottotitolo) + '</p>' : '') +
+      (c.testo ? '<p>' + md(c.testo) + '</p>' : '') +
+      lista(c.punti) +
+      (c.accento ? '<p class="accento">' + md(c.accento) + '</p>' : '') +
+    '</div>';
+  }
+  function tabella(t){
+    return '<div class="scorri"><table><thead><tr>' + t.intestazione.map(function(h){return '<th>' + md(h) + '</th>';}).join('') + '</tr></thead><tbody>' +
+      t.righe.map(function(r){ return '<tr>' + r.map(function(c,i){
+        if(i===0 && /\n/.test(c)){ var parti = c.split('\n'); return '<td>' + md(parti[0]) + '<small>' + md(parti.slice(1).join('\n')) + '</small></td>'; }
+        return '<td data-l="' + esc(t.intestazione[i]) + '">' + md(c) + '</td>';
+      }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function omino(){ return '<svg class="omino" viewBox="0 0 64 64" fill="none" stroke="#E9A45E" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="7" fill="#E9A45E" stroke="none"/><path d="M32 20v22M32 26l-14-10M32 26l14-10M32 42l-9 16M32 42l9 16"/></svg>'; }
+
+  function render(P){
+    document.title = (P.titolo || 'Il tuo percorso') + ' — Che Postura!';
+    var piede = P.pie || 'Che Postura! · ' + (P.titolo || '');
+    var n = 0, out = [];
+    function slide(tema, sez, html, senzaPie){
+      n++;
+      var num = (n<10?'0':'') + n;
+      out.push('<section class="slide ' + tema + '">' +
+        '<div class="corpo">' +
+          (sez.etichetta ? '<p class="eyebrow">' + md(sez.etichetta) + '</p>' : '') +
+          (sez.titolo ? '<h2>' + md(sez.titolo) + '</h2>' : '') +
+          html +
+          (sez.nota ? '<p class="nota">' + md(sez.nota) + '</p>' : '') +
+        '</div>' +
+        (senzaPie ? '' : '<div class="pie"><span>' + md(piede) + '</span><span class="num">' + num + '</span></div>') +
+      '</section>');
+    }
+
+    // 1 · copertina
+    n++;
+    out.push('<section class="slide scuro">' +
+      (P.bollino ? '<div class="bollino">' + omino() + '<div class="pill">' + md(P.bollino) + '</div></div>' : '') +
+      '<div class="corpo">' +
+        (P.etichetta ? '<p class="eyebrow">' + md(P.etichetta) + '</p>' : '') +
+        '<h1>' + md(P.titolo || 'Il tuo percorso') + '</h1>' +
+        (P.sottotitolo ? '<p class="sottotitolo">' + md(P.sottotitolo) + '</p>' : '') +
+        (P.intro ? '<p class="intro">' + md(P.intro) + '</p>' : '') +
+      '</div>' +
+      '<div class="pie"><span>' + md(P.firma || '') + '</span></div>' +
+    '</section>');
+
+    // sezioni a colonne (chiare o scure)
+    function colonne(sez, tema){
+      if(!sez) return;
+      var k = sez.colonne.length === 2 ? 'c2' : 'c3';
+      slide(tema, sez,
+        (sez.testo ? '<p class="intro" style="margin-bottom:28px">' + md(sez.testo) + '</p>' : '') +
+        '<div class="griglia ' + k + '">' + sez.colonne.map(card).join('') + '</div>' +
+        (sez.avviso ? '<div class="avviso">' + md(sez.avviso) + '</div>' : ''));
+    }
+    function tab(sez, tema){
+      if(!sez) return;
+      slide(tema, sez, tabella(sez) + (sez.avviso ? '<div class="avviso">' + md(sez.avviso) + '</div>' : ''));
+    }
+
+    colonne(P.trovato, 'chiaro');
+    tab(P.correlazioni, 'chiaro');
+    colonne(P.seduta1, 'scuro');
+    tab(P.percorso, 'chiaro');
+    colonne(P.mantenimento, 'scuro');
+    colonne(P.casa, 'chiaro');
+    colonne(P.attenzioni, 'chiaro');
+
+    if(P.costo){
+      slide('scuro', P.costo,
+        '<div class="prezzi">' + P.costo.riquadri.map(function(r){
+          return '<div class="prezzo' + (r.evidenza ? ' evidenza' : '') + '">' +
+            '<p class="eti">' + md(r.etichetta) + '</p>' +
+            '<p class="valore">' + md(r.valore) + (r.sotto ? '<small>' + md(r.sotto) + '</small>' : '') + '</p>' +
+            '<p>' + md(r.testo) + '</p></div>';
+        }).join('') + '</div>');
+    }
+
+    if(P.contatti){
+      var C = P.contatti;
+      slide('scuro', C,
+        '<div class="contatti"><div>' +
+          lista(C.punti) +
+          '<div class="persone">' + (C.persone||[]).map(function(p){
+            return '<div class="persona"><p class="ruolo">' + md(p.ruolo) + '</p><p class="nome">' + md(p.nome) + '</p><p class="riga">' + md(p.riga) + '</p></div>';
+          }).join('') + '</div>' +
+        '</div>' +
+        (C.qr ? '<div class="qr"><a href="' + esc(C.qr.link) + '" target="_blank" rel="noopener"><img src="' + esc(C.qr.img) + '" alt="QR"><p class="t">' + md(C.qr.testo) + '</p><p class="l">' + md(C.qr.etichetta || C.qr.link) + '</p></a></div>' : '') +
+        '</div>');
+    }
+
+    app.innerHTML = out.join('');
+  }
+})();
+</script>
+</body>
+</html>
