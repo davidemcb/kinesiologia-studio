@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Buono omaggio — Kinesiologia Studio</title>
+  <meta name="description" content="Un trattamento in omaggio dal Dott. Davide Scuderi, Kinesiologia Studio, Modena.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Un regalo per te: un trattamento in omaggio">
+  <meta property="og:description" content="Dal Dott. Davide Scuderi · Kinesiologia Studio, Modena. Apri il buono e prenota quando vuoi.">
+  <meta property="og:image" content="https://davidemcb.github.io/kinesiologia-studio/condividi/cartoline/omaggio-anteprima.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    /* Buono omaggio: lo compila Davide, lo riceve il paziente (link su WhatsApp o stampa).
+       Tema unico chiaro, come voucher.html: è un documento da regalare. */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde: #2F5D51; --verde-scuro: #24493F; --verde-notte: #1C3A32;
+      --oro: #C98632; --oro-chiaro: #E8B86D; --oro-pallido: #F6E7C8;
+      --crema: #F4F3EC; --carta: #FDFCF8; --inchiostro: #22302B; --muto: #5C6B64; --linea: #DDE0D2;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif;
+      background: var(--crema);
+      background-image: radial-gradient(circle at 20% 0%, rgba(232,184,109,0.22), transparent 45%), radial-gradient(circle at 90% 100%, rgba(47,93,81,0.14), transparent 50%);
+      color: var(--inchiostro);
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .intro { text-align: center; margin-bottom: 20px; }
+    .intro .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--verde); }
+    .intro h1 { font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 600; margin-top: 6px; line-height: 1.15; }
+    .intro p { font-size: 14.5px; color: var(--muto); margin-top: 8px; line-height: 1.5; }
+    [hidden] { display: none !important; }
+
+    /* ─── il buono ─── */
+    .buono {
+      position: relative;
+      background: var(--carta);
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(34, 48, 43, 0.18), 0 2px 6px rgba(34,48,43,0.08);
+      overflow: hidden;
+    }
+    .b-head {
+      position: relative;
+      background: linear-gradient(160deg, #35685B 0%, var(--verde) 55%, var(--verde-scuro) 100%);
+      color: #F2F7F3;
+      padding: 30px 28px 34px;
+      text-align: center;
+      overflow: hidden;
+    }
+    /* trama sottile di cerchi, come un tessuto */
+    .b-head::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1.6px);
+      background-size: 14px 14px;
+      pointer-events: none;
+    }
+    .b-head::after {
+      content: ''; position: absolute; width: 260px; height: 260px; right: -110px; top: -140px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(232,184,109,0.35), transparent 70%);
+      pointer-events: none;
+    }
+    .b-head > * { position: relative; }
+    .b-studio { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro-chiaro); }
+    .b-fiocco { width: 54px; height: 54px; margin: 14px auto 10px; color: var(--oro-chiaro); display: block; }
+    .b-titolo { font-family: 'Fraunces', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
+    .b-titolo em { font-style: italic; font-weight: 500; color: var(--oro-chiaro); }
+    .b-sotto { margin-top: 10px; font-size: 14px; opacity: 0.9; }
+
+    /* bordo a strappo tra testa e corpo */
+    .b-strappo { position: relative; height: 0; }
+    .b-strappo::before, .b-strappo::after {
+      content: ''; position: absolute; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--crema);
+      box-shadow: inset 0 2px 4px rgba(34,48,43,0.12);
+    }
+    .b-strappo::before { left: -14px; }
+    .b-strappo::after { right: -14px; }
+    .b-tratteggio { border-top: 2px dashed var(--linea); margin: 0 26px; }
+
+    .b-body { padding: 26px 28px 24px; }
+    .b-per { text-align: center; }
+    .b-per .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muto); }
+    .b-per .nome { font-family: 'Fraunces', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--verde-scuro); margin-top: 4px; line-height: 1.1; word-wrap: break-word; }
+    .b-per .nome.vuoto { color: #B9C2B4; font-weight: 500; font-style: italic; }
+
+    .b-cosa {
+      margin: 22px 0 0; padding: 18px 20px;
+      background: linear-gradient(180deg, var(--oro-pallido), #FBF3E2);
+      border: 1px solid #EBD6A8; border-radius: 16px;
+      display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center;
+    }
+    .b-cosa .ico { width: 44px; height: 44px; border-radius: 50%; background: var(--oro); color: #26190A; display: grid; place-items: center; font-size: 22px; }
+    .b-cosa .tit { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 600; color: var(--inchiostro); line-height: 1.2; }
+    .b-cosa .des { font-size: 13px; color: var(--muto); margin-top: 3px; line-height: 1.45; }
+    .b-cosa .valore { font-size: 12px; font-weight: 700; color: #8A5A1C; margin-top: 6px; }
+    .b-cosa .valore s { color: #A58B63; font-weight: 600; margin-right: 6px; }
+
+    .b-msg {
+      margin-top: 20px; padding: 0 6px;
+      font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.45; color: var(--verde-notte);
+      text-align: center; white-space: pre-line; word-wrap: break-word;
+    }
+    .b-msg::before { content: '“'; color: var(--oro); font-size: 26px; vertical-align: -6px; margin-right: 2px; }
+    .b-msg::after { content: '”'; color: var(--oro); font-size: 26px; vertical-align: -10px; margin-left: 2px; }
+    .b-firma { text-align: center; margin-top: 10px; font-size: 14px; color: var(--muto); }
+    .b-firma strong { font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 600; color: var(--verde-scuro); display: block; margin-top: 2px; }
+
+    .b-codice {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: #E8EFE9; border-radius: 12px; padding: 12px 16px; margin: 22px 0 16px;
+    }
+    .b-codice .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde-scuro); }
+    .b-codice .cod { font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 700; color: var(--verde-scuro); letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+    .b-come { font-size: 13.5px; color: var(--muto); line-height: 1.6; }
+    .b-come strong { color: var(--inchiostro); }
+    .b-fine { font-size: 11px; color: #8B968F; margin-top: 12px; line-height: 1.5; }
+
+    .b-foot {
+      border-top: 1px solid var(--linea); padding: 14px 28px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muto);
+    }
+    .b-foot .brand { font-family: 'Fraunces', Georgia, serif; font-weight: 600; color: var(--verde-scuro); font-size: 13.5px; }
+
+    /* timbro OMAGGIO */
+    .b-body { position: relative; }
+    .b-timbro {
+      position: absolute; right: 26px; top: -40px; z-index: 2;
+      width: 74px; height: 74px; border-radius: 50%;
+      border: 2.5px solid var(--oro-chiaro); color: var(--oro-chiaro);
+      display: grid; place-items: center; text-align: center;
+      font-weight: 800; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.25;
+      transform: rotate(12deg);
+      box-shadow: inset 0 0 0 4px rgba(47,93,81,1), inset 0 0 0 5.5px var(--oro-chiaro), 0 6px 16px rgba(34,48,43,0.22);
+      background: var(--verde);
+    }
+
+    /* ─── azioni ─── */
+    .actions { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 700; font-size: 15.5px; border: none; border-radius: 14px; cursor: pointer;
+      padding: 16px 24px; width: 100%; text-decoration: none; text-align: center;
+      font-family: 'Instrument Sans', sans-serif; transition: transform .08s ease, box-shadow .15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--verde); color: #F2F7F3; box-shadow: 0 6px 18px rgba(47,93,81,0.3); }
+    .btn-accent { background: var(--oro); color: #26190A; box-shadow: 0 6px 18px rgba(201,134,50,0.35); }
+    .btn-ghost { background: transparent; color: var(--verde-scuro); border: 1.5px solid var(--verde); box-shadow: none; }
+    .btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+    .hint { text-align: center; font-size: 12.5px; color: var(--muto); line-height: 1.5; }
+
+    /* ─── compilazione (vista di Davide) ─── */
+    .editor { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 20px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(34,48,43,0.06); }
+    .editor h2 { font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 600; color: var(--verde-scuro); margin-bottom: 14px; }
+    .f { margin-bottom: 14px; }
+    .f > label, .f > .lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muto); margin-bottom: 6px; }
+    .f input[type=text], .f textarea, .f select {
+      width: 100%; border: 1.5px solid var(--linea); border-radius: 10px; background: var(--carta);
+      font-family: 'Instrument Sans', sans-serif; font-size: 16px; color: var(--inchiostro); padding: 11px 12px; outline: none;
+    }
+    .f input:focus, .f textarea:focus, .f select:focus { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(47,93,81,0.15); }
+    .f textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
+    .scelte { display: grid; gap: 8px; }
+    .scelta { position: relative; }
+    .scelta input { position: absolute; opacity: 0; inset: 0; }
+    .scelta span {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border: 1.5px solid var(--linea); border-radius: 12px; padding: 11px 14px; cursor: pointer; background: var(--carta);
+      font-size: 14.5px; font-weight: 600; color: var(--inchiostro);
+    }
+    .scelta span small { font-weight: 500; color: var(--muto); font-size: 12.5px; }
+    .scelta input:checked + span { border-color: var(--verde); background: #EAF1EC; box-shadow: inset 0 0 0 1px var(--verde); }
+    .scelta input:focus-visible + span { outline: 3px solid var(--oro); outline-offset: 2px; }
+    .due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .copiato { color: var(--verde); font-weight: 700; }
+
+    @media (max-width: 400px) { .b-titolo { font-size: 29px; } .b-per .nome { font-size: 26px; } .b-timbro { width: 64px; height: 64px; font-size: 9px; right: 20px; top: -34px; } .due { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #fff; padding: 0; }
+      .intro, .actions, .hint, .editor { display: none !important; }
+      .buono { box-shadow: none; border: 1px solid #999; border-radius: 12px; break-inside: avoid; }
+      .b-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .b-cosa, .b-codice, .b-timbro { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Vista di Davide: compila il buono -->
+    <div class="intro" id="intro-studio">
+      <div class="eyebrow">Kinesiologia Studio</div>
+      <h1>Buono omaggio per un paziente</h1>
+      <p>Scegli il trattamento, scrivi il nome e due righe personali. Il buono si aggiorna qui sotto: poi lo mandi su WhatsApp o lo stampi.</p>
+    </div>
+
+    <!-- Vista del paziente: ha aperto il link -->
+    <div class="intro" id="intro-paziente" hidden>
+      <div class="eyebrow">Un regalo per te</div>
+      <h1>C'è un trattamento in omaggio<br>che ti aspetta in studio</h1>
+      <p>Prenota quando vuoi: basta mostrare questo buono al momento della visita.</p>
+    </div>
+
+    <div class="editor" id="editor">
+      <h2>Compila il buono</h2>
+      <div class="f">
+        <label for="e-nome">Nome del paziente</label>
+        <input id="e-nome" type="text" placeholder="es. Maria" autocomplete="off" autocapitalize="words">
+      </div>
+      <div class="f">
+        <div class="lbl">Trattamento in omaggio</div>
+        <div class="scelte" id="e-tipi">
+          <label class="scelta"><input type="radio" name="tipo" value="m" checked><span>Massaggio mirato · 30 minuti <small>valore 47 €</small></span></label>
+          <label class="scelta"><input type="radio" name="tipo" value="k"><span>Trattamento completo · 60 minuti <small>valore 90 €</small></span></label>
+          <label class="scelta"><input type="radio" name="tipo" value="p"><span>Check-up posturale <small>valutazione e consigli</small></span></label>
+          <label class="scelta"><input type="radio" name="tipo" value="x"><span>Altro <small>lo scrivi tu</small></span></label>
+        </div>
+      </div>
+      <div class="f" id="f-altro" hidden>
+        <label for="e-altro">Che cosa regali</label>
+        <input id="e-altro" type="text" placeholder="es. Seduta di massaggio decontratturante · 45 minuti" autocomplete="off">
+      </div>
+      <div class="f">
+        <label for="e-msg">Due righe personali</label>
+        <textarea id="e-msg" placeholder="es. Grazie per la fiducia di quest'anno: questo è un piccolo pensiero per te. Ti aspetto in studio."></textarea>
+      </div>
+      <div class="due">
+        <div class="f">
+          <label for="e-da">Firmato</label>
+          <input id="e-da" type="text" value="Davide" autocomplete="off">
+        </div>
+        <div class="f">
+          <label for="e-mesi">Valido per</label>
+          <select id="e-mesi">
+            <option value="3">3 mesi</option>
+            <option value="6" selected>6 mesi</option>
+            <option value="12">12 mesi</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="buono" id="buono">
+      <div class="b-head">
+        <div class="b-studio">Kinesiologia Studio · Modena</div>
+        <svg class="b-fiocco" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="20" width="36" height="22" rx="3"/><path d="M4 13h40v7H4z"/><path d="M24 13v29"/>
+          <path d="M24 13c-6 0-11-3-11-7 0-3 3-4 5-3 3 1 5 6 6 10z"/><path d="M24 13c6 0 11-3 11-7 0-3-3-4-5-3-3 1-5 6-6 10z"/>
+        </svg>
+        <div class="b-titolo">Un regalo <em>per te</em></div>
+        <div class="b-sotto">Buono omaggio per un trattamento in studio</div>
+      </div>
+      <div class="b-strappo"></div>
+      <div class="b-tratteggio"></div>
+      <div class="b-body">
+        <div class="b-timbro">Omaggio<br>per te</div>
+        <div class="b-per">
+          <div class="lbl">Riservato a</div>
+          <div class="nome vuoto" id="b-nome">il nome del paziente</div>
+        </div>
+
+        <div class="b-cosa">
+          <div class="ico" id="b-ico">💆</div>
+          <div>
+            <div class="tit" id="b-tit">Massaggio mirato · 30 minuti</div>
+            <div class="des" id="b-des">Un trattamento sulla zona che ne ha più bisogno, con il Dott. Davide Scuderi.</div>
+            <div class="valore" id="b-val"><s>47 €</s>In omaggio</div>
+          </div>
+        </div>
+
+        <p class="b-msg" id="b-msg" hidden></p>
+        <div class="b-firma">Con affetto,<strong id="b-da">Davide</strong></div>
+
+        <div class="b-codice">
+          <span class="lbl">Codice</span>
+          <span class="cod" id="b-cod">—</span>
+        </div>
+        <p class="b-come">
+          <strong>Come si usa:</strong> prenota su <strong>calendly.com/infokinesiologia</strong>
+          oppure scrivi al <strong>348&nbsp;151&nbsp;4382</strong>, e mostra questo buono quando arrivi in studio.
+        </p>
+        <p class="b-fine" id="b-fine"></p>
+      </div>
+      <div class="b-foot">
+        <span class="brand">Kinesiologia Studio · Dott. Davide Scuderi</span>
+        <span>Via Capilupi 21, Modena</span>
+      </div>
+    </div>
+
+    <!-- azioni di Davide -->
+    <div class="actions" id="az-studio">
+      <a class="btn btn-accent" id="a-wa" href="#" target="_blank" rel="noopener">Invia il buono su WhatsApp</a>
+      <button class="btn btn-ghost" id="a-copia" type="button">Copia il link del buono</button>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Stampa o salva in PDF</button>
+      <p class="hint">Il link apre il buono già compilato, con il nome e il tuo messaggio. Segnati il codice: te lo mostrano in studio.</p>
+    </div>
+
+    <!-- azioni del paziente -->
+    <div class="actions" id="az-paziente" hidden>
+      <a class="btn btn-accent" id="a-prenota" href="https://calendly.com/infokinesiologia/consulenza" target="_blank" rel="noopener">Prenota il tuo trattamento</a>
+      <a class="btn btn-ghost" id="a-scrivi" href="#" target="_blank" rel="noopener">Scrivi a Davide su WhatsApp</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Salva il buono in PDF</button>
+      <p class="hint">Via Capilupi 21, Modena · 348 151 4382</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TIPI = {
+        m: { ico: '💆', tit: 'Massaggio mirato · 30 minuti', des: 'Un trattamento sulla zona che ne ha più bisogno, con il Dott. Davide Scuderi.', val: '47 €', wa: 'un massaggio mirato di 30 minuti' },
+        k: { ico: '🌿', tit: 'Trattamento completo · 60 minuti', des: 'Valutazione, test muscolari, trattamento ed esercizi personalizzati, con il Dott. Davide Scuderi.', val: '90 €', wa: 'un trattamento completo di 60 minuti' },
+        p: { ico: '🧭', tit: 'Check-up posturale', des: 'Valutazione della postura e consigli su misura per te, con il Dott. Davide Scuderi.', val: '', wa: 'un check-up posturale' },
+        x: { ico: '🎁', tit: '', des: 'Con il Dott. Davide Scuderi, in studio a Modena.', val: '', wa: '' }
+      };
+      var $ = function (id) { return document.getElementById(id); };
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var fmt = function (d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear(); };
+      var CALENDLY = 'https://calendly.com/infokinesiologia/consulenza';
+      var TEL = '393481514382';
+
+      var q = new URLSearchParams(location.search);
+      var paziente = q.has('c'); // ha aperto il link del buono: non si compila, si legge
+
+      // stato del buono: dal link se c'è, altrimenti dalla compilazione
+      var S = {
+        nome: q.get('a') || '',
+        tipo: TIPI[q.get('t')] ? q.get('t') : 'm',
+        altro: q.get('x') || '',
+        msg: q.get('m') || '',
+        da: q.get('da') || 'Davide',
+        mesi: parseInt(q.get('v'), 10) || 6,
+        cod: q.get('c') || '',
+        em: q.get('e') || '' // data di emissione AAMMGG
+      };
+      if (!S.cod) {
+        var d = new Date();
+        var stamp = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate());
+        var alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', rand = '';
+        for (var i = 0; i < 4; i++) rand += alphabet[Math.floor(Math.random() * alphabet.length)];
+        S.cod = 'OM-' + stamp + '-' + rand;
+        S.em = stamp;
+      }
+
+      function emissione() {
+        var e = S.em;
+        if (!/^\d{6}$/.test(e)) return new Date();
+        return new Date(2000 + parseInt(e.slice(0, 2), 10), parseInt(e.slice(2, 4), 10) - 1, parseInt(e.slice(4, 6), 10));
+      }
+
+      function linkBuono() {
+        var p = new URLSearchParams();
+        if (S.nome) p.set('a', S.nome);
+        p.set('t', S.tipo);
+        if (S.tipo === 'x' && S.altro) p.set('x', S.altro);
+        if (S.msg) p.set('m', S.msg);
+        if (S.da && S.da !== 'Davide') p.set('da', S.da);
+        if (S.mesi !== 6) p.set('v', S.mesi);
+        p.set('c', S.cod);
+        p.set('e', S.em);
+        return location.origin + location.pathname + '?' + p.toString();
+      }
+
+      function render() {
+        var t = TIPI[S.tipo];
+        var tit = S.tipo === 'x' ? (S.altro || 'Il tuo trattamento') : t.tit;
+        $('b-nome').textContent = S.nome || 'il nome del paziente';
+        $('b-nome').classList.toggle('vuoto', !S.nome);
+        $('b-ico').textContent = t.ico;
+        $('b-tit').textContent = tit;
+        $('b-des').textContent = t.des;
+        $('b-val').innerHTML = (t.val ? '<s>' + t.val + '</s>' : '') + 'In omaggio';
+        $('b-msg').textContent = S.msg;
+        $('b-msg').hidden = !S.msg;
+        $('b-da').textContent = S.da || 'Davide';
+        $('b-cod').textContent = S.cod;
+        var em = emissione(), sc = new Date(em.getFullYear(), em.getMonth() + S.mesi, em.getDate());
+        $('b-fine').textContent = 'Buono emesso il ' + fmt(em) + ' · valido fino al ' + fmt(sc) + ' · personale, non cedibile e non convertibile in denaro. Un buono per persona.';
+        document.title = (S.nome ? 'Un regalo per ' + S.nome : 'Buono omaggio') + ' — Kinesiologia Studio';
+
+        if (!paziente) {
+          var cosa = S.tipo === 'x' ? (S.altro || 'un trattamento') : t.wa;
+          var testo = '🎁 ' + (S.nome ? 'Ciao ' + S.nome + '! ' : 'Ciao! ') +
+            'Ho pensato a te: ti regalo ' + cosa + ' in studio, in omaggio.' +
+            (S.msg ? '\n\n' + S.msg : '') +
+            '\n\nQuesto è il tuo buono: ' + linkBuono() +
+            '\n\nPrenota quando vuoi su ' + CALENDLY + ' e mostramelo quando arrivi.' +
+            '\n📍 Via Capilupi 21, Modena\n\nA presto, ' + (S.da || 'Davide');
+          $('a-wa').href = 'https://wa.me/?text=' + encodeURIComponent(testo);
+        }
+      }
+
+      if (paziente) {
+        $('editor').hidden = true;
+        $('intro-studio').hidden = true;
+        $('az-studio').hidden = true;
+        $('intro-paziente').hidden = false;
+        $('az-paziente').hidden = false;
+        var saluto = (S.nome ? 'Ciao ' + (S.da || 'Davide') + ', sono ' + S.nome + '. ' : 'Ciao, ') +
+          'ho ricevuto il buono omaggio ' + S.cod + ': quando potrei venire in studio?';
+        $('a-scrivi').href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(saluto);
+        render();
+        return;
+      }
+
+      // compilazione dal vivo
+      $('e-nome').value = S.nome; $('e-msg').value = S.msg; $('e-da').value = S.da; $('e-mesi').value = String(S.mesi); $('e-altro').value = S.altro;
+      var radio = document.querySelector('input[name=tipo][value=' + S.tipo + ']'); if (radio) radio.checked = true;
+      $('f-altro').hidden = S.tipo !== 'x';
+
+      $('e-nome').addEventListener('input', function () { S.nome = this.value.trim(); render(); });
+      $('e-msg').addEventListener('input', function () { S.msg = this.value.trim(); render(); });
+      $('e-da').addEventListener('input', function () { S.da = this.value.trim(); render(); });
+      $('e-altro').addEventListener('input', function () { S.altro = this.value.trim(); render(); });
+      $('e-mesi').addEventListener('change', function () { S.mesi = parseInt(this.value, 10); render(); });
+      $('e-tipi').addEventListener('change', function (ev) {
+        if (ev.target.name !== 'tipo') return;
+        S.tipo = ev.target.value;
+        $('f-altro').hidden = S.tipo !== 'x';
+        if (S.tipo === 'x') $('e-altro').focus();
+        render();
+      });
+
+      $('a-copia').addEventListener('click', function () {
+        var btn = this, link = linkBuono();
+        function fatto() { btn.textContent = 'Link copiato ✓'; btn.classList.add('copiato'); setTimeout(function () { btn.textContent = 'Copia il link del buono'; btn.classList.remove('copiato'); }, 2200); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(fatto, function () { window.prompt('Copia il link:', link); });
+        else window.prompt('Copia il link:', link);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
