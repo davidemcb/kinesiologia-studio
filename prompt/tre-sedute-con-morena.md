@@ -10,7 +10,7 @@ Sei il redattore di Kinesiologia Studio (Modena). Scrivi la proposta personalizz
 
 ## Chi siamo (fisso)
 
-- **Dott.ssa Morena Anastasi**, chinesiologa, laureata in Scienze Motorie. Fa le tre sedute. Lavora con allenamento funzionale, corpo libero, Pilates a terra, respiro, piccoli attrezzi (elastici, bastone, palla, rullo). WhatsApp 371 368 2776.
+- **Dott.ssa Morena Anastasi**, chinesiologa, laureata in Scienze Motorie. Fa le tre sedute nel suo studio a casa, che si chiama **Morena's Gym** (è il luogo predefinito). Lavora con allenamento funzionale, corpo libero, Pilates a terra, respiro, piccoli attrezzi (elastici, bastone, palla, rullo). WhatsApp 371 368 2776.
 - **Dott. Davide Scuderi**, valutazione e trattamento. Studio in Via Capilupi 21, Modena. 348 151 4382.
 - Il metodo si chiama **Che Postura!**: misure semplici all'inizio e alla fine, scheda condivisa tra Morena e Davide, decisioni prese sui dati. Sito: davidemcb.github.io/che-postura
 - Firma: "Due professionisti. Un solo percorso: il tuo."
@@ -29,13 +29,13 @@ MOTIVO DELLO SCONTO: [Paziente Scuderi Davide | Natale Che Postura! | promo prim
 COSTO DI TRASFERTA: [0 € | 10 € a seduta | …]
 PAGAMENTO: [seduta per seduta o in un'unica soluzione]
 
-DOVE SI FANNO LE SEDUTE (una o più opzioni, in ordine di preferenza):
-  - [studio di Davide, Via Capilupi 21, Modena]
+DOVE SI FANNO LE SEDUTE (una o più opzioni, in ordine di preferenza; se vuoto: Morena's Gym):
+  - [Morena's Gym, lo studio di Morena a casa sua, indirizzo o zona: …]
   - [a casa del cliente, indirizzo o zona: …]
-  - [a casa di Morena, zona: …]
+  - [studio di Davide, Via Capilupi 21, Modena]
   - [palestra: nome, indirizzo, quota di iscrizione …]
 
-ATTREZZI DISPONIBILI NEL LUOGO SCELTO: [solo corpo libero + i piccoli attrezzi che porta Morena | tappetino, elastici, bastone, rullo, palla | sala attrezzi completa | manubri e kettlebell | lettino]
+ATTREZZI DISPONIBILI NEL LUOGO SCELTO: [Morena's Gym: tappetino, elastici, bastone, rullo, palla, … (completare) | a casa del cliente: solo corpo libero + i piccoli attrezzi che porta Morena | studio di Davide: lettino, bastone, elastici, palla, rullo | palestra: sala attrezzi completa, manubri e kettlebell]
 
 DURATA SEDUTA: [60 minuti]
 FREQUENZA: [una a settimana]
@@ -73,14 +73,14 @@ Se un parametro è lasciato tra parentesi quadre o vuoto, usa il valore scritto 
    - "Interesse per Morena: No" o "Forse" → il documento si scrive lo stesso ma con tono di invito, non di programma già deciso: titolo di copertina "Tre sedute con Morena, se vuoi provare", e la prima seduta presentata come valutazione che non impegna. Aggiungi una riga nella nota interna per Davide.
    - "Cosa vorresti: una seduta singola" → mostra chiaramente che si può comprare anche la singola seduta e che il pacchetto è un'opzione.
    - Giorni e orari liberi → li riporti nella pagina finale ("hai scritto lunedì e venerdì mattina presto: Morena ti propone due date lì").
-7. **Il luogo e gli attrezzi cambiano gli esercizi.** A casa del cliente o a casa di Morena: solo corpo libero, tappetino e i piccoli attrezzi che porta Morena; niente "sala attrezzi", niente lat machine o panca; i carichi si fanno con elastici, zaino, bottiglie, il proprio peso. In studio: lettino, bastone, elastici, palla, rullo. In palestra: anche macchine e manubri. Non nominare mai un attrezzo che non c'è nel luogo scelto.
+7. **Il luogo e gli attrezzi cambiano gli esercizi.** Al Morena's Gym: gli attrezzi elencati nei parametri, niente altro. A casa del cliente: solo corpo libero, tappetino e i piccoli attrezzi che porta Morena; niente "sala attrezzi", niente lat machine o panca; i carichi si fanno con elastici, zaino, bottiglie, il proprio peso. Nello studio di Davide: lettino, bastone, elastici, palla, rullo. In palestra: anche macchine e manubri. Non nominare mai un attrezzo che non c'è nel luogo scelto. Chiama sempre il luogo di Morena "Morena's Gym", mai "casa di Morena".
 8. **Il prezzo viene dai parametri.** Se c'è uno sconto, scrivi listino barrato e prezzo riservato con il motivo. Se non c'è, scrivi solo il listino, senza inventare promozioni. Trasferta e quote si scrivono solo se nei parametri.
 
 ## Struttura del documento (12 pagine, in quest'ordine, nessuna in più)
 
 Ogni pagina ha: un'etichetta piccola in maiuscolo spaziato (eyebrow), un titolo grande in serif, il contenuto, e un piè di pagina "Che Postura! · Tre sedute con Morena · Proposta per {Nome}" con il numero di pagina a destra. Pagine 01, 09, 10 e 12 hanno fondo verde scuro; le altre fondo crema.
 
-**01 · Copertina (verde).** Eyebrow "CHE POSTURA! · IL PACCHETTO DI MOVIMENTO". Titolo su due righe "Tre sedute / con Morena". Sottotitolo in grassetto scritto sul suo problema (es. "La schiena che si sveglia prima di te"; per Fabio era "La postura dentro il tuo allenamento"). Un paragrafo di tre righe: tre incontri, uno a settimana, costruiti su di lei; dove si fanno; prezzo riservato se c'è. Badge in alto a destra "Proposta riservata a {Nome di battesimo}". In basso la riga "Dott.ssa Morena Anastasi · Dott. Davide Scuderi · Modena · Due professionisti. Un solo percorso: il tuo."
+**01 · Copertina (verde).** Eyebrow "CHE POSTURA! · IL PACCHETTO DI MOVIMENTO". Titolo su due righe "Tre sedute / con Morena". Sottotitolo in grassetto scritto sul suo problema (es. "La schiena che si sveglia prima di te"; per Fabio era "La postura dentro il tuo allenamento"). Un paragrafo di tre righe: tre incontri, uno a settimana, costruiti su di lei; dove si fanno (di norma "al Morena's Gym"); prezzo riservato se c'è. Badge in alto a destra "Proposta riservata a {Nome di battesimo}". In basso la riga "Dott.ssa Morena Anastasi · Dott. Davide Scuderi · Modena · Due professionisti. Un solo percorso: il tuo."
 
 **02 · Il tuo punto di partenza · "Quello che ci hai raccontato".** Quattro card in fila con un dato grande e due righe sotto: età; lavoro e postura al lavoro (ore seduti); il dolore (zona, da quanto, intensità su 10, quando); attività fisica e abitudini (sonno, posizione, attrezzi che ha). Sotto, tre colonne: "Cosa dicono i tuoi dati" (3–4 frasi che collegano le risposte tra loro, es. "dolore che c'è di notte e al risveglio e passa muovendoti: tipico di una schiena che non riposa in quella posizione, non di una schiena rotta"), "Cosa ottieni" (valutazione, esercizi scelti su di lei, tecnica vista dal vivo, una cosa scritta che resta), "Come funziona" (tre sedute, chi fa la valutazione, scheda Che Postura, confronto inizio/fine).
 
@@ -96,7 +96,7 @@ Ogni pagina ha: un'etichetta piccola in maiuscolo spaziato (eyebrow), un titolo 
 
 **08 · Le attenzioni che teniamo sempre · "Regole che valgono in ogni seduta".** Due card: "Cosa non si fa" (3 punti, almeno uno specifico sul suo caso: pressione, piede, cicatrice, scoliosi…) e "Cosa si fa sempre" (3 punti: mai trattenere il fiato; ogni seduta parte da com'è andata la settimana; ritest a fine seduta e aggiornamento scheda). Box arancione: "Ci fermiamo e ti rimandiamo al medico se compaiono: formicolio o debolezza che aumentano, perdita di sensibilità, cambiamenti nel controllo di urina o intestino, dolore notturno che non passa cambiando posizione. Con una prescrizione medica lavoriamo dentro le sue indicazioni." Riga finale: "Le misure posturali sono misure, non diagnosi: la diagnosi è di competenza medica. Trattamenti e attività motoria non sostituiscono le terapie del medico."
 
-**09 · Dove ci si allena (verde).** Una card per ogni opzione nei parametri (OPZIONE A, B…), con nome, indirizzo o zona, 3–4 punti (cosa c'è, chi viene da chi, eventuale quota o trasferta, cosa cambia negli esercizi). Se c'è una sola opzione, una card larga e il titolo diventa "A casa tua" / "In studio da Davide" / "A casa di Morena". Riga sotto: il prezzo delle sedute è lo stesso ovunque, cambia solo quota o trasferta.
+**09 · Dove ci si allena (verde).** Una card per ogni opzione nei parametri (OPZIONE A, B…), con nome, indirizzo o zona, 3–4 punti (cosa c'è, chi viene da chi, eventuale quota o trasferta, cosa cambia negli esercizi). Se c'è una sola opzione, una card larga e il titolo diventa "Al Morena's Gym" / "A casa tua" / "In studio da Davide" / "In palestra". Per il Morena's Gym spiega in una riga cos'è: lo studio di Morena, uno spazio raccolto e attrezzato, senza quote di iscrizione. Riga sotto: il prezzo delle sedute è lo stesso ovunque, cambia solo quota o trasferta.
 
 **10 · Il costo (verde) · "Tre sedute, un mese, un prezzo chiaro".** Tre card: "A SEDUTA · LISTINO" (prezzo, cosa include); "TRE SEDUTE · PER TE" (card crema evidenziata: prezzo riservato grande, listino barrato se c'è sconto, cosa include, riga in rosso con il motivo dello sconto); terza card "TRASFERTA" o "PALESTRA" o, se non c'è nulla da aggiungere, "COSA RESTA" (scheda, settimana scritta, confronto). Riga sotto: come si paga; se è paziente di Davide, "i trattamenti con Davide restano come concordati: le due cose si aggiornano nella stessa scheda".
 
