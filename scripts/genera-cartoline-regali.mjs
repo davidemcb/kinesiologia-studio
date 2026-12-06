@@ -109,7 +109,9 @@ function quadrata(r, qr) {
   .qr img { width: 196px; height: 196px; }
   .how { font-size: 27px; }
   .link { font-size: 22px; margin-top: 12px; }
-  </style></head><body><div class="card">
+  </style><!-- Cloudflare Web Analytics: statistiche di visita anonime, senza cookie -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
+</head><body><div class="card">
   <div class="band"><div class="l"><span class="icon">${FIOCCO}</span><div><div class="eyebrow">${occhiello(r)}</div><div class="studio">${studio(r)}</div></div></div></div>
   <div class="main">${prezzo(r)}<h1>${esc(r.n)}</h1><p class="desc">${esc(r.d)}</p></div>
   <div class="line"></div>
@@ -135,7 +137,9 @@ function orizzontale(r, qr) {
   .how { font-size: 19px; margin-top: 30px; color: #5C6B64; }
   .qr { width: 170px; height: 170px; align-self: flex-end; margin-top: auto; }
   .qr img { width: 140px; height: 140px; }
-  </style></head><body><div class="card">
+  </style><!-- Cloudflare Web Analytics: statistiche di visita anonime, senza cookie -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
+</head><body><div class="card">
   <div class="band"><div><span class="icon">${FIOCCO}</span><div class="eyebrow">${occhielloBreve(r)}</div><div class="studio">${studioRighe(r)}</div></div><div class="qr"><img src="${qr}" alt=""></div></div>
   <div class="main">${prezzo(r)}<h1>${esc(r.n)}</h1><p class="desc">${esc(r.d)}</p><p class="how">${comeBreve(r)}</p></div>
   </div></body></html>`;
@@ -168,6 +172,8 @@ function paginaLink(r) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${url}">
 <style>body{font-family:system-ui,sans-serif;background:#F5F1E8;color:#2A2A25;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;text-align:center}a{color:#2F5D51;font-weight:700}</style>
+<!-- Cloudflare Web Analytics: statistiche di visita anonime, senza cookie -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
 </head>
 <body>
 <div><h1 style="font-size:22px">${esc(r.n)} · ${esc(r.p)}</h1><p>${esc(r.d)}</p>
@@ -229,6 +235,8 @@ function paginaRegali() {
     .btn.fatto { background: #E2ECE5; }
     .nota { font-size: 13px; color: #5C6B64; margin-top: 26px; line-height: 1.5; }
   </style>
+<!-- Cloudflare Web Analytics: statistiche di visita anonime, senza cookie -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
 </head>
 <body>
 <div class="wrap">

@@ -68,6 +68,8 @@ for (const p of posts) {
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="${url}">
 <style>body{font-family:system-ui,sans-serif;background:#F5F1E8;color:#2A2A25;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;text-align:center}a{color:#2F5D51;font-weight:700}</style>
+<!-- Cloudflare Web Analytics: statistiche di visita anonime, senza cookie -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
 </head>
 <body>
 <div><h1 style="font-size:22px">${escAttr(p.title)}</h1><p>${escAttr(desc)}</p>
