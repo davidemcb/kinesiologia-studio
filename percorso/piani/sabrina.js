@@ -155,13 +155,13 @@ window.PIANO = {
 
   costo: {
     etichetta: "Il costo",
-    titolo: "Un prezzo per seduta, uno per il percorso",
+    titolo: "Un prezzo per le mie sedute, uno per quelle con Morena",
     riquadri: [
-      { etichetta: "A seduta, con Davide", valore: "90 €", testo: "Una seduta alla volta, si paga quando vieni. Stesso prezzo per il mantenimento: le sedute ogni 15 giorni e poi quelle mensili." },
-      { etichetta: "Le 2 sedute che restano", valore: "140 €", sotto: "70 € a seduta invece di 90", testo: "La seconda e la terza seduta con me, pagate in anticipo prima della seconda. Risparmi 40 €.", evidenza: true },
-      { etichetta: "Le 3 sedute con Morena", valore: "200 €", sotto: "invece di 270 €", testo: "Prezzo riservato a te perché sei mia paziente. Tre incontri alla Morena's Gym. Risparmi 70 €." }
+      { etichetta: "A seduta, con Davide", valore: "90 €", testo: "Una seduta alla volta, si paga quando vieni. Restano la seconda e la terza: 180 € in tutto." },
+      { etichetta: "Le 3 sedute con Morena", valore: "200 €", sotto: "invece di 270 €", testo: "Prezzo riservato a te perché sei mia paziente. Tre incontri alla Morena's Gym. Risparmi 70 €.", evidenza: true },
+      { etichetta: "Mantenimento", valore: "90 €", testo: "Le sedute con me ogni 15 giorni e poi quelle mensili, come una seduta singola." }
     ],
-    nota: "Tutto il percorso che resta, pagato in anticipo: 340 € invece di 450 €. Se si chiude prima del previsto, le sedute pagate e non fatte restano come mantenimento."
+    nota: "Il percorso che resta, due sedute con me e tre con Morena: 380 € in tutto."
   },
 
   contatti: {
