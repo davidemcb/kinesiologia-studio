@@ -30,6 +30,16 @@ Alla fine dimmi: l'indirizzo della pagina (`davidemcb.github.io/kinesiologia-stu
 
 ---
 
+## Se voglio il PDF in verticale
+
+Stesso prompt, ma il punto 8 diventa questo:
+
+8. Il PDF lo voglio in verticale (A4). Apri la pagina con Playwright a 1440 px e da telefono e controlla che non ci siano errori in console. Poi apri `schede/?p=[nome]&f=v`, esporta il PDF con `page.pdf({ preferCSSPageSize: true, printBackground: true })`, verifica che nessuna pagina sbordi e guarda almeno le pagine con le tabelle. Se in verticale una tabella può stare in meno pagine, usa `righePerSlideVerticale` nel file dati. Salva il PDF in `schede/pdf/[nome]-verticale.pdf` e mandamelo.
+
 ## Prompt breve, per quando ho fretta
 
 > Nuova scheda per `schede/`: segui `schede/PROMPT.md`. La scheda di Morena è qui sotto, cliente [nome], data [data]. Riporta i suoi contenuti senza cambiarli, crea `schede/piani/[nome].js`, controlla la pagina, mandami il PDF e fai il commit.
+
+In verticale:
+
+> Nuova scheda per `schede/`: segui `schede/PROMPT.md`, con il PDF in verticale. La scheda di Morena è qui sotto, cliente [nome], data [data]. Riporta i suoi contenuti senza cambiarli, crea `schede/piani/[nome].js`, controlla la pagina, mandami il PDF verticale e fai il commit.
