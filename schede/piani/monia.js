@@ -4,6 +4,7 @@ window.SCHEDA = {
   ruolo: 'Allieva',
   data: '27/11/2026',
   durata: '15–30 minuti',
+  autore: 'Dott.ssa Morena Anastasi',
   sottotitolo: 'Programma di lavoro personalizzato',
   titolo: 'Scheda di Allenamento e Riequilibrio Posturale',
 

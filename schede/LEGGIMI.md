@@ -14,6 +14,8 @@ Scheda di allenamento personalizzata per un cliente, con la grafica del sito Che
 2. Compila regole, sezioni e blocchi. Nei testi `**parola**` diventa grassetto; in "serie" un a capo separa destra e sinistra. Un blocco con tre `colonne` non ha la colonna delle serie.
 3. Apri `schede/?p=<nome>`.
 
+La scheda è firmata da chi la prepara (campo `autore`, di norma la Dott.ssa Morena Anastasi).
+
 Privacy: solo il nome di battesimo. Mai cognome, età, farmaci, diagnosi o referti.
 
 ## PDF

@@ -136,11 +136,12 @@
   }
   function disegna(d) {
     var titolo = d.titolo || 'Scheda di Allenamento e Riequilibrio Posturale';
+    var autore = d.autore || 'Dott.ssa Morena Anastasi';
     document.title = 'Che Postura · Scheda di allenamento di ' + (d.nome || '');
     document.getElementById('chi').textContent = 'Scheda di ' + (d.nome || '');
     var h = '<p class="kicker">Che Postura · Kinesiologia Studio · ' + esc(d.sottotitolo || 'Programma di lavoro personalizzato') + '</p>'
       + '<h1>' + esc(titolo) + '</h1>'
-      + '<p class="meta"><strong>' + esc(d.ruolo || 'Allieva') + ':</strong> ' + esc(d.nome) + '<span class="sep">|</span><strong>Data:</strong> ' + esc(d.data) + (d.durata ? '<span class="sep">|</span><strong>Durata moduli:</strong> ' + esc(d.durata) : '') + '</p>';
+      + '<p class="meta"><strong>' + esc(d.ruolo || 'Allieva') + ':</strong> ' + esc(d.nome) + '<span class="sep">|</span><strong>Data:</strong> ' + esc(d.data) + (d.durata ? '<span class="sep">|</span><strong>Durata moduli:</strong> ' + esc(d.durata) : '') + '<span class="sep">|</span><strong>A cura di:</strong> ' + esc(autore) + '</p>';
     if (d.regole && d.regole.length) h += par(d.regole, 'regole');
     (d.sezioni || []).forEach(function (sez, i) {
       h += '<h2>' + (i + 1) + '. ' + ric(sez.titolo) + '</h2>';
@@ -152,8 +153,8 @@
       });
     });
     if (d.chiusura && d.chiusura.length) h += par(d.chiusura, 'regole');
-    h += '<p class="tutela">Le misure posturali sono misure, non diagnosi: la diagnosi è di competenza medica. Trattamenti e attività motoria non sostituiscono le terapie del medico. In caso di dolore acuto, vertigini o formicolii che non passano cambiando posizione, fermati e parlane con noi.</p>';
-    h += '<div class="pie"><span class="nomi">Dott. Davide Scuderi · Dott.ssa Morena Anastasi</span><span>Che Postura · Kinesiologia Studio · Scheda di ' + esc(d.nome) + ' · ' + esc(d.data) + '</span></div>';
+    h += '<p class="tutela">' + ric(d.nota || 'L\'attività motoria non sostituisce le terapie del medico. In caso di dolore acuto, vertigini o formicolii che non passano cambiando posizione, fermati e avvisa chi ti segue.') + '</p>';
+    h += '<div class="pie"><span class="nomi">A cura di ' + esc(autore) + '</span><span>Che Postura · Kinesiologia Studio · Scheda di ' + esc(d.nome) + ' · ' + esc(d.data) + '</span></div>';
     foglio.innerHTML = h;
   }
 })();
