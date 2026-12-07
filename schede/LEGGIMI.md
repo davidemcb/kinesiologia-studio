@@ -9,6 +9,7 @@ Scheda di allenamento personalizzata di un cliente, a slide, con la stessa grafi
 | `piani/_modello.js` | Il modello vuoto da copiare, con i campi spiegati |
 | `piani/monia.js` | Esempio compilato |
 | `pdf/` | I PDF esportati |
+| `PROMPT.md` | Il prompt da incollare a Claude per fare una nuova scheda |
 
 ## Nuova scheda
 
