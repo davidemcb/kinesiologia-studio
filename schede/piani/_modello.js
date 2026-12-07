@@ -22,9 +22,10 @@ window.SCHEDA = {
       intro: [{ t: 'Obiettivo:', testo: 'a cosa serve questa parte.' }],
       blocchi: [
         {
-          colonne: ['Tempo e Fase', 'Esecuzione e Ascolto Corporeo', 'Respiro e Accortezze', 'Durata'],
+          // Con tre colonne la tabella non ha la colonna delle serie.
+          colonne: ['Fase', 'Esecuzione e Ascolto Corporeo', 'Respiro e Accortezze'],
           righe: [
-            { nome: 'Min 0:00 – 1:00', attrezzo: 'Nome della fase', esecuzione: 'Cosa fare.', respiro: 'Come respirare.', serie: '1 minuto' }
+            { nome: 'Nome della fase', esecuzione: 'Cosa fare.', respiro: 'Come respirare.' }
           ]
         }
       ]

@@ -4,17 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Che Postura! · Scheda di Allenamento</title>
+<meta name="theme-color" content="#2F5D51">
+<title>Che Postura · Scheda di Allenamento</title>
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
   /* Scheda di allenamento personalizzata: foglio A4, tabelle con intestazione verde, stampa in PDF.
      I contenuti arrivano da piani/<nome>.js (vedi LEGGIMI.md). */
   :root {
-    --teal: #2B5955; --teal-dark: #163331; --ink: #1E293B; --muted: #475569; --muted-2: #64748B;
-    --line: #CBD5E1; --soft: #F8FAFC; --bg: #E9ECEF; --font: Arial, Helvetica, 'Liberation Sans', sans-serif;
+    /* Stessa tavolozza e stessi caratteri del sito Che Postura */
+    --teal: #2F5D51; --teal-dark: #24493F; --ink: #22302B; --muted: #5C6B64; --muted-2: #6E7D76;
+    --line: #DDE0D2; --soft: #F4F3EC; --soft-2: #E2ECE5; --bg: #ECEDE3; --accent: #C98632;
+    --font: 'Instrument Sans', -apple-system, 'Segoe UI', Arial, sans-serif; --font-display: 'Fraunces', Georgia, serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   strong { font-weight: 700; }
   em { font-style: italic; }
 
@@ -24,34 +31,37 @@
 
   .foglio { background: #fff; width: 210mm; max-width: 100%; margin: 18px auto; padding: 16mm 16mm 18mm; box-shadow: 0 2px 14px rgba(0,0,0,.10); }
 
-  .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); margin: 0 0 4px; }
-  h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 6px; color: var(--ink); }
+  .kicker { font-size: 8pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 22pt; line-height: 1.15; margin: 0 0 8px; color: var(--teal); }
   .meta { font-size: 9.5pt; color: var(--muted); margin: 0 0 14px; }
   .meta strong { color: var(--ink); }
   .meta .sep { margin: 0 6px; color: var(--line); }
 
-  .regole { background: var(--soft); border-left: 4px solid var(--teal); padding: 10px 14px; margin: 0 0 18px; font-size: 9.5pt; line-height: 1.5; }
+  .regole { background: var(--soft-2); border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 0 0 18px; font-size: 9.5pt; line-height: 1.5; }
   .regole p { margin: 0 0 6px; }
   .regole p:last-child { margin-bottom: 0; }
 
-  h2 { font-size: 14pt; color: var(--ink); margin: 20px 0 8px; line-height: 1.25; }
-  h3 { font-size: 11.5pt; color: var(--teal-dark); margin: 16px 0 6px; }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 15pt; color: var(--teal); margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); line-height: 1.25; }
+  h3 { font-family: var(--font-display); font-weight: 600; font-size: 12pt; color: var(--ink); margin: 16px 0 6px; }
   .intro { font-size: 9.5pt; color: var(--muted); font-style: italic; margin: 0 0 10px; line-height: 1.5; }
   .intro p { margin: 0 0 4px; }
   .intro strong { font-style: italic; }
 
   table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 9pt; line-height: 1.4; }
-  thead th { background: var(--teal); color: #fff; font-weight: 700; text-align: left; padding: 8px 9px; font-size: 8.5pt; }
+  thead th { background: var(--teal); color: #F2F7F3; font-weight: 600; text-align: left; padding: 8px 9px; font-size: 8.5pt; }
   thead th:first-child { border-radius: 4px 0 0 0; } thead th:last-child { border-radius: 0 4px 0 0; }
   tbody td { padding: 9px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
   tbody tr:nth-child(even) td { background: var(--soft); }
+  tbody tr:last-child td { border-bottom: 2px solid var(--line); }
   td.nome { font-weight: 700; width: 22%; }
   td.nome .sub { display: block; font-weight: 400; color: var(--muted-2); font-size: 8.5pt; margin-top: 2px; }
-  td.serie { font-weight: 700; width: 14%; white-space: nowrap; }
+  td.serie { font-weight: 700; width: 14%; white-space: nowrap; color: var(--teal-dark); }
   td.resp { width: 22%; }
+  table.tre td.resp { width: 30%; }
   td.resp strong { font-weight: 700; }
 
-  .pie { margin-top: 22px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 8pt; color: var(--muted-2); display: flex; justify-content: space-between; }
+  .pie { margin-top: 22px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 8pt; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+  .pie .nomi { color: var(--ink); font-weight: 600; }
   .tutela { margin-top: 14px; font-size: 8pt; color: var(--muted-2); line-height: 1.45; }
   .errore { background: #fff; margin: 40px auto; max-width: 560px; padding: 24px; border-radius: 10px; border: 1px solid var(--line); }
 
@@ -68,7 +78,7 @@
     tbody td { border: 0; padding: 6px 12px; }
     td.serie { white-space: normal; }
     td[data-etichetta]::before { content: attr(data-etichetta); display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
-    td.nome { background: var(--soft) !important; padding-top: 10px; padding-bottom: 10px; }
+    td.nome { background: var(--soft-2) !important; padding-top: 10px; padding-bottom: 10px; }
     .pie { flex-direction: column; gap: 4px; }
   }
 
@@ -110,23 +120,25 @@
     }).join('') + '</div>';
   }
   function tabella(b) {
+    // Tre colonne (senza serie) o quattro: lo decide la lunghezza di "colonne".
     var col = b.colonne || ['Esercizio e Attrezzo', 'Esecuzione Pratica', 'Respirazione', 'Serie / Reps'];
-    var h = '<table><thead><tr>' + col.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    var conSerie = col.length > 3;
+    var h = '<table class="' + (conSerie ? 'quattro' : 'tre') + '"><thead><tr>' + col.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
     (b.righe || []).forEach(function (r) {
       h += '<tr>'
         + '<td class="nome" data-etichetta="' + esc(col[0]) + '">' + ric(r.nome) + (r.attrezzo ? '<span class="sub">' + ric(r.attrezzo) + '</span>' : '') + '</td>'
         + '<td class="esec" data-etichetta="' + esc(col[1]) + '">' + ric(r.esecuzione) + '</td>'
         + '<td class="resp" data-etichetta="' + esc(col[2]) + '">' + ric(r.respiro) + '</td>'
-        + '<td class="serie" data-etichetta="' + esc(col[3]) + '">' + ric(r.serie).replace(/\n/g, '<br>') + '</td>'
+        + (conSerie ? '<td class="serie" data-etichetta="' + esc(col[3]) + '">' + ric(r.serie).replace(/\n/g, '<br>') + '</td>' : '')
         + '</tr>';
     });
     return h + '</tbody></table>';
   }
   function disegna(d) {
     var titolo = d.titolo || 'Scheda di Allenamento e Riequilibrio Posturale';
-    document.title = 'Che Postura! Piano di Allenamento Personalizzato – ' + (d.nome || '');
+    document.title = 'Che Postura · Scheda di allenamento di ' + (d.nome || '');
     document.getElementById('chi').textContent = 'Scheda di ' + (d.nome || '');
-    var h = '<p class="kicker">Che Postura! · ' + esc(d.sottotitolo || 'Programma di lavoro personalizzato') + '</p>'
+    var h = '<p class="kicker">Che Postura · Kinesiologia Studio · ' + esc(d.sottotitolo || 'Programma di lavoro personalizzato') + '</p>'
       + '<h1>' + esc(titolo) + '</h1>'
       + '<p class="meta"><strong>' + esc(d.ruolo || 'Allieva') + ':</strong> ' + esc(d.nome) + '<span class="sep">|</span><strong>Data:</strong> ' + esc(d.data) + (d.durata ? '<span class="sep">|</span><strong>Durata moduli:</strong> ' + esc(d.durata) : '') + '</p>';
     if (d.regole && d.regole.length) h += par(d.regole, 'regole');
@@ -141,7 +153,7 @@
     });
     if (d.chiusura && d.chiusura.length) h += par(d.chiusura, 'regole');
     h += '<p class="tutela">Le misure posturali sono misure, non diagnosi: la diagnosi è di competenza medica. Trattamenti e attività motoria non sostituiscono le terapie del medico. In caso di dolore acuto, vertigini o formicolii che non passano cambiando posizione, fermati e parlane con noi.</p>';
-    h += '<div class="pie"><span>Che Postura! · Scheda Personalizzata – ' + esc(d.nome) + '</span><span>' + esc(d.data) + '</span></div>';
+    h += '<div class="pie"><span class="nomi">Dott. Davide Scuderi · Dott.ssa Morena Anastasi</span><span>Che Postura · Kinesiologia Studio · Scheda di ' + esc(d.nome) + ' · ' + esc(d.data) + '</span></div>';
     foglio.innerHTML = h;
   }
 })();
