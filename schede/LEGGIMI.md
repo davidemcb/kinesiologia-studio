@@ -17,6 +17,10 @@ Scheda di allenamento personalizzata di un cliente, a slide, con la stessa grafi
 2. Compila copertina, regole, sezioni e blocchi. Nei testi `**parola**` diventa grassetto; in "serie" un a capo separa destra e sinistra. Un blocco con tre `colonne` non ha la colonna delle serie. Una tabella con più di 8 righe continua da sola nella slide dopo.
 3. Apri `schede/?p=<nome>` e controlla. Con **Salva in PDF** (o Ctrl+P) esce un PDF a slide 16:9 come il modello.
 
+## PDF in verticale
+
+Con `schede/?p=<nome>&f=v` il PDF esce in verticale (A4), una slide per pagina, con la stessa grafica. A schermo la pagina non cambia. Se in verticale una tabella può stare in meno pagine, nel file dati si mette `righePerSlideVerticale`. I PDF verticali si salvano come `pdf/<nome>-verticale.pdf`.
+
 ## Privacy
 
 La pagina non è indicizzata (`noindex`) e non compare nel sito. Nel file dati solo il nome di battesimo: niente cognome, età, farmaci, diagnosi o referti.

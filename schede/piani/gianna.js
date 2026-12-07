@@ -10,6 +10,7 @@ window.SCHEDA = {
   intro: 'La scheda ha tre parti, da fare una dopo l\'altra: l\'attivazione, la parte alta alla stazione multifunzione, la parte bassa con il core. Alla fine trovi il defaticamento.',
   firma: 'Dott.ssa Morena Anastasi · Chinesiologa · Che Postura! · Modena',
   pie: 'Che Postura! · La scheda di Gianna',
+  righePerSlideVerticale: 8,   // in verticale (?f=v) i sei esercizi della parte alta stanno in una pagina
   righePerSlide: 3,   // la parte alta (6 esercizi) non sta in una slide sola: va su due, tre esercizi per slide
 
   regoleEtichetta: 'Le regole che valgono sempre',

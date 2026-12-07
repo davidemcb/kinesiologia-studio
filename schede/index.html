@@ -146,6 +146,21 @@ table.tre td.resp{width:30%}
 (function(){
   var slug = new URLSearchParams(location.search).get('p') || '';
   var app = document.getElementById('app');
+  // ?f=v: il PDF esce in verticale (A4), una slide per pagina. A schermo la pagina resta uguale.
+  var verticale = new URLSearchParams(location.search).get('f') === 'v';
+  if(verticale){
+    var st = document.createElement('style');
+    st.textContent = '@media print{@page{size:210mm 297mm;margin:0}' +
+      '.slide{height:297mm;padding:60px 48px 36px}' +
+      'h1{font-size:76px}h2{font-size:34px;margin-bottom:18px}.sottotitolo{font-size:26px}.intro{font-size:16px}' +
+      '.griglia.c2,.griglia.c3,.contatti{grid-template-columns:1fr}.contatti{gap:36px}' +
+      '.card{padding:24px 28px}.card h3{font-size:21px}.card li,.card p{font-size:16.5px}.nota{font-size:14px}.avviso{font-size:15px}.contatti ul{font-size:17px}.persona .riga,.riquadro p{font-size:15.5px}' +
+      'table,td,td:first-child{font-size:15px}th{padding:9px 10px}td{padding:11px 10px}td:first-child{width:21%}td:first-child small{font-size:12.5px}td.serie{white-space:normal;width:15%}' +
+      'table.fitta,table.fitta td,table.fitta td:first-child{font-size:14px}table.fitta td{padding:9px 10px}' +
+      '.riquadro{max-width:none;margin-left:0}' +
+      '.bollino{top:48px;right:48px}}';
+    document.head.appendChild(st);
+  }
   if(!/^[a-z0-9-]{1,40}$/.test(slug)){
     app.innerHTML = '<div class="errore"><p>Manca il nome della scheda nell’indirizzo.</p><p>Esempio: <code>schede/?p=monia</code></p></div>';
     return;
@@ -191,7 +206,7 @@ table.tre td.resp{width:30%}
     var nome = S.nome || '';
     document.title = 'Scheda di allenamento di ' + nome + ' — Che Postura!';
     var piede = S.pie || 'Che Postura! · Scheda di allenamento di ' + nome;
-    var MAX = S.righePerSlide || 8;   // oltre, la tabella continua nella slide dopo
+    var MAX = (verticale && S.righePerSlideVerticale) || S.righePerSlide || 8;   // oltre, la tabella continua nella slide dopo
     var n = 0, out = [];
     function slide(tema, sez, html, extra){
       n++;
