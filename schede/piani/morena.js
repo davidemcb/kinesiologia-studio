@@ -1,10 +1,9 @@
-// Scheda di Monia – esempio compilato (dal piano del 27/11/2026).
+// Scheda di Morena (27/11/2026).
 window.SCHEDA = {
-  nome: 'Monia',
+  nome: 'Morena',
   ruolo: 'Allieva',
   data: '27/11/2026',
   durata: '15–30 minuti',
-  autore: 'Dott.ssa Morena Anastasi',
   sottotitolo: 'Programma di lavoro personalizzato',
   titolo: 'Scheda di Allenamento e Riequilibrio Posturale',
 

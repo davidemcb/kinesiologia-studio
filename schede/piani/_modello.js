@@ -6,7 +6,7 @@ window.SCHEDA = {
   ruolo: 'Allieva',                 // oppure 'Allievo'
   data: 'gg/mm/aaaa',
   durata: '15–30 minuti',           // durata dei moduli, può mancare
-  autore: 'Dott.ssa Morena Anastasi', // chi firma la scheda (in testa e in piè di pagina)
+  // autore: 'Nome Cognome',       // facoltativo: se c'è, compare "A cura di" in testa
   // nota: 'frase finale al posto di quella predefinita sull\'attività motoria che non sostituisce le terapie del medico'
   sottotitolo: 'Programma di lavoro personalizzato',
   titolo: 'Scheda di Allenamento e Riequilibrio Posturale',
