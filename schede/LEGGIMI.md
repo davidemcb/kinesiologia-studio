@@ -1,21 +1,21 @@
 # Schede di allenamento
 
-Scheda di allenamento personalizzata per un cliente, con la grafica del sito Che Postura (caratteri Fraunces e Instrument Sans, verde dello studio): foglio A4, regole in cima, sezioni numerate, tabelle con intestazione verde, stampa in PDF.
+Scheda di allenamento personalizzata di un cliente, a slide, con la stessa grafica del PDF "Tre sedute con Morena" e della pagina `percorso/`: copertina verde scuro, slide crema con riquadri e tabelle, etichette arancioni, caratteri Fraunces e Instrument Sans. Le schede le prepara Morena; la grafica è questa pagina.
 
 | File | Cosa fa |
 |---|---|
-| `index.html` | La pagina: legge `?p=nome` e carica `piani/nome.js`. Pulsante "Scarica in PDF" (stampa del browser) |
-| `piani/_modello.js` | Modello vuoto da copiare per un nuovo cliente, con i campi spiegati |
-| `piani/morena.js` | Scheda di Morena, anche come esempio compilato |
+| `index.html` | La grafica e il motore: legge la scheda dal parametro `?p=` e costruisce le slide |
+| `piani/<nome>.js` | I dati di una persona. Uno per cliente |
+| `piani/_modello.js` | Il modello vuoto da copiare, con i campi spiegati |
+| `piani/monia.js` | Esempio compilato |
+| `pdf/` | I PDF esportati |
 
-## Nuovo cliente
+## Nuova scheda
 
-1. Copia `piani/_modello.js` in `piani/<nome>.js` (nome di battesimo in minuscolo, senza accenti).
-2. Compila regole, sezioni e blocchi. Nei testi `**parola**` diventa grassetto; in "serie" un a capo separa destra e sinistra. Un blocco con tre `colonne` non ha la colonna delle serie.
-3. Apri `schede/?p=<nome>`.
+1. Copia `piani/_modello.js` in `piani/<nome>.js` (solo minuscole, numeri e trattini).
+2. Compila copertina, regole, sezioni e blocchi. Nei testi `**parola**` diventa grassetto; in "serie" un a capo separa destra e sinistra. Un blocco con tre `colonne` non ha la colonna delle serie. Una tabella con più di 8 righe continua da sola nella slide dopo.
+3. Apri `schede/?p=<nome>` e controlla. Con **Salva in PDF** (o Ctrl+P) esce un PDF a slide 16:9 come il modello.
 
-Privacy: solo il nome di battesimo. Mai cognome, età, farmaci, diagnosi o referti.
+## Privacy
 
-## PDF
-
-Dal browser: "Scarica in PDF" e salvare come PDF (formato A4, sfondi attivi). Con Playwright: `page.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true })`, con il piè di pagina "Che Postura · Scheda di Nome · pagina x di y" tramite `displayHeaderFooter`.
+La pagina non è indicizzata (`noindex`) e non compare nel sito. Nel file dati solo il nome di battesimo: niente cognome, età, farmaci, diagnosi o referti.
