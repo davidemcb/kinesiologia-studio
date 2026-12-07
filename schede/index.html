@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Che Postura! · Scheda di Allenamento</title>
+<style>
+  /* Scheda di allenamento personalizzata: foglio A4, tabelle con intestazione verde, stampa in PDF.
+     I contenuti arrivano da piani/<nome>.js (vedi LEGGIMI.md). */
+  :root {
+    --teal: #2B5955; --teal-dark: #163331; --ink: #1E293B; --muted: #475569; --muted-2: #64748B;
+    --line: #CBD5E1; --soft: #F8FAFC; --bg: #E9ECEF; --font: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+
+  .barra { display: flex; gap: 10px; justify-content: center; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .barra button { font: inherit; font-weight: 700; color: #fff; background: var(--teal); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .barra button:hover { background: var(--teal-dark); }
+
+  .foglio { background: #fff; width: 210mm; max-width: 100%; margin: 18px auto; padding: 16mm 16mm 18mm; box-shadow: 0 2px 14px rgba(0,0,0,.10); }
+
+  .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); margin: 0 0 4px; }
+  h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 6px; color: var(--ink); }
+  .meta { font-size: 9.5pt; color: var(--muted); margin: 0 0 14px; }
+  .meta strong { color: var(--ink); }
+  .meta .sep { margin: 0 6px; color: var(--line); }
+
+  .regole { background: var(--soft); border-left: 4px solid var(--teal); padding: 10px 14px; margin: 0 0 18px; font-size: 9.5pt; line-height: 1.5; }
+  .regole p { margin: 0 0 6px; }
+  .regole p:last-child { margin-bottom: 0; }
+
+  h2 { font-size: 14pt; color: var(--ink); margin: 20px 0 8px; line-height: 1.25; }
+  h3 { font-size: 11.5pt; color: var(--teal-dark); margin: 16px 0 6px; }
+  .intro { font-size: 9.5pt; color: var(--muted); font-style: italic; margin: 0 0 10px; line-height: 1.5; }
+  .intro p { margin: 0 0 4px; }
+  .intro strong { font-style: italic; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 9pt; line-height: 1.4; }
+  thead th { background: var(--teal); color: #fff; font-weight: 700; text-align: left; padding: 8px 9px; font-size: 8.5pt; }
+  thead th:first-child { border-radius: 4px 0 0 0; } thead th:last-child { border-radius: 0 4px 0 0; }
+  tbody td { padding: 9px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: var(--soft); }
+  td.nome { font-weight: 700; width: 22%; }
+  td.nome .sub { display: block; font-weight: 400; color: var(--muted-2); font-size: 8.5pt; margin-top: 2px; }
+  td.serie { font-weight: 700; width: 14%; white-space: nowrap; }
+  td.resp { width: 22%; }
+  td.resp strong { font-weight: 700; }
+
+  .pie { margin-top: 22px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 8pt; color: var(--muted-2); display: flex; justify-content: space-between; }
+  .tutela { margin-top: 14px; font-size: 8pt; color: var(--muted-2); line-height: 1.45; }
+  .errore { background: #fff; margin: 40px auto; max-width: 560px; padding: 24px; border-radius: 10px; border: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    .foglio { padding: 18px 14px 24px; margin: 0; box-shadow: none; }
+    h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 16px; }
+    .meta, .regole, .intro, table { font-size: 14px; }
+    .meta .sep { display: block; height: 0; overflow: hidden; }
+    table, tbody, tr, td { display: block; width: 100% !important; }
+    thead { display: none; }
+    tbody tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; padding: 4px 0; background: #fff; overflow: hidden; }
+    tbody tr:nth-child(even) td { background: transparent; }
+    tbody td { border: 0; padding: 6px 12px; }
+    td.serie { white-space: normal; }
+    td[data-etichetta]::before { content: attr(data-etichetta); display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
+    td.nome { background: var(--soft) !important; padding-top: 10px; padding-bottom: 10px; }
+    .pie { flex-direction: column; gap: 4px; }
+  }
+
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  @media print {
+    body { background: #fff; font-size: 10pt; }
+    .barra, .pie { display: none; }
+    .foglio { width: auto; max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; }
+    .intro { break-after: avoid; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    .regole { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="barra no-print"><span id="chi"></span><button type="button" onclick="window.print()">Scarica in PDF</button></div>
+<main class="foglio" id="foglio" aria-live="polite"></main>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var nome = (qs.get('p') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  var foglio = document.getElementById('foglio');
+  if (!nome) { foglio.innerHTML = '<div class="errore"><h2>Quale scheda?</h2><p>Apri la pagina come <code>schede/?p=nome</code>, dove <code>nome</code> è il file in <code>piani/</code> (per esempio <code>?p=monia</code>).</p></div>'; return; }
+  var s = document.createElement('script');
+  s.src = 'piani/' + nome + '.js';
+  s.onerror = function () { foglio.innerHTML = '<div class="errore"><h2>Scheda non trovata</h2><p>Non esiste il file <code>piani/' + nome + '.js</code>.</p></div>'; };
+  s.onload = function () { disegna(window.SCHEDA || {}); };
+  document.head.appendChild(s);
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Testo con **grassetto** e _corsivo_, tutto il resto viene protetto.
+  function ric(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])_([^_]+)_/g, '$1<em>$2</em>'); }
+  function par(lista, cls) {
+    return '<div class="' + cls + '">' + (lista || []).map(function (p) {
+      if (typeof p === 'string') return '<p>' + ric(p) + '</p>';
+      return '<p>' + (p.t ? '<strong>' + ric(p.t) + '</strong> ' : '') + ric(p.testo) + '</p>';
+    }).join('') + '</div>';
+  }
+  function tabella(b) {
+    var col = b.colonne || ['Esercizio e Attrezzo', 'Esecuzione Pratica', 'Respirazione', 'Serie / Reps'];
+    var h = '<table><thead><tr>' + col.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    (b.righe || []).forEach(function (r) {
+      h += '<tr>'
+        + '<td class="nome" data-etichetta="' + esc(col[0]) + '">' + ric(r.nome) + (r.attrezzo ? '<span class="sub">' + ric(r.attrezzo) + '</span>' : '') + '</td>'
+        + '<td class="esec" data-etichetta="' + esc(col[1]) + '">' + ric(r.esecuzione) + '</td>'
+        + '<td class="resp" data-etichetta="' + esc(col[2]) + '">' + ric(r.respiro) + '</td>'
+        + '<td class="serie" data-etichetta="' + esc(col[3]) + '">' + ric(r.serie).replace(/\n/g, '<br>') + '</td>'
+        + '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function disegna(d) {
+    var titolo = d.titolo || 'Scheda di Allenamento e Riequilibrio Posturale';
+    document.title = 'Che Postura! Piano di Allenamento Personalizzato – ' + (d.nome || '');
+    document.getElementById('chi').textContent = 'Scheda di ' + (d.nome || '');
+    var h = '<p class="kicker">Che Postura! · ' + esc(d.sottotitolo || 'Programma di lavoro personalizzato') + '</p>'
+      + '<h1>' + esc(titolo) + '</h1>'
+      + '<p class="meta"><strong>' + esc(d.ruolo || 'Allieva') + ':</strong> ' + esc(d.nome) + '<span class="sep">|</span><strong>Data:</strong> ' + esc(d.data) + (d.durata ? '<span class="sep">|</span><strong>Durata moduli:</strong> ' + esc(d.durata) : '') + '</p>';
+    if (d.regole && d.regole.length) h += par(d.regole, 'regole');
+    (d.sezioni || []).forEach(function (sez, i) {
+      h += '<h2>' + (i + 1) + '. ' + ric(sez.titolo) + '</h2>';
+      if (sez.intro && sez.intro.length) h += par(sez.intro, 'intro');
+      (sez.blocchi || []).forEach(function (b) {
+        if (b.titolo) h += '<h3>' + ric(b.titolo) + '</h3>';
+        if (b.intro && b.intro.length) h += par(b.intro, 'intro');
+        h += tabella(b);
+      });
+    });
+    if (d.chiusura && d.chiusura.length) h += par(d.chiusura, 'regole');
+    h += '<p class="tutela">Le misure posturali sono misure, non diagnosi: la diagnosi è di competenza medica. Trattamenti e attività motoria non sostituiscono le terapie del medico. In caso di dolore acuto, vertigini o formicolii che non passano cambiando posizione, fermati e parlane con noi.</p>';
+    h += '<div class="pie"><span>Che Postura! · Scheda Personalizzata – ' + esc(d.nome) + '</span><span>' + esc(d.data) + '</span></div>';
+    foglio.innerHTML = h;
+  }
+})();
+</script>
+</body>
+</html>
