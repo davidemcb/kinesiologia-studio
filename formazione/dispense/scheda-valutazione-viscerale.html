@@ -2,9 +2,9 @@
 <html lang="it"><head><meta charset="utf-8">
 <title>Scheda di valutazione viscerale</title>
 <style>
-@page { size: A4; margin: 10mm 11mm; }
+@page { size: A4; margin: 8mm 10mm; }
 * { box-sizing: border-box; }
-body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #1A1A1A; font-size: 9.2pt; margin: 0; line-height: 1.25; }
+body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #1A1A1A; font-size: 8.8pt; margin: 0; line-height: 1.25; }
 h1 { font-size: 15pt; margin: 0; letter-spacing: .02em; }
 .testa { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #2F5D51; padding-bottom: 4px; margin-bottom: 6px; }
 .testa small { color: #8C7B75; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; }
@@ -21,13 +21,13 @@ h2 span { color: #8C7B75; font-weight: 400; text-transform: none; letter-spacing
 table { border-collapse: collapse; width: 100%; }
 td, th { border: 1px solid #C9C3B8; padding: 2px 4px; vertical-align: top; }
 th { background: #ECEDE3; font-weight: 600; text-align: left; font-size: 8.3pt; }
-.griglia td { height: 62px; width: 33.3%; }
+.griglia td { height: 42px; width: 33.3%; }
 .griglia .nome { font-weight: 700; font-size: 8.3pt; display: block; }
 .griglia .leg { color: #8C7B75; font-size: 7.6pt; display: block; margin-top: 2px; }
-.griglia.dopo td { height: 48px; }
+.griglia.dopo td { height: 32px; }
 .ascolto { display: flex; gap: 8px; align-items: center; }
 .ascolto svg { flex: none; }
-.note { height: 96px; }
+.note { height: 40px; }
 .piede { margin-top: 10px; border-top: 1px solid #DDD9D0; padding-top: 3px; color: #8C7B75; font-size: 7.6pt; display: flex; justify-content: space-between; }
 .r { color: #C00000; font-weight: 600; }
 </style></head><body>
@@ -87,13 +87,13 @@ th { background: #ECEDE3; font-weight: 600; text-align: left; font-size: 8.3pt; 
     </div>
   </div>
   <div>
-    <h2>5 · Le 4 valvole</h2>
+    <h2>5 · Le 4 valvole <span>riequilibrio con mano sotto e mano sopra</span></h2>
     <table>
-      <tr><th style="width:34%">Valvola</th><th>Dolente</th><th>Spastica</th><th>Ipotonica</th><th>Dopo</th></tr>
-      <tr><td>C · cardias (sotto xifoide)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td><span class="chk"></span></td><td><span class="chk"></span></td><td></td></tr>
-      <tr><td>P · piloro (L1, dx)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td><span class="chk"></span></td><td><span class="chk"></span></td><td></td></tr>
-      <tr><td>V · ileocecale (McBurney)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td><span class="chk"></span> chiusa</td><td><span class="chk"></span> aperta</td><td></td></tr>
-      <tr><td>H · retto-sigma (FIS)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td><span class="chk"></span></td><td><span class="chk"></span></td><td></td></tr>
+      <tr><th style="width:36%">Valvola</th><th>Dolente</th><th>Respiro arriva</th><th>Dopo</th></tr>
+      <tr><td>C · cardias (sotto xifoide)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>meglio&nbsp;<span class="chk"></span> uguale&nbsp;<span class="chk"></span></td></tr>
+      <tr><td>P · piloro (L1, dx)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>meglio&nbsp;<span class="chk"></span> uguale&nbsp;<span class="chk"></span></td></tr>
+      <tr><td>V · ileocecale (McBurney)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>meglio&nbsp;<span class="chk"></span> uguale&nbsp;<span class="chk"></span></td></tr>
+      <tr><td>H · retto-sigma (FIS)</td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>sì&nbsp;<span class="chk"></span> no&nbsp;<span class="chk"></span></td><td>meglio&nbsp;<span class="chk"></span> uguale&nbsp;<span class="chk"></span></td></tr>
     </table>
   </div>
 </div>
@@ -120,5 +120,14 @@ th { background: #ECEDE3; font-weight: 600; text-align: left; font-size: 8.3pt; 
   </div>
 </div>
 
-<div class="piede"><span>T: C caldo · N neutro · F freddo &nbsp;|&nbsp; D: M morbido · T teso · D duro &nbsp;|&nbsp; Dol: 0–10 detto dal cliente, mai oltre 4 durante il lavoro &nbsp;|&nbsp; R: S sì · P poco · N no</span><span style="white-space:nowrap;margin-left:12px">Metodo Davide Scuderi · Viscerale 2° livello</span></div>
+<h2>Legenda <span>cosa vuol dire ogni sigla e cosa suggerisce</span></h2>
+<div class="box" style="font-size:7.9pt;line-height:1.2">
+<table style="border:0">
+<tr><td style="border:0;width:25%;padding:1px 4px;vertical-align:top"><b>T · temperatura</b><br><b>C</b> caldo: zona ben irrorata, spesso in tensione o infiammata; si lavora con leggerezza<br><b>N</b> neutro: normale<br><b>F</b> freddo: poco sangue, tono simpatico, zona "spenta": prima si scalda con i pindas, poi si tratta</td>
+<td style="border:0;width:25%;padding:1px 4px;vertical-align:top"><b>D · densità</b><br><b>M</b> morbido: normale, il dito entra in espiro<br><b>T</b> teso: difesa della parete o tensione viscerale; si entra piano, in espiro<br><b>D</b> duro: aderenza, organo pieno o contratto; non si forza, si torna dopo le fasi 1 e 2</td>
+<td style="border:0;width:25%;padding:1px 4px;vertical-align:top"><b>Dol · dolorabilità</b><br><b>0</b> nessuna · <b>1–3</b> fastidio, si può lavorare<br><b>4</b> il limite durante il lavoro: si alleggerisce<br><b>5–10</b> non si lavora sul punto; se il dolore è acuto, con febbre o rimbalzo, al medico</td>
+<td style="border:0;width:25%;padding:1px 4px;vertical-align:top"><b>R · respiro</b><br><b>S</b> sì: il quadrante si solleva con l'inspiro, è libero<br><b>P</b> poco: si muove meno degli altri, va trattato<br><b>N</b> no: non si muove, è il quadrante prioritario da cui partire in fase 3<br><b>Dopo:</b> la differenza tra mappa prima e mappa dopo è il risultato</td></tr>
+</table>
+</div>
+<div class="piede"><span>Scheda del corso Trattamento Kinesiologico Viscerale 2° livello</span><span style="white-space:nowrap;margin-left:12px">Metodo Davide Scuderi · Viscerale 2° livello</span></div>
 </body></html>
