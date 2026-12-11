@@ -64,5 +64,4 @@ Il problema era già passato e poi tornato? | una scelta | No è la prima volta,
 == Cosa cerchi da noi
 Cosa vorresti | una scelta | Una seduta singola per il problema di adesso, Capire la causa e risolverla con un percorso, Essere seguito/a nel tempo per il mio benessere, Non lo so ancora
 Tra 3 mesi, cosa vorresti poter dire di te? | testo lungo
-Giorni e orari in cui sei più libero/a | testo | es. mattina presto, martedì e giovedì…
 C'è altro che vuoi dirci? | testo lungo
