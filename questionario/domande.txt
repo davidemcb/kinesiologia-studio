@@ -63,8 +63,6 @@ Il problema era già passato e poi tornato? | una scelta | No è la prima volta,
 
 == Cosa cerchi da noi
 Cosa vorresti | una scelta | Una seduta singola per il problema di adesso, Capire la causa e risolverla con un percorso, Essere seguito/a nel tempo per il mio benessere, Non lo so ancora
-Sei disposto/a a fare esercizi a casa tra una seduta e l'altra? | una scelta | Sì volentieri, Sì se sono pochi e brevi, Preferisco di no
-Dopo la valutazione, ti interesserebbe un lavoro sul movimento con Morena, a casa tua o in struttura? | una scelta | Sì, Forse dopo aver capito la situazione, No
 Tra 3 mesi, cosa vorresti poter dire di te? | testo lungo
 Giorni e orari in cui sei più libero/a | testo | es. mattina presto, martedì e giovedì…
 C'è altro che vuoi dirci? | testo lungo
