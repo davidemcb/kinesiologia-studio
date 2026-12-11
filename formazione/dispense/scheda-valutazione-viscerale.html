@@ -21,13 +21,13 @@ h2 span { color: #8C7B75; font-weight: 400; text-transform: none; letter-spacing
 table { border-collapse: collapse; width: 100%; }
 td, th { border: 1px solid #C9C3B8; padding: 2px 4px; vertical-align: top; }
 th { background: #ECEDE3; font-weight: 600; text-align: left; font-size: 8.3pt; }
-.griglia td { height: 42px; width: 33.3%; }
+.griglia td { height: 46px; width: 33.3%; }
 .griglia .nome { font-weight: 700; font-size: 8.3pt; display: block; }
-.griglia .leg { color: #8C7B75; font-size: 7.6pt; display: block; margin-top: 2px; }
-.griglia.dopo td { height: 32px; }
+.griglia .leg { color: #5C5650; font-size: 7.3pt; display: block; margin-top: 2px; line-height: 1.25; }
+.griglia.dopo td { height: 46px; }
 .ascolto { display: flex; gap: 8px; align-items: center; }
 .ascolto svg { flex: none; }
-.note { height: 40px; }
+.note { height: 24px; }
 .piede { margin-top: 10px; border-top: 1px solid #DDD9D0; padding-top: 3px; color: #8C7B75; font-size: 7.6pt; display: flex; justify-content: space-between; }
 .r { color: #C00000; font-weight: 600; }
 </style></head><body>
@@ -57,22 +57,22 @@ th { background: #ECEDE3; font-weight: 600; text-align: left; font-size: 8.3pt; 
   </div>
 </div>
 
-<h2>3 · Mappa dei 9 quadranti, prima <span>T temperatura C/N/F · D densità M/T/D · Dol 0–10 · R si muove con il respiro S/P/N · cerchia le sigle</span></h2>
+<h2>3 · Mappa dei 9 quadranti, prima <span>per ogni quadrante cerchia una parola per riga; il dolore lo dice il cliente da 0 a 10; "respiro" = il quadrante si solleva con l'inspiro</span></h2>
 <table class="griglia">
   <tr>
-    <td><span class="nome">Ipocondrio dx</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
-    <td><span class="nome">Epigastrio</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
-    <td><span class="nome">Ipocondrio sx</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
+    <td><span class="nome">Ipocondrio dx</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
+    <td><span class="nome">Epigastrio</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
+    <td><span class="nome">Ipocondrio sx</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
   </tr>
   <tr>
-    <td><span class="nome">Fianco dx</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
-    <td><span class="nome">Mesogastrio</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
-    <td><span class="nome">Fianco sx</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
+    <td><span class="nome">Fianco dx</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
+    <td><span class="nome">Mesogastrio</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
+    <td><span class="nome">Fianco sx</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
   </tr>
   <tr>
-    <td><span class="nome">Fossa iliaca dx</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
-    <td><span class="nome">Ipogastrio</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
-    <td><span class="nome">Fossa iliaca sx</span><span class="leg">T C N F · D M T D · Dol __ · R S P N</span></td>
+    <td><span class="nome">Fossa iliaca dx</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
+    <td><span class="nome">Ipogastrio</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
+    <td><span class="nome">Fossa iliaca sx</span><span class="leg">Temperatura: caldo · neutro · freddo<br>Densità: morbido · teso · duro<br>Dolore ___/10 · Respiro: sì · poco · no</span></td>
   </tr>
 </table>
 
@@ -100,11 +100,11 @@ th { background: #ECEDE3; font-weight: 600; text-align: left; font-size: 8.3pt; 
 
 <div class="cols" style="margin-top:6px">
   <div style="flex:1.6">
-    <h2>6 · Mappa dopo la seduta <span>stesse sigle: la differenza è il risultato</span></h2>
+    <h2>6 · Mappa dopo la seduta <span>stesse voci: la differenza è il risultato</span></h2>
     <table class="griglia dopo">
-      <tr><td><span class="nome">Ipocondrio dx</span><span class="leg">T · D · Dol __ · R</span></td><td><span class="nome">Epigastrio</span><span class="leg">T · D · Dol __ · R</span></td><td><span class="nome">Ipocondrio sx</span><span class="leg">T · D · Dol __ · R</span></td></tr>
-      <tr><td><span class="nome">Fianco dx</span><span class="leg">T · D · Dol __ · R</span></td><td><span class="nome">Mesogastrio</span><span class="leg">T · D · Dol __ · R</span></td><td><span class="nome">Fianco sx</span><span class="leg">T · D · Dol __ · R</span></td></tr>
-      <tr><td><span class="nome">Fossa iliaca dx</span><span class="leg">T · D · Dol __ · R</span></td><td><span class="nome">Ipogastrio</span><span class="leg">T · D · Dol __ · R</span></td><td><span class="nome">Fossa iliaca sx</span><span class="leg">T · D · Dol __ · R</span></td></tr>
+      <tr><td><span class="nome">Ipocondrio dx</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td><td><span class="nome">Epigastrio</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td><td><span class="nome">Ipocondrio sx</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td></tr>
+      <tr><td><span class="nome">Fianco dx</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td><td><span class="nome">Mesogastrio</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td><td><span class="nome">Fianco sx</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td></tr>
+      <tr><td><span class="nome">Fossa iliaca dx</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td><td><span class="nome">Ipogastrio</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td><td><span class="nome">Fossa iliaca sx</span><span class="leg">caldo · neutro · freddo<br>morbido · teso · duro<br>dol ___/10 · resp: sì · poco · no</span></td></tr>
     </table>
   </div>
   <div>
