@@ -160,17 +160,18 @@ window.PIANO = {
 
   contatti: {
     etichetta: "Come si prosegue",
-    titolo: "Fissiamo il primo incontro con Morena",
+    titolo: "Per iniziare, compila il questionario di Morena",
     punti: [
-      "Scrivimi i giorni e gli orari in cui sei libera",
-      "Ti metto in contatto con Morena per la prima seduta con lei",
+      "Se vuoi iniziare il percorso, apri il link in questa pagina (o inquadra il QR) e compila il questionario",
+      "I tuoi dati arrivano direttamente a Morena",
+      "Sarà Morena a contattarti per fissare l'appuntamento della prima seduta con lei",
       "Il controllo con me lo fissiamo subito dopo"
     ],
     persone: [
       { ruolo: "Valutazione e trattamento", nome: "Dott. Davide Scuderi", riga: "348 151 4382 · Via Capilupi 21, Modena" },
       { ruolo: "Movimento e rinforzo", nome: "Dott.ssa Morena Anastasi", riga: "371 368 2776 · Morena's Gym" }
     ],
-    qr: { img: "../chepostura/qr-che-postura.png", link: "https://davidemcb.github.io/che-postura", testo: "La tua scheda Che Postura", etichetta: "davidemcb.github.io/che-postura" },
+    qr: { img: "../percorso/qr-questionario.png", link: "https://davidemcb.github.io/che-postura/questionario/", testo: "Il questionario per iniziare", etichetta: "davidemcb.github.io/che-postura/questionario" },
     nota: "Le misure posturali sono misure, non diagnosi: la diagnosi è di competenza medica. Trattamenti e attività motoria non sostituiscono le terapie del medico."
   }
 };
