@@ -16,7 +16,7 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
 .testa h1{font-family:'Fraunces','DejaVu Serif',serif;font-weight:700;font-size:40px;line-height:1.05;margin-top:4px;color:var(--verde)}
 .testa .sub{font-size:17px;color:var(--muted);margin-top:6px}
 .testa .vista{text-align:right;font-size:17px;color:var(--muted);line-height:1.35}
-.testa .vista b{display:block;color:var(--ink);font-size:19px}
+.testa .vista b{display:block;color:var(--ink);font-size:18px}
 /* mappa */
 .mappa{position:relative;display:grid;grid-template-columns:54px 1fr 54px;grid-template-rows:auto 1fr;column-gap:8px}
 .lato{writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);font-size:20px;grid-row:2}
@@ -30,10 +30,10 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
 .q.ult .n{background:var(--verde);color:#fff}
 .q h2{font-family:'Fraunces','DejaVu Serif',serif;font-weight:700;font-size:26px;line-height:1.05;color:var(--verde)}
 .q h2 small{display:block;font-family:'Instrument Sans','DejaVu Sans',sans-serif;font-weight:500;font-size:13.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
-.q ul{list-style:none;margin-top:10px;font-size:18px;line-height:1.28}
-.q li{padding:3px 0 3px 17px;position:relative}
-.q li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--verde2)}
-.q li.sec{color:var(--muted);font-size:16px}
+.q ul{list-style:none;margin-top:8px;font-size:17px;line-height:1.26}
+.q li{padding:2px 0 2px 16px;position:relative}
+.q li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--verde2)}
+.q li.sec{color:var(--muted);font-size:15px}
 .q li.sec::before{background:var(--line)}
 .q li b{font-weight:600}
 /* valvole sulla mappa */
@@ -44,12 +44,13 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
 .box{border:2px solid var(--line);border-radius:16px;padding:14px 18px}
 .box h3{font-size:14.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde2);margin-bottom:8px}
 .valv{list-style:none}
-.valv li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.valv li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;padding:6px 0;border-bottom:1px solid var(--line)}
 .valv li:last-child{border-bottom:none}
 .valv .pt{width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
 .valv .pt.c{background:var(--rosso)}.valv .pt.p{background:var(--amb)}.valv .pt.i{background:var(--blu)}.valv .pt.h{background:var(--viola)}
 .valv b{display:block;font-size:17px;font-weight:600}
-.valv span{display:block;font-size:14.5px;color:var(--muted);line-height:1.3;margin-top:1px}
+.valv b i{font-style:normal;font-weight:500;font-size:13px;color:var(--muted);margin-left:4px;letter-spacing:.04em;text-transform:uppercase}
+.valv span{display:block;font-size:14px;color:var(--muted);line-height:1.28;margin-top:1px}
 .ordine{background:var(--verde-soft);border-color:var(--verde-soft)}
 .ordine p{font-size:15.5px;line-height:1.38}
 .ordine p+p{margin-top:8px}
@@ -70,13 +71,13 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
   <div>
     <p class="ey">Metodo Davide Scuderi · Trattamento Kinesiologico Viscerale · 2° livello</p>
     <h1>Mappa dei 9 quadranti addominali</h1>
-    <p class="sub">Organi che trovi in ogni quadrante, le 4 valvole e l'ordine di lavoro. Da tenere accanto alla scheda di valutazione.</p>
+    <p class="sub">Organi che trovi in ogni quadrante, le 4 valvole e l'ordine di lettura. Le linee: due verticali a metà clavicola, due orizzontali sul bordo delle coste e tra le spine iliache.</p>
   </div>
-  <div class="vista"><b>Vista dall'operatore</b>cliente supino, tu di fronte:<br>la <u>destra</u> della persona è a <u>sinistra</u> del foglio,<br>come nella scheda di valutazione.</div>
+  <div class="vista"><b>Destra e sinistra sono quelle del cliente</b>cliente supino, tu di fronte:<br>la <u>destra</u> della persona è a <u>sinistra</u> del foglio,<br>come nella scheda e nella tavola della dispensa.</div>
 </header>
 
 <section class="mappa">
-  <p class="sopra"><span>↑ verso lo sterno (xifoide)</span><span>arcata costale</span><span>↑ verso lo sterno (xifoide)</span></p>
+  <p class="sopra"><span>linea a metà clavicola dx ↓</span><span>bordo delle coste</span><span>↓ linea a metà clavicola sx</span></p>
   <div class="lato dx">Destra della persona<small>colon ascendente</small></div>
 
   <div class="griglia">
@@ -87,16 +88,16 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
         <li><b>Cistifellea</b>, sotto il margine del fegato</li>
         <li><b>Flessura epatica</b> del colon (angolo dx)</li>
         <li>Duodeno, 1ª e 2ª porzione (profondo)</li>
-        <li class="sec">Rene e surrene dx, polo superiore (dietro)</li>
+        <li class="sec">Rene dx (dietro, sporge sotto le coste)</li>
       </ul></div>
     <div class="q"><div class="top"><span class="n">4</span><h2>Epigastrio<small>sotto lo sterno, al centro</small></h2></div>
       <ul>
         <li><b>Stomaco</b>: corpo e antro</li>
-        <li><b>Cardias</b> (sotto lo xifoide) e <b>piloro</b> (a dx, L1)</li>
+        <li><b>Cardias</b> (sotto lo xifoide, un po' a sx) e <b>piloro</b> (L1, appena a dx)</li>
         <li><b>Fegato</b>, lobo sinistro</li>
-        <li><b>Pancreas</b>: testa e corpo (profondo, L1–L2)</li>
-        <li>Duodeno (bulbo) · colon trasverso (parte alta)</li>
-        <li class="sec">Aorta e plesso solare, dietro lo stomaco</li>
+        <li><b>Pancreas</b>: testa e corpo, dietro lo stomaco (L1)</li>
+        <li><b>Duodeno</b>: la C attorno alla testa del pancreas</li>
+        <li class="sec">Plesso solare e aorta, dietro lo stomaco</li>
       </ul></div>
     <div class="q"><div class="top"><span class="n">5</span><h2>Ipocondrio sx<small>sotto le costole, a sinistra</small></h2></div>
       <ul>
@@ -104,29 +105,29 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
         <li><b>Stomaco</b>: fondo</li>
         <li><b>Flessura splenica</b> del colon (angolo sx, più alto)</li>
         <li><b>Pancreas</b>: coda</li>
-        <li class="sec">Rene e surrene sx, polo superiore (dietro)</li>
+        <li class="sec">Rene sx (dietro, più alto del dx)</li>
       </ul></div>
     <!-- riga 2 -->
     <div class="q"><div class="top"><span class="n">2</span><h2>Fianco dx<small>regione lombare o laterale dx</small></h2></div>
       <ul>
         <li><b>Colon ascendente</b> (sale verso il fegato)</li>
-        <li><b>Rene dx</b> (più basso del sx) e uretere</li>
+        <li><b>Rene dx</b> (T12–L3, il più basso) e uretere</li>
         <li>Duodeno, 2ª porzione (profondo)</li>
         <li>Anse dell'<b>intestino tenue</b> (ileo)</li>
         
       </ul></div>
     <div class="q ult"><div class="top"><span class="n">9</span><h2>Mesogastrio<small>regione ombelicale · per ultimo</small></h2></div>
       <ul>
-        <li><b>Intestino tenue</b>: digiuno e ileo (anse)</li>
+        <li><b>Ombelico</b> (L3–L4) · <b>digiuno e ileo</b>, l'ellisse del tenue</li>
         <li><b>Colon trasverso</b> (spesso pende fin qui)</li>
-        <li>Duodeno, 3ª porzione orizzontale (L3)</li>
-        <li><b>Mesentere</b> e grande omento (il "grembiule")</li>
-        <li class="sec">Aorta e vena cava (pulsazione), dietro</li>
+        <li><b>Radice del mesentere</b>, in diagonale da L2 alla FID</li>
+        <li>Grande omento, il "grembiule" davanti alle anse</li>
+        <li class="sec">Aorta (pulsazione sulla linea mediana), dietro</li>
       </ul></div>
     <div class="q"><div class="top"><span class="n">6</span><h2>Fianco sx<small>regione lombare o laterale sx</small></h2></div>
       <ul>
         <li><b>Colon discendente</b> (scende verso il sigma)</li>
-        <li><b>Rene sx</b> polo inferiore e uretere</li>
+        <li><b>Rene sx</b> (T11–L2) e uretere</li>
         <li>Anse del <b>digiuno</b> (intestino tenue)</li>
         <li class="sec">Stipsi: spesso feci dure nel discendente</li>
       </ul></div>
@@ -134,29 +135,29 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
     <div class="q"><div class="top"><span class="n">1</span><h2>Fossa iliaca dx<small>sopra l'inguine dx · si parte da qui</small></h2></div>
       <ul>
         <li><b>Cieco</b> e <b>appendice</b></li>
-        <li><b>Valvola ileocecale</b> (punto di McBurney)</li>
+        <li><b>Valvola ileocecale</b>: McBurney, a 1/3 da SIAS dx a ombelico</li>
         <li><b>Ileo terminale</b> (ultima ansa del tenue)</li>
-        <li>Ovaio e tuba dx · uretere (profondi)</li>
+        <li>Ovaio dx (profondo)</li>
         <li class="sec">Dolore acuto qui con febbre: al medico</li>
       </ul></div>
     <div class="q"><div class="top"><span class="n">8</span><h2>Ipogastrio<small>sopra il pube, al centro</small></h2></div>
       <ul>
         <li><b>Vescica</b> (palpabile se piena)</li>
-        <li><b>Utero</b> (e tube) · <b>prostata</b> (profonda)</li>
-        <li><b>Retto</b> (profondo) · anse dell'ileo</li>
+        <li><b>Utero</b> o <b>prostata</b> (profondi)</li>
+        <li><b>Sigma e retto</b> (profondi) · anse dell'ileo</li>
         <li class="sec">Ciclo abbondante o gravidanza: non si tratta</li>
       </ul></div>
     <div class="q"><div class="top"><span class="n">7</span><h2>Fossa iliaca sx<small>sopra l'inguine sx</small></h2></div>
       <ul>
         <li><b>Colon sigmoideo</b> (la "S" prima del retto)</li>
-        <li><b>Giunzione retto-sigma</b></li>
+        <li><b>Giunzione retto-sigma</b> (Houston), sopra l'inguine</li>
         <li>Anse dell'<b>ileo</b> (intestino tenue)</li>
-        <li>Ovaio e tuba sx · uretere (profondi)</li>
+        <li>Ovaio sx (profondo)</li>
         <li class="sec">Spesso teso e dolente nella stipsi</li>
       </ul></div>
 
     <!-- valvole posizionate -->
-    <div class="v c" style="left:calc(50% + 72px);top:-21px" title="Cardias">C</div>
+    <div class="v c" style="left:calc(50% + 60px);top:-21px" title="Cardias">C</div>
     <div class="v p" style="left:calc(33.33% - 26px);top:calc(33.33% - 60px)" title="Piloro">P</div>
     <div class="v i" style="left:calc(33.33% - 48px);top:calc(66.66% - 21px)" title="Ileocecale">V</div>
     <div class="v h" style="left:calc(66.66% + 8px);top:calc(66.66% - 21px)" title="Retto-sigma">H</div>
@@ -169,19 +170,19 @@ body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-we
   <div class="box">
     <h3>Le 4 valvole</h3>
     <ul class="valv">
-      <li><span class="pt c">C</span><div><b>Cardias</b><span>tra esofago e stomaco. Sotto lo xifoide, epigastrio alto. Reflusso, pesantezza, "nodo".</span></div></li>
-      <li><span class="pt p">P</span><div><b>Piloro</b><span>tra stomaco e duodeno. A destra della linea mediana, altezza L1, fra epigastrio e ipocondrio dx. Digestione lenta, gonfiore dopo i pasti.</span></div></li>
-      <li><span class="pt i">V</span><div><b>Ileocecale</b><span>tra ileo e cieco. Punto di McBurney, fossa iliaca dx. Gonfiore, feci molli, dolore al fianco dx.</span></div></li>
-      <li><span class="pt h">H</span><div><b>Retto-sigma</b><span>tra sigma e retto. Fossa iliaca sx (FIS). Stipsi, tensione nel basso ventre sx.</span></div></li>
+      <li><span class="pt c">C</span><div><b>Cardias</b><span>ingresso dello stomaco. Sotto lo xifoide, un po' a sinistra. Reflusso, bruciore, nodo in gola, aerofagia.</span></div></li>
+      <li><span class="pt p">P</span><div><b>Piloro <i>valvola 1</i></b><span>tra antro e duodeno. Piano transpilorico (L1), a metà tra xifoide e ombelico, appena a destra: circa 4 dita sopra l'ombelico. Spastico: pesantezza che dura ore. Ipotonico: bocca amara, fame subito dopo.</span></div></li>
+      <li><span class="pt i">V</span><div><b>Ileocecale <i>valvola 2</i></b><span>tra ileo e cieco. McBurney, a un terzo della linea SIAS dx → ombelico. Chiusa: oliva densa, stipsi, gonfiore a dx. Aperta: molle, feci molli, gas, spalla dx.</span></div></li>
+      <li><span class="pt h">H</span><div><b>Houston, retto-sigma <i>valvola 3</i></b><span>giunzione retto-sigma, fossa iliaca sx sopra il legamento inguinale, verso la linea mediana. Stipsi terminale, "corda" del sigma, pesantezza pelvica.</span></div></li>
     </ul>
-    <p style="font-size:14px;color:var(--muted);margin-top:8px;line-height:1.35">Riequilibrio con mano sotto e mano sopra: segna dolente sì/no, se il respiro arriva, e dopo se è meglio o uguale.</p>
+    <p style="font-size:14px;color:var(--muted);margin-top:8px;line-height:1.35">Riequilibrio a sandwich: mano sotto, mano sopra, 5 respiri addominali. Sulla scheda: dolente, spastica o ipotonica, com'è dopo.</p>
   </div>
 
   <div class="box ordine">
     <h3>Ordine di lavoro</h3>
     <div class="seq"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><em>→</em><i class="ult">9</i></div>
-    <p>In senso <b>orario</b> dalla fossa iliaca dx, <b>lungo la cornice del colon</b>: cieco, ascendente, flessura epatica, trasverso, flessura splenica, discendente, sigma, ipogastrio.</p>
-    <p>L'<b>ombelico per ultimo</b>: il centro si lavora quando il contorno è già libero. Dal test di ascolto, inizia dal quadrante prioritario (il più fermo o freddo).</p>
+    <p>In senso <b>orario</b> dalla fossa iliaca dx, <b>la direzione del transito nel colon</b>: cieco, ascendente, flessura epatica, trasverso, flessura splenica, discendente, sigma, ipogastrio.</p>
+    <p>L'<b>ombelico per ultimo</b>: il centro si lavora quando il contorno è già libero. Per ogni quadrante annota temperatura, densità, dolorabilità e risposta al respiro; dal test di ascolto parti dal quadrante prioritario.</p>
   </div>
 
   <div class="box amb">
