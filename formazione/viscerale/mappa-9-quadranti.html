@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa dei 9 quadranti addominali · Metodo Davide Scuderi · Viscerale 2° livello</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--verde:#1E5B2E;--verde2:#2E7D43;--verde-soft:#E8F1EA;--ink:#1E2A24;--muted:#5B6A62;--line:#C9D6CD;--carta:#FFFFFF;--amb:#C98632;--amb-soft:#FBEEDC;--rosso:#B23A3A;--blu:#2C5F8A;--viola:#6F4A9C}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#DDE3DF}
+body{font-family:'Instrument Sans','DejaVu Sans',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.foglio{position:relative;width:1754px;height:1240px;background:var(--carta);margin:0 auto;padding:34px 44px 26px;display:grid;grid-template-columns:1180px 1fr;grid-template-rows:auto 1fr auto;column-gap:32px;row-gap:14px;overflow:hidden}
+@media print{html,body{background:#fff}.foglio{margin:0}}
+/* testata */
+.testa{grid-column:1/3;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--verde);padding-bottom:10px}
+.testa .ey{font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde2)}
+.testa h1{font-family:'Fraunces','DejaVu Serif',serif;font-weight:700;font-size:40px;line-height:1.05;margin-top:4px;color:var(--verde)}
+.testa .sub{font-size:17px;color:var(--muted);margin-top:6px}
+.testa .vista{text-align:right;font-size:17px;color:var(--muted);line-height:1.35}
+.testa .vista b{display:block;color:var(--ink);font-size:19px}
+/* mappa */
+.mappa{position:relative;display:grid;grid-template-columns:54px 1fr 54px;grid-template-rows:auto 1fr;column-gap:8px}
+.lato{writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);font-size:20px;grid-row:2}
+.lato.dx{transform:rotate(180deg)}
+.lato small{display:block;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted);font-size:15px;margin-top:6px}
+.sopra{grid-column:2;display:flex;justify-content:space-between;font-size:15px;color:var(--muted);padding:0 6px 4px}
+.griglia{grid-column:2;grid-row:2;position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px}
+.q{position:relative;border:2px solid var(--line);border-radius:16px;padding:11px 14px 9px;background:#fff;display:flex;flex-direction:column}
+.q .top{display:flex;align-items:center;gap:12px}
+.q .n{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--verde);color:var(--verde);font-family:'Fraunces','DejaVu Serif',serif;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;background:#fff}
+.q.ult .n{background:var(--verde);color:#fff}
+.q h2{font-family:'Fraunces','DejaVu Serif',serif;font-weight:700;font-size:26px;line-height:1.05;color:var(--verde)}
+.q h2 small{display:block;font-family:'Instrument Sans','DejaVu Sans',sans-serif;font-weight:500;font-size:13.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
+.q ul{list-style:none;margin-top:10px;font-size:18px;line-height:1.28}
+.q li{padding:3px 0 3px 17px;position:relative}
+.q li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--verde2)}
+.q li.sec{color:var(--muted);font-size:16px}
+.q li.sec::before{background:var(--line)}
+.q li b{font-weight:600}
+/* valvole sulla mappa */
+.v{position:absolute;z-index:3;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #fff,0 4px 10px rgba(0,0,0,.25)}
+.v.c{background:var(--rosso)}.v.p{background:var(--amb)}.v.i{background:var(--blu)}.v.h{background:var(--viola)}
+/* colonna destra */
+.lato-dx{display:flex;flex-direction:column;gap:14px}
+.box{border:2px solid var(--line);border-radius:16px;padding:14px 18px}
+.box h3{font-size:14.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde2);margin-bottom:8px}
+.valv{list-style:none}
+.valv li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.valv li:last-child{border-bottom:none}
+.valv .pt{width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.valv .pt.c{background:var(--rosso)}.valv .pt.p{background:var(--amb)}.valv .pt.i{background:var(--blu)}.valv .pt.h{background:var(--viola)}
+.valv b{display:block;font-size:17px;font-weight:600}
+.valv span{display:block;font-size:14.5px;color:var(--muted);line-height:1.3;margin-top:1px}
+.ordine{background:var(--verde-soft);border-color:var(--verde-soft)}
+.ordine p{font-size:15.5px;line-height:1.38}
+.ordine p+p{margin-top:8px}
+.ordine .seq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.ordine .seq i{font-style:normal;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--verde);color:var(--verde);font-family:'Fraunces','DejaVu Serif',serif;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;background:#fff}
+.ordine .seq i.ult{background:var(--verde);color:#fff}
+.ordine .seq em{font-style:normal;color:var(--verde);font-weight:700;align-self:center}
+.amb{background:var(--amb-soft);border-color:var(--amb-soft)}
+.amb p{font-size:15px;line-height:1.38;color:#4A3414}
+.amb p b{color:#8A5A1E}
+/* piede */
+.piede{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.piede b{color:var(--verde)}
+</style></head><body>
+<div class="foglio">
+
+<header class="testa">
+  <div>
+    <p class="ey">Metodo Davide Scuderi · Trattamento Kinesiologico Viscerale · 2° livello</p>
+    <h1>Mappa dei 9 quadranti addominali</h1>
+    <p class="sub">Organi che trovi in ogni quadrante, le 4 valvole e l'ordine di lavoro. Da tenere accanto alla scheda di valutazione.</p>
+  </div>
+  <div class="vista"><b>Vista dall'operatore</b>cliente supino, tu di fronte:<br>la <u>destra</u> della persona è a <u>sinistra</u> del foglio,<br>come nella scheda di valutazione.</div>
+</header>
+
+<section class="mappa">
+  <p class="sopra"><span>↑ verso lo sterno (xifoide)</span><span>arcata costale</span><span>↑ verso lo sterno (xifoide)</span></p>
+  <div class="lato dx">Destra della persona<small>colon ascendente</small></div>
+
+  <div class="griglia">
+    <!-- riga 1 -->
+    <div class="q"><div class="top"><span class="n">3</span><h2>Ipocondrio dx<small>sotto le costole, a destra</small></h2></div>
+      <ul>
+        <li><b>Fegato</b>, lobo destro</li>
+        <li><b>Cistifellea</b>, sotto il margine del fegato</li>
+        <li><b>Flessura epatica</b> del colon (angolo dx)</li>
+        <li>Duodeno, 1ª e 2ª porzione (profondo)</li>
+        <li class="sec">Rene e surrene dx, polo superiore (dietro)</li>
+      </ul></div>
+    <div class="q"><div class="top"><span class="n">4</span><h2>Epigastrio<small>sotto lo sterno, al centro</small></h2></div>
+      <ul>
+        <li><b>Stomaco</b>: corpo e antro</li>
+        <li><b>Cardias</b> (sotto lo xifoide) e <b>piloro</b> (a dx, L1)</li>
+        <li><b>Fegato</b>, lobo sinistro</li>
+        <li><b>Pancreas</b>: testa e corpo (profondo, L1–L2)</li>
+        <li>Duodeno (bulbo) · colon trasverso (parte alta)</li>
+        <li class="sec">Aorta e plesso solare, dietro lo stomaco</li>
+      </ul></div>
+    <div class="q"><div class="top"><span class="n">5</span><h2>Ipocondrio sx<small>sotto le costole, a sinistra</small></h2></div>
+      <ul>
+        <li><b>Milza</b> (posteriore, sotto 9ª–11ª costa)</li>
+        <li><b>Stomaco</b>: fondo</li>
+        <li><b>Flessura splenica</b> del colon (angolo sx, più alto)</li>
+        <li><b>Pancreas</b>: coda</li>
+        <li class="sec">Rene e surrene sx, polo superiore (dietro)</li>
+      </ul></div>
+    <!-- riga 2 -->
+    <div class="q"><div class="top"><span class="n">2</span><h2>Fianco dx<small>regione lombare o laterale dx</small></h2></div>
+      <ul>
+        <li><b>Colon ascendente</b> (sale verso il fegato)</li>
+        <li><b>Rene dx</b> (più basso del sx) e uretere</li>
+        <li>Duodeno, 2ª porzione (profondo)</li>
+        <li>Anse dell'<b>intestino tenue</b> (ileo)</li>
+        
+      </ul></div>
+    <div class="q ult"><div class="top"><span class="n">9</span><h2>Mesogastrio<small>regione ombelicale · per ultimo</small></h2></div>
+      <ul>
+        <li><b>Intestino tenue</b>: digiuno e ileo (anse)</li>
+        <li><b>Colon trasverso</b> (spesso pende fin qui)</li>
+        <li>Duodeno, 3ª porzione orizzontale (L3)</li>
+        <li><b>Mesentere</b> e grande omento (il "grembiule")</li>
+        <li class="sec">Aorta e vena cava (pulsazione), dietro</li>
+      </ul></div>
+    <div class="q"><div class="top"><span class="n">6</span><h2>Fianco sx<small>regione lombare o laterale sx</small></h2></div>
+      <ul>
+        <li><b>Colon discendente</b> (scende verso il sigma)</li>
+        <li><b>Rene sx</b> polo inferiore e uretere</li>
+        <li>Anse del <b>digiuno</b> (intestino tenue)</li>
+        <li class="sec">Stipsi: spesso feci dure nel discendente</li>
+      </ul></div>
+    <!-- riga 3 -->
+    <div class="q"><div class="top"><span class="n">1</span><h2>Fossa iliaca dx<small>sopra l'inguine dx · si parte da qui</small></h2></div>
+      <ul>
+        <li><b>Cieco</b> e <b>appendice</b></li>
+        <li><b>Valvola ileocecale</b> (punto di McBurney)</li>
+        <li><b>Ileo terminale</b> (ultima ansa del tenue)</li>
+        <li>Ovaio e tuba dx · uretere (profondi)</li>
+        <li class="sec">Dolore acuto qui con febbre: al medico</li>
+      </ul></div>
+    <div class="q"><div class="top"><span class="n">8</span><h2>Ipogastrio<small>sopra il pube, al centro</small></h2></div>
+      <ul>
+        <li><b>Vescica</b> (palpabile se piena)</li>
+        <li><b>Utero</b> (e tube) · <b>prostata</b> (profonda)</li>
+        <li><b>Retto</b> (profondo) · anse dell'ileo</li>
+        <li class="sec">Ciclo abbondante o gravidanza: non si tratta</li>
+      </ul></div>
+    <div class="q"><div class="top"><span class="n">7</span><h2>Fossa iliaca sx<small>sopra l'inguine sx</small></h2></div>
+      <ul>
+        <li><b>Colon sigmoideo</b> (la "S" prima del retto)</li>
+        <li><b>Giunzione retto-sigma</b></li>
+        <li>Anse dell'<b>ileo</b> (intestino tenue)</li>
+        <li>Ovaio e tuba sx · uretere (profondi)</li>
+        <li class="sec">Spesso teso e dolente nella stipsi</li>
+      </ul></div>
+
+    <!-- valvole posizionate -->
+    <div class="v c" style="left:calc(50% + 72px);top:-21px" title="Cardias">C</div>
+    <div class="v p" style="left:calc(33.33% - 26px);top:calc(33.33% - 60px)" title="Piloro">P</div>
+    <div class="v i" style="left:calc(33.33% - 48px);top:calc(66.66% - 21px)" title="Ileocecale">V</div>
+    <div class="v h" style="left:calc(66.66% + 8px);top:calc(66.66% - 21px)" title="Retto-sigma">H</div>
+  </div>
+
+  <div class="lato sx">Sinistra della persona<small>colon discendente</small></div>
+</section>
+
+<aside class="lato-dx">
+  <div class="box">
+    <h3>Le 4 valvole</h3>
+    <ul class="valv">
+      <li><span class="pt c">C</span><div><b>Cardias</b><span>tra esofago e stomaco. Sotto lo xifoide, epigastrio alto. Reflusso, pesantezza, "nodo".</span></div></li>
+      <li><span class="pt p">P</span><div><b>Piloro</b><span>tra stomaco e duodeno. A destra della linea mediana, altezza L1, fra epigastrio e ipocondrio dx. Digestione lenta, gonfiore dopo i pasti.</span></div></li>
+      <li><span class="pt i">V</span><div><b>Ileocecale</b><span>tra ileo e cieco. Punto di McBurney, fossa iliaca dx. Gonfiore, feci molli, dolore al fianco dx.</span></div></li>
+      <li><span class="pt h">H</span><div><b>Retto-sigma</b><span>tra sigma e retto. Fossa iliaca sx (FIS). Stipsi, tensione nel basso ventre sx.</span></div></li>
+    </ul>
+    <p style="font-size:14px;color:var(--muted);margin-top:8px;line-height:1.35">Riequilibrio con mano sotto e mano sopra: segna dolente sì/no, se il respiro arriva, e dopo se è meglio o uguale.</p>
+  </div>
+
+  <div class="box ordine">
+    <h3>Ordine di lavoro</h3>
+    <div class="seq"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><em>→</em><i class="ult">9</i></div>
+    <p>In senso <b>orario</b> dalla fossa iliaca dx, <b>lungo la cornice del colon</b>: cieco, ascendente, flessura epatica, trasverso, flessura splenica, discendente, sigma, ipogastrio.</p>
+    <p>L'<b>ombelico per ultimo</b>: il centro si lavora quando il contorno è già libero. Dal test di ascolto, inizia dal quadrante prioritario (il più fermo o freddo).</p>
+  </div>
+
+  <div class="box amb">
+    <p><b>Non si tratta, al medico:</b> dolore acuto, febbre, sangue in feci o urine, dimagrimento, massa palpabile, milza palpabile. Attenzione a gravidanza, anticoagulanti, ernie, intervento da meno di 6 mesi.</p>
+  </div>
+</aside>
+
+<footer class="piede">
+  <span><b>Metodo Davide Scuderi</b> · Trattamento Kinesiologico Viscerale 2° livello · materiale del corso</span>
+  <span>Le posizioni sono indicative: variano con costituzione, respiro e riempimento degli organi. Conferma sempre con la palpazione.</span>
+</footer>
+
+</div>
+</body></html>
