@@ -17,6 +17,8 @@ Una scheda semplice da dare al paziente: che cos'è il problema, i consigli (fre
 
 Uno schema si richiama con `schema: "cartilagine-costale"`. Gli schemi stanno in `index.html`, nell'elenco `SCHEMI`.
 
+Gli esercizi con il disegno stilizzato si mettono in una sezione con `esercizi: [ { figura: "ponte", nome: "…", dose: "…", come: "…" } ]` (vedi `stefania.js`). Le figure stanno in `index.html`, nell'elenco `FIGURE`: fino a 9 esercizi per pagina A4.
+
 ## Regole
 
 - Senza diagnosi medica si scrive sempre "quadro compatibile con", mai "hai".

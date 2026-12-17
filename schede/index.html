@@ -32,6 +32,14 @@ section{margin-top:15px}
 h2{font-family:var(--font-display);font-weight:700;color:var(--verde);font-size:21px;line-height:1.1;margin:0 0 9px}
 .griglia{display:grid;gap:10px}
 .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.cs{grid-template-columns:1.75fr 1fr}
+.ces{grid-template-columns:repeat(3,1fr)}
+.card.es{padding:9px 11px 11px}
+.card.es svg{width:100%;height:auto;display:block;background:var(--crema);border-radius:8px;margin-bottom:8px}
+.card.es h3{font-size:14px;margin:0 0 5px}
+.card.es .dose{display:inline-block;font-size:10.5px;font-weight:700;border-radius:10px;padding:2px 8px;margin:0 0 6px;background:var(--arancio);color:var(--verde);line-height:1.3}
+.card.es p{font-size:12px;line-height:1.35}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0;font-size:11px;color:var(--testo-tenue)}
+.legenda i{display:inline-block;width:18px;height:6px;border-radius:3px;vertical-align:middle;margin-right:5px}
 .card{background:var(--crema-card);border:1px solid var(--crema-bordo);border-radius:12px;padding:12px 14px;break-inside:avoid}
 .card h3{margin:0 0 5px;font-size:14.5px;color:var(--verde);line-height:1.2}
 .card p{margin:0 0 6px;color:var(--testo-tenue)}.card p:last-child{margin:0}
@@ -73,6 +81,8 @@ tr{break-inside:avoid}
   body{background:var(--crema);font-size:15px}
   .foglio{width:auto;min-height:0;margin:0;padding:18px 16px 28px;box-shadow:none}
   .c2,.c3,.cs,.chiusura{grid-template-columns:1fr}
+  .ces{grid-template-columns:1fr}
+  .card.es{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:center}.card.es svg{margin:0}
   .testata{flex-direction:column;align-items:flex-start}.bollino{flex-direction:row}
   h1{font-size:30px}
   table,tbody{display:block}thead{display:none}
@@ -142,6 +152,36 @@ tr{break-inside:avoid}
         '<rect x="150" y="298" width="14" height="14" rx="7" fill="'+A+'"/><text x="170" y="310" fill="'+V+'">Nervi dentro il canale</text></g>';
       return '<svg viewBox="20 36 360 286" role="img" aria-label="Schema di una vertebra vista dall’alto, con canale normale e canale ristretto">'+o+'</svg>';
     },
+    'dorso-lombare-dietro': function(){
+      var V='#244A3E', A='#E9A45E', R='#A24A22', o='';
+      // quadrato dei lombi: dall'ultima costa al bacino
+      [1,-1].forEach(function(s){
+        o+='<path d="M'+(200+s*15)+' 112 L'+(200+s*56)+' 122 L'+(200+s*84)+' 252 L'+(200+s*18)+' 252 Z" fill="'+A+'" opacity=".92"/>';
+      });
+      // coste basse: le ultime due sono corte
+      [[0,128,40],[1,120,44],[2,86,34],[3,54,22]].forEach(function(c){
+        var y=39+c[0]*22;
+        [1,-1].forEach(function(s){
+          o+='<path d="M'+(200+s*13)+' '+y+' Q'+(200+s*c[1]*0.7)+' '+(y-8)+' '+(200+s*c[1])+' '+(y+c[2])+'" stroke="'+V+'" stroke-width="8" stroke-linecap="round" fill="none"/>';
+        });
+      });
+      // bacino e sacro
+      [1,-1].forEach(function(s){
+        o+='<path d="M'+(200+s*18)+' 264 Q'+(200+s*70)+' 232 '+(200+s*106)+' 262 Q'+(200+s*112)+' 300 '+(200+s*62)+' 316" stroke="'+V+'" stroke-width="10" stroke-linecap="round" fill="none"/>';
+      });
+      o+='<path d="M182 254h36l-9 58h-18z" fill="'+V+'"/>';
+      for(var k=0;k<10;k++) o+='<rect x="189" y="'+(30+k*22)+'" width="22" height="18" rx="5" fill="'+V+'"/>';
+      // zone trovate rigide o dolenti in seduta
+      o+='<rect x="176" y="70" width="48" height="48" rx="12" fill="none" stroke="'+R+'" stroke-width="3" stroke-dasharray="5 4"/>';
+      [1,-1].forEach(function(s){ o+='<circle cx="'+(200+s*24)+'" cy="276" r="14" fill="none" stroke="'+R+'" stroke-width="3" stroke-dasharray="5 4"/>'; });
+      o+='<g font-family="Instrument Sans,system-ui,sans-serif" font-size="13" font-weight="600">'+
+         '<text x="232" y="20" text-anchor="start" fill="'+V+'">Dorso</text><text x="318" y="330" text-anchor="middle" fill="'+V+'">Bacino</text>'+
+         '</g><g font-family="Instrument Sans,system-ui,sans-serif" font-size="17" font-weight="600">'+
+         '<rect x="34" y="346" width="15" height="15" rx="3" fill="'+V+'"/><text x="56" y="359" fill="'+V+'">Osso</text>'+
+         '<rect x="126" y="346" width="15" height="15" rx="3" fill="'+A+'"/><text x="148" y="359" fill="'+V+'">Quadrato dei lombi</text>'+
+         '<circle cx="41" cy="381" r="7.5" fill="none" stroke="'+R+'" stroke-width="2.5" stroke-dasharray="4 3"/><text x="56" y="387" fill="'+V+'">Zone rigide o dolenti in seduta</text></g>';
+      return '<svg style="max-height:78mm" viewBox="20 4 360 392" role="img" aria-label="Schema della schiena vista da dietro: ultime vertebre del dorso, quadrato dei lombi e bacino">'+o+'</svg>';
+    },
     'intercostali-dietro': function(){
       var V='#244A3E', A='#E9A45E', o='', pts=[];
       for(var i=0;i<9;i++){
@@ -182,6 +222,39 @@ tr{break-inside:avoid}
       return '<svg viewBox="20 10 360 325" role="img" aria-label="Schema di sterno, coste e cartilagine costale">'+o+'</svg>';
     }
   };
+  // Figure stilizzate degli esercizi: si richiamano dal file dati con  esercizi: [ { figura: "ponte", nome, dose, come } ]
+  // t = testa [x,y] · v = corpo (verde) · a = la parte che lavora o si muove (arancio) · f = frecce · g = punto dove sentire il lavoro · x = attrezzi
+  var FIGURE = {
+    'gatto':      { t:[33,61], v:['M44 54 Q68 24 92 54','M44 54 L42 78','M92 54 L94 78 L120 78'], f:['M68 22 L68 9'] },
+    'bambino':    { t:[46,71], v:['M110 66 Q84 38 57 65','M110 66 L84 78 L124 78','M57 65 L20 77'], f:['M86 40 L86 27'] },
+    'ponte':      { t:[20,72], v:['M30 74 L72 52','M72 52 L98 46 L104 78','M34 78 L62 78'], f:['M72 40 L72 26'], g:[72,55] },
+    'conchiglia': { t:[20,58], v:['M30 64 L78 68','M32 66 L14 72','M78 70 L106 76 L128 72'], a:['M78 66 L104 46 L128 69'], f:['M114 40 L114 26'] },
+    'cuscino':    { t:[20,70], v:['M30 75 L72 75','M72 75 L96 48 L106 78'], x:'<circle cx="92" cy="42" r="9" fill="#E9A45E"/>' },
+    'bird-dog':   { t:[41,38], v:['M48 50 L92 50','M48 50 L48 78','M92 50 L92 78 L114 78'], a:['M48 51 L16 50','M92 50 L130 48'] },
+    'dead-bug':   { t:[21,69], v:['M31 75 L78 75','M44 75 L48 46','M78 75 L78 50 L102 50'], a:['M36 73 L22 46','M78 75 L124 64'] },
+    'plank-lato': { t:[30,41], v:['M38 52 L80 66 L108 78 L128 70','M38 52 L40 78 L58 78'], f:['M80 56 L80 42'] },
+    'ponte-uno':  { t:[20,72], v:['M30 74 L72 52','M72 52 L98 46 L104 78','M34 78 L62 78'], a:['M72 52 L116 34'], g:[72,55] },
+    'spinta':     { t:[32,42], v:['M42 52 L78 52','M78 52 L104 52 L104 78'], f:['M78 42 L78 28'], g:[78,55], x:'<rect x="12" y="56" width="30" height="24" rx="4" fill="#E2DCCB" stroke="#244A3E" stroke-width="2"/>' },
+    'inchino':    { t:[42,28], v:['M52 34 L86 46','M86 46 L78 62 L76 78','M54 36 L60 54'], f:['M98 46 L116 46'], g:[87,47] },
+    'affondo':    { t:[58,14], v:['M60 24 L66 48','M66 48 L46 56 L46 78','M60 26 L54 40 L64 46'], a:['M66 48 L86 68 L106 76'], f:['M104 58 L120 58'], g:[67,49] },
+    'gradino':    { t:[52,10], v:['M55 20 L64 42','M64 42 L42 46 L46 64','M64 42 L72 60 L76 78','M56 22 L50 38'], f:['M92 42 L92 26'], g:[65,43], x:'<rect x="28" y="66" width="36" height="14" rx="3" fill="#E2DCCB" stroke="#244A3E" stroke-width="2"/>' },
+    'laterale':   { t:[70,13], v:['M70 22 L70 46','M70 46 L54 60 L48 78','M70 46 L86 60 L92 78','M70 26 L56 36 L66 44','M70 26 L84 36 L74 44'], x:'<path d="M53 63 L87 63" stroke="#E9A45E" stroke-width="3.5" stroke-linecap="round"/>', f:['M102 70 L122 70'] },
+    'affondo-lato':{ t:[52,16], v:['M54 26 L62 50','M62 50 L40 58 L42 78','M54 28 L48 44 L60 46'], a:['M62 50 L108 78'] },
+    'copenhagen': { t:[22,39], v:['M30 50 L74 54','M74 54 L100 53 L124 51','M30 50 L32 78 L50 78'], a:['M74 57 L106 71'], x:'<path d="M86 58 L120 58 M90 58 L90 80 M116 58 L116 80" stroke="#244A3E" stroke-width="2.5" stroke-linecap="round" fill="none"/>' }
+  };
+  function figura(n){
+    var F = FIGURE[n]; if(!F) return '';
+    var V='#244A3E', A='#E9A45E', R='#A24A22';
+    function tr(l, c){ return (l||[]).map(function(d){ return '<path d="'+d+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; }).join(''); }
+    return '<svg viewBox="0 0 140 90" role="img" aria-hidden="true"><defs><marker id="fr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="'+R+'"/></marker></defs>'+
+      '<path d="M6 82 L134 82" stroke="#E2DCCB" stroke-width="2" stroke-linecap="round"/>'+(F.x||'')+tr(F.v,V)+tr(F.a,A)+
+      '<circle cx="'+F.t[0]+'" cy="'+F.t[1]+'" r="6.5" fill="'+V+'"/>'+
+      (F.g ? '<circle cx="'+F.g[0]+'" cy="'+F.g[1]+'" r="5.5" fill="'+A+'" stroke="#F7F4EC" stroke-width="1.5"/>' : '')+
+      (F.f||[]).map(function(d){ return '<path d="'+d+'" stroke="'+R+'" stroke-width="2.2" stroke-linecap="round" fill="none" marker-end="url(#fr)"/>'; }).join('')+'</svg>';
+  }
+  function esercizio(e){
+    return '<div class="card es">' + figura(e.figura) + '<div><h3>' + md(e.nome) + '</h3>' + (e.dose ? '<span class="dose">' + md(e.dose) + '</span>' : '') + (e.come ? '<p>' + md(e.come) + '</p>' : '') + '</div></div>';
+  }
   function render(S){
     document.title = (S.titolo || 'La tua scheda') + ' — Che Postura!';
     var fogli = (S.fogli || []).map(function(f, i){
@@ -192,6 +265,8 @@ tr{break-inside:avoid}
         h += '<section>' + (z.etichetta ? '<p class="eyebrow">' + md(z.etichetta) + '</p>' : '') + (z.titolo ? '<h2>' + md(z.titolo) + '</h2>' : '');
         if(z.schema && SCHEMI[z.schema]) h += '<div class="griglia cs"><div class="griglia">' + z.colonne.map(card).join('') + '</div><div class="card schema">' + SCHEMI[z.schema]() + (z.didascalia ? '<p>' + md(z.didascalia) + '</p>' : '') + '</div></div>';
         else if(z.colonne) h += '<div class="griglia c' + z.colonne.length + '">' + z.colonne.map(card).join('') + '</div>';
+        if(z.esercizi) h += '<div class="griglia ces">' + z.esercizi.map(esercizio).join('') + '</div>' +
+          '<p class="legenda"><span><i style="background:#E9A45E"></i>La parte che lavora o si muove</span><span><i style="background:#A24A22;height:3px"></i>La direzione del movimento</span></p>';
         if(z.righe) h += tabella(z);
         if(z.avviso) h += '<div class="avviso">' + md(z.avviso) + '</div>';
         if(z.nota) h += '<p class="nota">' + md(z.nota) + '</p>';
