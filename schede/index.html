@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>La tua scheda — Che Postura!</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#244A3E; --verde-card:#2F5A4C; --crema:#F7F4EC; --crema-card:#EFEBE0; --crema-bordo:#E2DCCB;
+  --arancio:#E9A45E; --ruggine:#A24A22; --testo:#2A2A25; --testo-tenue:#4E554F; --chiaro:#F7F4EC; --chiaro-tenue:#D3D8CF;
+  --font-display:"Fraunces",Georgia,serif; --font-body:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-body);color:var(--testo);background:#DDD8C9;line-height:1.42;font-size:13.5px;-webkit-font-smoothing:antialiased}
+.foglio{background:var(--crema);width:210mm;max-width:100%;min-height:297mm;margin:18px auto;padding:13mm 14mm 11mm;box-shadow:0 8px 30px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.testata{background:var(--verde);color:var(--chiaro);border-radius:16px;padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px;color:var(--ruggine)}
+.testata .eyebrow{color:var(--arancio)}
+h1{font-family:var(--font-display);font-weight:700;font-size:34px;line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.testata .sotto{font-family:var(--font-display);font-weight:600;font-size:17px;margin:0;color:var(--chiaro)}
+.testata .riga{margin:8px 0 0;color:var(--chiaro-tenue);font-size:12.5px}
+.bollino{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.bollino svg{width:44px;height:44px}
+.pill{background:var(--arancio);color:var(--verde);font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1.15;text-align:center;padding:8px 12px;border-radius:14px}
+section{margin-top:15px}
+h2{font-family:var(--font-display);font-weight:700;color:var(--verde);font-size:21px;line-height:1.1;margin:0 0 9px}
+.griglia{display:grid;gap:10px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.cs{grid-template-columns:1.75fr 1fr}
+.card{background:var(--crema-card);border:1px solid var(--crema-bordo);border-radius:12px;padding:12px 14px;break-inside:avoid}
+.card h3{margin:0 0 5px;font-size:14.5px;color:var(--verde);line-height:1.2}
+.card p{margin:0 0 6px;color:var(--testo-tenue)}.card p:last-child{margin:0}
+.card ul{margin:0;padding-left:17px;color:var(--testo-tenue)}.card li{margin:3px 0}
+.card.si{border-top:5px solid var(--verde)}.card.attesa{border-top:5px solid var(--arancio)}.card.no{border-top:5px solid var(--ruggine)}
+.card.no h3,.card.urgente h3{color:var(--ruggine)}
+.card.urgente{border:2px solid var(--ruggine)}
+.etichetta{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-bottom:6px;background:var(--verde);color:var(--chiaro)}
+.etichetta.no{background:var(--ruggine)}.etichetta.attesa{background:var(--arancio);color:var(--verde)}
+.perche{display:block;font-size:.9em;color:var(--testo-tenue);opacity:.9}
+.schema{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.schema svg{width:100%;max-height:60mm;display:block;margin:0 auto}
+.schema p{font-size:10.5px;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--verde);color:var(--chiaro);text-align:left;font-weight:600;padding:7px 10px}
+th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td{padding:7px 10px;vertical-align:top;border-bottom:1px solid var(--crema-bordo);color:var(--testo-tenue)}
+tr:nth-child(even) td{background:rgba(226,220,203,.35)}
+td:first-child{font-weight:600;color:var(--verde);width:21%}
+td:first-child small{display:block;font-weight:400;color:var(--testo-tenue)}
+tr{break-inside:avoid}
+.nota{margin:7px 0 0;font-size:11.5px;color:var(--testo-tenue)}
+.avviso{margin:10px 0 0;padding:9px 13px;border-left:5px solid var(--arancio);border-radius:10px;background:#E8E3D4;font-size:12.5px;break-inside:avoid}
+.piede{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;gap:16px;font-size:10.5px;color:var(--testo-tenue)}
+.chiusura{background:var(--verde);color:var(--chiaro);border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;break-inside:avoid}
+.chiusura h2{color:var(--chiaro);font-size:19px}
+.chiusura ul{margin:0 0 10px;padding-left:17px;color:var(--chiaro-tenue)}
+.persone{display:flex;gap:22px;flex-wrap:wrap}
+.persona{border-left:3px solid var(--arancio);padding-left:10px}
+.persona .ruolo{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--arancio);margin:0}
+.persona .nome{font-weight:700;margin:0;font-size:13.5px}.persona .r{margin:0;color:var(--chiaro-tenue);font-size:11.5px}
+.qr{background:var(--crema);border-radius:12px;padding:8px;text-align:center;width:108px}
+.qr img{width:92px;height:92px;display:block;margin:0 auto 3px}.qr p{margin:0;font-size:9px;color:var(--verde);font-weight:700}
+.tutele{margin-top:10px;font-size:10.5px;color:var(--testo-tenue)}.tutele p{margin:2px 0}
+.barra{position:fixed;right:18px;bottom:18px;z-index:9}
+.barra button{font:inherit;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;border:0;cursor:pointer;background:var(--verde);color:var(--chiaro);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.errore{padding:80px 24px;text-align:center;font-size:18px;max-width:640px;margin:0 auto}
+@media screen and (max-width:820px){
+  body{background:var(--crema);font-size:15px}
+  .foglio{width:auto;min-height:0;margin:0;padding:18px 16px 28px;box-shadow:none}
+  .c2,.c3,.cs,.chiusura{grid-template-columns:1fr}
+  .testata{flex-direction:column;align-items:flex-start}.bollino{flex-direction:row}
+  h1{font-size:30px}
+  table,tbody{display:block}thead{display:none}
+  tr{display:block;margin-bottom:10px;border-radius:12px;padding:10px 12px;background:var(--crema-card);border:1px solid var(--crema-bordo)}
+  td{display:block;border:0;padding:2px 0;background:none!important;width:auto!important}
+  td:first-child{font-size:16px}
+  td:not(:first-child)::before{content:attr(data-l);display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ruggine);margin-top:6px}
+  .piede{flex-direction:column;gap:2px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:var(--crema);font-size:12.6px}
+  .foglio{width:210mm;height:297mm;min-height:0;margin:0;box-shadow:none;break-after:page;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .foglio:last-child{break-after:auto}
+  .barra{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="barra"><button type="button" onclick="window.print()">Salva in PDF</button></div>
+<script>
+(function(){
+  var slug = new URLSearchParams(location.search).get('s') || '';
+  var app = document.getElementById('app');
+  if(!/^[a-z0-9-]{1,40}$/.test(slug)){ app.innerHTML = '<div class="errore"><p>Manca il nome della scheda nell’indirizzo. Esempio: <code>schede/?s=fabio</code></p></div>'; return; }
+  var s = document.createElement('script');
+  s.src = slug + '.js?v=' + Date.now();
+  s.onload = function(){ if(window.SCHEDA) render(window.SCHEDA); else errore(); };
+  s.onerror = errore;
+  document.head.appendChild(s);
+  function errore(){ app.innerHTML = '<div class="errore"><p>Non trovo la scheda <code>' + slug + '</code>. Il file deve stare in <code>schede/' + slug + '.js</code>.</p></div>'; }
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function md(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+  function lista(p){ return p && p.length ? '<ul>' + p.map(function(x){
+    if(typeof x === 'string') return '<li>' + md(x) + '</li>';
+    return '<li><strong>' + md(x.cosa) + '</strong>' + (x.quando ? ' · ' + md(x.quando) : '') + (x.perche ? '<span class="perche">' + md(x.perche) + '</span>' : '') + '</li>';
+  }).join('') + '</ul>' : ''; }
+  function card(c){
+    return '<div class="card ' + (c.tipo||'') + '">' +
+      (c.etichetta ? '<span class="etichetta ' + (c.tipo||'') + '">' + md(c.etichetta) + '</span>' : '') +
+      (c.titolo ? '<h3>' + md(c.titolo) + '</h3>' : '') + (c.testo ? '<p>' + md(c.testo) + '</p>' : '') + lista(c.punti) + '</div>';
+  }
+  function tabella(t){
+    return '<table><thead><tr>' + t.intestazione.map(function(h){return '<th>' + md(h) + '</th>';}).join('') + '</tr></thead><tbody>' +
+      t.righe.map(function(r){ return '<tr>' + r.map(function(c,i){
+        if(i===0){ var p = c.split('\n'); return '<td>' + md(p[0]) + (p[1] ? '<small>' + md(p.slice(1).join('\n')) + '</small>' : '') + '</td>'; }
+        return '<td data-l="' + esc(t.intestazione[i]) + '">' + md(c) + '</td>';
+      }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function omino(){ return '<svg viewBox="0 0 64 64" fill="none" stroke="#E9A45E" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="7" fill="#E9A45E" stroke="none"/><path d="M32 20v22M32 26l-14-10M32 26l14-10M32 42l-9 16M32 42l9 16"/></svg>'; }
+  // Schemi disponibili: si richiamano dal file dati con  schema: "cartilagine-costale"
+  var SCHEMI = {
+    'cartilagine-costale': function(){
+      var V='#244A3E', A='#E9A45E', o='';
+      for(var i=0;i<7;i++){
+        var y=62+i*26, len=20+i*11, jy=y+4+i*5;
+        [1,-1].forEach(function(s){
+          var sx=200+s*15, jx=sx+s*len;
+          o+='<path d="M'+sx+' '+y+' L'+jx+' '+jy+'" stroke="'+A+'" stroke-width="9" stroke-linecap="round"/>';
+          o+='<path d="M'+jx+' '+jy+' Q'+(200+s*(150+i*4))+' '+(jy+18)+' '+(200+s*(158+i*3))+' '+(jy-42)+'" stroke="'+V+'" stroke-width="9" stroke-linecap="round" fill="none"/>';
+        });
+      }
+      o+='<path d="M186 40h28a8 8 0 0 1 8 8v20l-7 8v150l-15 26-15-26V76l-7-8V48a8 8 0 0 1 8-8z" fill="'+V+'"/>';
+      o+='<circle cx="262" cy="183" r="20" fill="none" stroke="#A24A22" stroke-width="3" stroke-dasharray="5 4"/>';
+      o+='<g font-family="Instrument Sans,system-ui,sans-serif" font-size="13" font-weight="600">'+
+         '<text x="200" y="30" text-anchor="middle" fill="'+V+'">Sterno</text>'+
+         '<rect x="60" y="292" width="14" height="14" rx="3" fill="'+V+'"/><text x="80" y="304" fill="'+V+'">Osso: sterno e coste</text>'+
+         '<rect x="60" y="314" width="14" height="14" rx="3" fill="'+A+'"/><text x="80" y="326" fill="'+V+'">Cartilagine costale</text>'+
+         '<circle cx="250" cy="321" r="7" fill="none" stroke="#A24A22" stroke-width="2.5" stroke-dasharray="4 3"/><text x="263" y="326" fill="'+V+'">Un punto tipico</text></g>';
+      return '<svg viewBox="20 10 360 325" role="img" aria-label="Schema di sterno, coste e cartilagine costale">'+o+'</svg>';
+    }
+  };
+  function render(S){
+    document.title = (S.titolo || 'La tua scheda') + ' — Che Postura!';
+    var fogli = (S.fogli || []).map(function(f, i){
+      var h = '';
+      if(i === 0) h += '<header class="testata"><div><p class="eyebrow">' + md(S.etichetta) + '</p><h1>' + md(S.titolo) + '</h1><p class="sotto">' + md(S.problema) + '</p>' + (S.firma ? '<p class="riga">' + md(S.firma) + '</p>' : '') + '</div>' +
+        (S.bollino ? '<div class="bollino">' + omino() + '<div class="pill">' + md(S.bollino) + '</div></div>' : '') + '</header>';
+      f.forEach(function(z){
+        h += '<section>' + (z.etichetta ? '<p class="eyebrow">' + md(z.etichetta) + '</p>' : '') + (z.titolo ? '<h2>' + md(z.titolo) + '</h2>' : '');
+        if(z.schema && SCHEMI[z.schema]) h += '<div class="griglia cs"><div class="griglia">' + z.colonne.map(card).join('') + '</div><div class="card schema">' + SCHEMI[z.schema]() + (z.didascalia ? '<p>' + md(z.didascalia) + '</p>' : '') + '</div></div>';
+        else if(z.colonne) h += '<div class="griglia c' + z.colonne.length + '">' + z.colonne.map(card).join('') + '</div>';
+        if(z.righe) h += tabella(z);
+        if(z.avviso) h += '<div class="avviso">' + md(z.avviso) + '</div>';
+        if(z.nota) h += '<p class="nota">' + md(z.nota) + '</p>';
+        h += '</section>';
+      });
+      if(i === S.fogli.length - 1 && S.chiusura){
+        var C = S.chiusura;
+        h += '<section><div class="chiusura"><div><h2>' + md(C.titolo) + '</h2>' + lista(C.punti) + '<div class="persone">' + (C.persone||[]).map(function(p){ return '<div class="persona"><p class="ruolo">' + md(p.ruolo) + '</p><p class="nome">' + md(p.nome) + '</p><p class="r">' + md(p.riga) + '</p></div>'; }).join('') + '</div></div>' +
+          (C.qr ? '<div class="qr"><img src="' + esc(C.qr.img) + '" alt="QR"><p>' + md(C.qr.testo) + '</p></div>' : '') + '</div>' +
+          '<div class="tutele">' + (S.tutele||[]).map(function(t){ return '<p>' + md(t) + '</p>'; }).join('') + '</div></section>';
+      }
+      h += '<div class="piede"><span>' + md(S.pie || '') + '</span><span>' + (i+1) + ' / ' + S.fogli.length + '</span></div>';
+      return '<article class="foglio">' + h + '</article>';
+    });
+    app.innerHTML = fogli.join('');
+  }
+})();
+</script>
+</body>
+</html>
