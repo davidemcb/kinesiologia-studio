@@ -126,6 +126,26 @@ tr{break-inside:avoid}
   function omino(){ return '<svg viewBox="0 0 64 64" fill="none" stroke="#E9A45E" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="7" fill="#E9A45E" stroke="none"/><path d="M32 20v22M32 26l-14-10M32 26l14-10M32 42l-9 16M32 42l9 16"/></svg>'; }
   // Schemi disponibili: si richiamano dal file dati con  schema: "cartilagine-costale"
   var SCHEMI = {
+    'intercostali-dietro': function(){
+      var V='#244A3E', A='#E9A45E', o='', pts=[];
+      for(var i=0;i<9;i++){
+        var y=58+i*24, w=96+Math.min(i,5)*11, d=30+i*3;
+        [1,-1].forEach(function(s){
+          o+='<path d="M'+(200+s*13)+' '+y+' Q'+(200+s*w*0.72)+' '+(y-10)+' '+(200+s*w)+' '+(y+d)+'" stroke="'+V+'" stroke-width="8" stroke-linecap="round" fill="none"/>';
+        });
+        pts.push([w,y,d]);
+      }
+      // fascia arancio tra la terza e la quarta costa, a metà strada tra colonna e fianco
+      function p(i,t){ var w=pts[i][0],y=pts[i][1],d=pts[i][2],x0=213,x1=200+w*0.72,x2=200+w; var a=(1-t)*(1-t),b=2*t*(1-t),c=t*t; return [a*x0+b*x1+c*x2, a*y+b*(y-10)+c*(y+d)]; }
+      var a1=p(2,.5),a2=p(2,.8),b2=p(3,.8),b1=p(3,.5);
+      o+='<path d="M'+a1+' L'+a2+' L'+b2+' L'+b1+' Z" fill="'+A+'" stroke="'+A+'" stroke-width="5" stroke-linejoin="round" opacity=".95"/>';
+      for(var k=0;k<10;k++) o+='<rect x="189" y="'+(44+k*24)+'" width="22" height="18" rx="5" fill="'+V+'"/>';
+      o+='<g font-family="Instrument Sans,system-ui,sans-serif" font-size="13" font-weight="600">'+
+         '<text x="200" y="34" text-anchor="middle" fill="'+V+'">Colonna</text>'+
+         '<rect x="60" y="300" width="14" height="14" rx="3" fill="'+V+'"/><text x="80" y="312" fill="'+V+'">Osso: colonna e coste</text>'+
+         '<rect x="60" y="322" width="14" height="14" rx="3" fill="'+A+'"/><text x="80" y="334" fill="'+V+'">Muscoli tra una costa e l’altra</text></g>';
+      return '<svg viewBox="20 14 360 330" role="img" aria-label="Schema del torace visto da dietro, con i muscoli tra due coste">'+o+'</svg>';
+    },
     'cartilagine-costale': function(){
       var V='#244A3E', A='#E9A45E', o='';
       for(var i=0;i<7;i++){
