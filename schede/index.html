@@ -126,6 +126,22 @@ tr{break-inside:avoid}
   function omino(){ return '<svg viewBox="0 0 64 64" fill="none" stroke="#E9A45E" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="7" fill="#E9A45E" stroke="none"/><path d="M32 20v22M32 26l-14-10M32 26l14-10M32 42l-9 16M32 42l9 16"/></svg>'; }
   // Schemi disponibili: si richiamano dal file dati con  schema: "cartilagine-costale"
   var SCHEMI = {
+    'stenosi-lombare': function(){
+      var V='#244A3E', A='#E9A45E', C='#F7F4EC', R='#A24A22';
+      function vert(cx, r, lab){
+        return '<ellipse cx="'+cx+'" cy="92" rx="62" ry="44" fill="'+V+'"/>'+
+          '<path d="M'+(cx-46)+' 120 Q'+(cx-70)+' 190 '+cx+' 214 Q'+(cx+70)+' 190 '+(cx+46)+' 120 Z" fill="'+V+'"/>'+
+          '<rect x="'+(cx-9)+'" y="204" width="18" height="44" rx="8" fill="'+V+'"/>'+
+          '<circle cx="'+cx+'" cy="160" r="'+r+'" fill="'+C+'"/>'+
+          '<circle cx="'+cx+'" cy="160" r="13" fill="'+A+'"/>'+
+          '<text x="'+cx+'" y="276" text-anchor="middle" fill="'+V+'">'+lab+'</text>';
+      }
+      var o='<g font-family="Instrument Sans,system-ui,sans-serif" font-size="14" font-weight="600">'+vert(105,30,'Canale normale')+vert(295,15,'Canale ristretto')+
+        '<circle cx="295" cy="160" r="22" fill="none" stroke="'+R+'" stroke-width="3" stroke-dasharray="5 4"/>'+
+        '<rect x="40" y="298" width="14" height="14" rx="3" fill="'+V+'"/><text x="60" y="310" fill="'+V+'">Vertebra</text>'+
+        '<rect x="150" y="298" width="14" height="14" rx="7" fill="'+A+'"/><text x="170" y="310" fill="'+V+'">Nervi dentro il canale</text></g>';
+      return '<svg viewBox="20 36 360 286" role="img" aria-label="Schema di una vertebra vista dall’alto, con canale normale e canale ristretto">'+o+'</svg>';
+    },
     'intercostali-dietro': function(){
       var V='#244A3E', A='#E9A45E', o='', pts=[];
       for(var i=0;i<9;i++){
