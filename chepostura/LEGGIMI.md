@@ -13,7 +13,7 @@ Gestionale posturale dello studio: Davide e Morena vedono tutti i pazienti, ogni
 | `config.js` | Indirizzo e chiave pubblica di Supabase (vuoti = demo) |
 | `supabase.sql` | Tabelle, regole di sicurezza e archivio foto da creare su Supabase |
 | `PERCORSO.md` | Il percorso in cinque fasi: chi guida, ritmo, profili, richiami. È la base del campo fase e della vista Richiami |
-| `../questionario/` | Questionario prima della valutazione: le risposte arrivano su WhatsApp a Davide, le domande stanno in `questionario/domande.txt`. Link e condivisione dall'elenco clienti |
+| `../questionario/` | Questionario prima della valutazione: le risposte arrivano su WhatsApp a Davide, le domande stanno in `questionario/domande.txt`. Link e condivisione dall'elenco clienti. Con **Crea scheda dalle risposte** si incolla il messaggio WhatsApp e la scheda nasce in fase 0, con le risposte nelle note dello studio |
 
 Finché `config.js` è vuoto l'area gira in **versione dimostrativa**, con pazienti inventati salvati solo nel browser.
 
