@@ -372,7 +372,7 @@ async function renderDashboard() {
   </div>
   <div class="card" id="newCard" hidden></div>
   <div class="card"><div class="phero"><div><h2>Questionario per nuovi clienti</h2><p class="hint">Da mandare prima della valutazione: le risposte arrivano su WhatsApp a Davide, i referti in foto nella stessa chat. Le domande si cambiano nel file questionario/domande.txt.</p></div>
-    <div class="row"><a class="btn" href="../questionario/" target="_blank" rel="noopener">Apri</a><button class="btn" type="button" id="btnQLink">Copia link</button><a class="btn" id="btnQWa" target="_blank" rel="noopener">Manda su WhatsApp</a></div></div></div>
+    <div class="row"><a class="btn" href="../questionario/" target="_blank" rel="noopener">Apri</a><button class="btn" type="button" id="btnQLink">Copia link</button><a class="btn" id="btnQWa" target="_blank" rel="noopener">Manda su WhatsApp</a><button class="btn primary" type="button" id="btnQImport">Crea scheda dalle risposte</button></div></div></div>
   <div class="card">
     <div class="filters"><input type="search" id="q" placeholder="Cerca per nome" aria-label="Cerca cliente" style="flex:1;min-width:160px">
       <select id="qf" aria-label="Filtra per fase"><option value="">Tutte le fasi</option>${PHASES.map(ph => `<option value="${ph.n}">${ph.n} · ${ph.name}</option>`).join('')}<option value="x">Senza fase</option></select></div>
@@ -400,6 +400,7 @@ async function renderDashboard() {
   };
   $('#q').addEventListener('input', draw); $('#qf').addEventListener('change', draw); draw();
   $('#btnNew').addEventListener('click', () => newPatientForm($('#newCard')));
+  $('#btnQImport').addEventListener('click', () => importForm($('#newCard')));
   $('#btnRecalls').addEventListener('click', () => go('#richiami'));
   $('#statRecalls').addEventListener('click', () => go('#richiami'));
   const qUrl = new URL('../questionario/', location.href).href;
@@ -504,6 +505,72 @@ function newPatientForm(card) {
     if (!$('#fok').checked || !d.consent_date) { er.hidden = false; er.textContent = 'Serve il consenso firmato, con la data.'; return; }
     try { const { patient, code } = await Api.createPatient(d); showCode(card, patient, code); }
     catch (x) { er.hidden = false; er.textContent = x.userMessage || x.message; }
+  });
+}
+
+/* Scheda da un questionario arrivato su WhatsApp: si incolla il messaggio, la scheda nasce in fase 0 */
+let QUESTIONS = null;
+async function questionTexts() {
+  if (QUESTIONS) return QUESTIONS;
+  try {
+    const txt = await (await fetch('../questionario/domande.txt')).text();
+    QUESTIONS = txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && l[0] !== '#' && !/^(==|>)/.test(l) && !/^(titolo|intro|destinatario)\s*=/i.test(l))
+      .map(l => l.split('|')[0].replace(/\*\s*$/, '').replace(/[?:]\s*$/, '').trim()).filter(Boolean);
+  } catch (e) { QUESTIONS = []; }
+  return QUESTIONS;
+}
+function parseQuestionnaire(text, questions) {
+  const out = { date: null, answers: [] };
+  let cur = null;
+  const known = questions.slice().sort((a, b) => b.length - a.length);
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const md = line.match(/^Questionario .*·\s*(\d{1,2}\/\d{1,2}\/\d{4})/);
+    if (md) { out.date = md[1]; continue; }
+    if (/^—.*—$/.test(line)) { cur = null; continue; }
+    const k = known.find(q => line.startsWith(q + ':'));
+    if (k) { cur = { q: k, a: line.slice(k.length + 1).trim() }; out.answers.push(cur); continue; }
+    const m = !known.length && line.match(/^([^:]{3,80}):\s(.+)$/);
+    if (m) { cur = { q: m[1].trim(), a: m[2].trim() }; out.answers.push(cur); continue; }
+    if (cur) cur.a += (cur.a ? '\n' : '') + line;
+  }
+  return out;
+}
+const answerOf = (parsed, start) => { const a = parsed.answers.find(x => x.q.toLowerCase().startsWith(start)); return a ? a.a : ''; };
+function importForm(card) {
+  card.hidden = false;
+  card.innerHTML = `<h2>Scheda dal questionario</h2>
+    <p class="hint">Incolla qui il messaggio WhatsApp con le risposte del cliente. La scheda viene creata in fase 0 (ingresso) e le risposte finiscono nelle note dello studio.</p>
+    <textarea id="qText" rows="8" placeholder="Questionario Kinesiologia Studio · …"></textarea>
+    <div class="row"><button class="btn primary" type="button" id="qRead">Leggi le risposte</button><button class="btn" type="button" id="fcancel">Annulla</button></div><p class="msg err" id="ferr" hidden></p>`;
+  $('#fcancel').addEventListener('click', () => { card.hidden = true; });
+  $('#qRead').addEventListener('click', async () => {
+    const text = $('#qText').value.trim(), er = $('#ferr');
+    if (!text) { er.hidden = false; er.textContent = 'Incolla prima il messaggio con le risposte.'; return; }
+    const parsed = parseQuestionnaire(text, await questionTexts());
+    if (!parsed.answers.length) { er.hidden = false; er.textContent = 'Non riconosco le risposte: deve essere il messaggio generato dal questionario.'; return; }
+    const name = answerOf(parsed, 'nome e cognome');
+    const age = answerOf(parsed, 'età').replace(/\D/g, '');
+    const reason = answerOf(parsed, 'cosa ti porta');
+    const notes = `Questionario${parsed.date ? ' del ' + parsed.date : ''}\n` + parsed.answers.map(x => `${x.q}: ${x.a}`).join('\n');
+    card.innerHTML = `<h2>Nuovo cliente dal questionario</h2>
+      ${patientFields({ full_name: name })}
+      <p class="hint">${age ? `Età dichiarata: ${esc(age)} anni. ` : ''}La data di nascita e i contatti si prendono dal modulo di consenso.</p>
+      ${reason ? `<div class="field"><span class="lbl">Motivo per cui arriva</span><p style="margin:0;white-space:pre-wrap">${esc(reason)}</p></div>` : ''}
+      <div class="field"><label class="lbl" for="qNotes">Note dello studio (risposte del questionario)</label><textarea id="qNotes" rows="6">${esc(notes)}</textarea></div>
+      <label class="row hint"><input type="checkbox" id="fok"> Ha firmato il consenso per foto, dati e area riservata.</label>
+      <div class="row"><button class="btn primary" type="button" id="fsave">Crea la scheda in fase 0</button><button class="btn" type="button" id="fcancel">Annulla</button></div><p class="msg err" id="ferr" hidden></p>`;
+    $('#fcancel').addEventListener('click', () => { card.hidden = true; });
+    $('#fsave').addEventListener('click', async () => {
+      const d = readFields(), er2 = $('#ferr');
+      if (!d.full_name) { er2.hidden = false; er2.textContent = 'Scrivi nome e cognome.'; return; }
+      if (!$('#fok').checked || !d.consent_date) { er2.hidden = false; er2.textContent = 'Serve il consenso firmato, con la data.'; return; }
+      try {
+        const { patient, code } = await Api.createPatient({ ...d, notes: $('#qNotes').value, phase: 0, phase_since: today(), profile: null });
+        showCode(card, patient, code);
+      } catch (x) { er2.hidden = false; er2.textContent = x.userMessage || x.message; }
+    });
   });
 }
 
