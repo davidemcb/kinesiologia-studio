@@ -544,6 +544,8 @@ function importForm(card) {
     <p class="hint">Incolla qui il messaggio WhatsApp con le risposte del cliente. La scheda viene creata in fase 0 (ingresso) e le risposte finiscono nelle note dello studio.</p>
     <textarea id="qText" rows="8" placeholder="Questionario Kinesiologia Studio · …"></textarea>
     <div class="row"><button class="btn primary" type="button" id="qRead">Leggi le risposte</button><button class="btn" type="button" id="fcancel">Annulla</button></div><p class="msg err" id="ferr" hidden></p>`;
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => $('#qText').focus(), 400);
   $('#fcancel').addEventListener('click', () => { card.hidden = true; });
   $('#qRead').addEventListener('click', async () => {
     const text = $('#qText').value.trim(), er = $('#ferr');
