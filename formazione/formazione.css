@@ -365,3 +365,7 @@ section{scroll-margin-top:6.4rem}
 .btn svg{width:1.1rem;height:1.1rem;flex:none}
 .fine-scheda .btn,.barra .btn{gap:.35rem}
 .corsi-sez .card .tag,.corsi-sez .card .video-link{align-self:flex-start}
+.prove-video{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;margin-top:1.5rem;max-width:960px}
+.prove-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#12201c;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+@media (max-width:520px){.prove-video{grid-template-columns:1fr;max-width:320px;margin-left:auto;margin-right:auto}}
+.prove-video+.prova{margin-top:3rem;padding-top:3rem;border-top:1px solid var(--line)}

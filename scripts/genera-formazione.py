@@ -20,7 +20,7 @@ SORGENTE = RADICE / 'scripts' / 'formazione' / 'corsi.html'
 BASE = 'https://davidemcb.github.io/kinesiologia-studio/formazione/'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
-VERSIONE_CSS = '3'
+VERSIONE_CSS = '4'
 
 # ---------------------------------------------------------------- testimonianze e video, corso per corso
 VIDEO_POSTURALE = '''<div class="prova">
@@ -52,12 +52,18 @@ MESSAGGIO_VISCERALE = '''<div class="prova">
         <p class="nota">Messaggio reale, pubblicato senza nomi.</p>
       </div>
     </div>'''
+TESTIMONIANZE_VISCERALE_2 = '''<p class="lead narrow">Tre allieve del Massaggio Viscerale, 2° livello, raccontano il corso con parole loro, a fine giornata.</p>
+    <div class="prove-video">
+      <video controls playsinline preload="none" poster="../../video/viscerale2-testimonianza-1.jpg" aria-label="Video: la testimonianza di un'allieva del corso di Massaggio Viscerale, 2° livello (1 di 3)"><source src="../../video/viscerale2-testimonianza-1.mp4" type="video/mp4"></video>
+      <video controls playsinline preload="none" poster="../../video/viscerale2-testimonianza-2.jpg" aria-label="Video: la testimonianza di un'allieva del corso di Massaggio Viscerale, 2° livello (2 di 3)"><source src="../../video/viscerale2-testimonianza-2.mp4" type="video/mp4"></video>
+      <video controls playsinline preload="none" poster="../../video/viscerale2-testimonianza-3.jpg" aria-label="Video: la testimonianza di un'allieva del corso di Massaggio Viscerale, 2° livello (3 di 3)"><source src="../../video/viscerale2-testimonianza-3.mp4" type="video/mp4"></video>
+    </div>'''
 # chiave: id del corso (corso-AAAA-MM-GG) -> (titolo della sezione, [blocchi])
 PROVE = {
     'corso-2026-10-17': ('Chi ha fatto questo corso', [VIDEO_POSTURALE]),
     'corso-2027-05-29': ('Chi ha fatto questo corso', [MESSAGGIO_VISCERALE, VIDEO_VISCERALE]),
-    'corso-2026-12-12': ('Guarda il lavoro', [VIDEO_VISCERALE]),
-    'corso-2027-07-24': ('Guarda il lavoro', [VIDEO_VISCERALE]),
+    'corso-2026-12-12': ('Chi ha fatto questo corso', [TESTIMONIANZE_VISCERALE_2, VIDEO_VISCERALE]),
+    'corso-2027-07-24': ('Chi ha fatto questo corso', [TESTIMONIANZE_VISCERALE_2, VIDEO_VISCERALE]),
 }
 
 ICO_INDIETRO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
