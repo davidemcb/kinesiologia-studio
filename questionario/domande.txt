@@ -23,6 +23,7 @@ Nome e cognome* | testo
 Età | testo | es. 42
 Che lavoro fai? | testo
 Al lavoro sei soprattutto | una scelta | Seduto/a, In piedi fermo/a, In movimento, Faccio sforzi e sollevo carichi, Misto
+Come ci hai conosciuto? | una scelta | Passaparola di amici o parenti, Ricerca su Google, Instagram o Facebook, Me l'ha consigliato un medico o un altro professionista, Locandina o volantino, Sono già cliente, Altro
 
 == Il motivo per cui ci scrivi
 Cosa ti porta da noi? Raccontalo con parole tue* | testo lungo
