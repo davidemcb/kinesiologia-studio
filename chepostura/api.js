@@ -5,7 +5,7 @@
   'use strict';
   const CFG = window.AREA_CONFIG || {};
   const ONLINE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
-  const PCOLS = 'id,full_name,birth,phone,email,consent_date,notes,user_id,code_created_at,created_at,updated_at,phase,phase_since,profile';
+  const PCOLS = 'id,full_name,birth,phone,email,consent_date,notes,user_id,code_created_at,created_at,updated_at,phase,phase_since,profile,studio';
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
   const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -291,8 +291,8 @@
       ],
       patients: [
         { id: 'p1', full_name: 'Maria Rossi', birth: '1988-04-12', phone: '333 000 0001', email: 'maria.rossi@esempio.it', consent_date: '2026-06-03', notes: 'Impiegata, molte ore al computer. Lombalgia saltuaria.', user_id: 'demo-maria', demo_code: null, code_created_at: null, phase: 2, phase_since: '2026-06-17', profile: 'moderato' },
-        { id: 'p2', full_name: 'Luca Bianchi', birth: '1975-11-02', phone: '333 000 0002', email: '', consent_date: '2026-09-20', notes: '', user_id: null, demo_code: 'K7MP-Q4XZ', code_created_at: '2026-09-20T10:00:00Z', phase: 1, phase_since: '2026-09-20', profile: 'cronico' },
-        { id: 'p3', full_name: 'Giulia Verdi', birth: '1992-02-21', phone: '', email: 'giulia@esempio.it', consent_date: '2026-10-01', notes: 'Prima visita da fare.', user_id: null, demo_code: 'R2TD-8HWN', code_created_at: '2026-10-01T10:00:00Z', phase: null, phase_since: null, profile: null }
+        { id: 'p2', studio: 'kinesiologia', full_name: 'Luca Bianchi', birth: '1975-11-02', phone: '333 000 0002', email: '', consent_date: '2026-09-20', notes: '', user_id: null, demo_code: 'K7MP-Q4XZ', code_created_at: '2026-09-20T10:00:00Z', phase: 1, phase_since: '2026-09-20', profile: 'cronico' },
+        { id: 'p3', studio: 'morena', full_name: 'Giulia Verdi', birth: '1992-02-21', phone: '', email: 'giulia@esempio.it', consent_date: '2026-10-01', notes: 'Prima visita da fare.', user_id: null, demo_code: 'R2TD-8HWN', code_created_at: '2026-10-01T10:00:00Z', phase: null, phase_since: null, profile: null }
       ],
       visits: [
         { id: 'v1', patient_id: 'p1', date: '2026-06-03', height: 165, notes: 'Dolore lombare 5/10.',

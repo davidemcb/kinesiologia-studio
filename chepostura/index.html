@@ -157,6 +157,10 @@
   .pill.ph3 { background: var(--brand-soft); border-color: transparent; }
   .pill.ph4 { background: var(--ok-soft); border-color: transparent; }
   .pill.phx { border-style: dashed; color: var(--muted); }
+  /* studio di appartenenza del cliente */
+  .pill.st-chepostura { background: var(--brand-soft); border-color: transparent; }
+  .pill.st-kinesiologia { background: var(--ok-soft); border-color: transparent; }
+  .pill.st-morena { background: var(--warn-soft); border-color: transparent; }
   .phbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .phbar span { padding: 7px 6px; border-radius: 8px; background: var(--surface-2); font-size: .78rem; font-weight: 600; text-align: center; color: var(--muted); border: 1px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .phbar span.done { color: var(--ink); }
@@ -169,6 +173,7 @@
   .rrow.soft { border-left-color: var(--line); }
   .rrow p { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
   .rrow .n { font-weight: 600; }
+  @media (max-width: 560px) { .rrow { grid-template-columns: minmax(0, 1fr); } }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
   .filters select { width: auto; }
 </style>
@@ -214,6 +219,20 @@ const PHASES = [
   { n: 4, name: 'Mantenimento', ask: 'Come resto così?', rhythm: 'Gruppo di Morena · Davide ogni 3 mesi (ogni 1–2 mesi il primo anno sul cronico).' }
 ];
 const PROFILES = { acuto: 'Acuto', semplice: 'Semplice', moderato: 'Moderato', cronico: 'Cronico strutturale', ricorrente: 'Ricorrente' };
+/* ---------------- studio di appartenenza ---------------- */
+// Ogni cliente appartiene a uno studio. Che Postura! e' il progetto comune e lo vedono entrambi;
+// Kinesiologia Studio sono i clienti singoli di Davide, Morena Energy quelli di Morena: li vede solo chi li segue.
+// Lo studio si cambia in qualsiasi momento dalla scheda (es. un cliente singolo che entra nel percorso Che Postura!).
+const STUDIOS = {
+  chepostura: { name: 'Che Postura!', owner: null },
+  kinesiologia: { name: 'Kinesiologia Studio', owner: 'Davide' },
+  morena: { name: 'Morena Energy', owner: 'Morena' }
+};
+const studioOf = p => (p && STUDIOS[p.studio] ? p.studio : 'chepostura');
+const me = () => (((S && S.name) || '').startsWith('Morena') ? 'Morena' : 'Davide');
+const canSee = p => { const st = STUDIOS[studioOf(p)]; return !st.owner || st.owner === me(); };
+const studioPill = p => { const k = studioOf(p); return `<span class="pill st-${k}">${esc(STUDIOS[k].name)}</span>`; };
+const studioSelect = (id, cur) => `<select id="${id}">${Object.entries(STUDIOS).map(([k, st]) => `<option value="${k}"${(cur || 'chepostura') === k ? ' selected' : ''}>${esc(st.name)}</option>`).join('')}</select>`;
 // Richiami: dopo quanti giorni senza contatto un cliente va richiamato, fase per fase
 const RECALL_DAYS = { 0: 14, 1: 14, 2: 21, 3: 21, 4: 120, '4cronico': 60 };
 const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 86400000);
@@ -236,6 +255,7 @@ function recallReason(p, t = today()) {
   if (!ref) return null;
   const days = daysBetween(ref, t), limit = p.phase === 4 && chronic ? RECALL_DAYS['4cronico'] : RECALL_DAYS[p.phase];
   if (days <= limit) return null;
+  if (studioOf(p) !== 'chepostura') return { level: p.phase === 4 ? 'hot' : 'warn', text: `Nessuna seduta da ${days} giorni (${STUDIOS[studioOf(p)].name}).`, since: ref, days };
   if (p.phase === 4) return { level: 'hot', text: `Tagliando scaduto: nessuna seduta con Davide da ${days} giorni (${chronic ? 'cronico: ogni 2 mesi' : 'ogni 3 mesi'}).`, since: ref, days };
   if (p.phase === 0) return { level: 'hot', text: `Valutazione fatta ${days} giorni fa e nessuna seduta dopo: non ha fissato lo sblocco.`, since: ref, days };
   if (p.phase === 1) return { level: 'hot', text: `Fermo nello sblocco da ${days} giorni: non è passato a Morena.`, since: ref, days };
@@ -356,13 +376,13 @@ function renderClaim() {
 
 /* ---------------- studio: elenco clienti ---------------- */
 async function renderDashboard() {
-  const ps = await Api.listPatients();
+  const ps = (await Api.listPatients()).filter(canSee);
   const t = today(), in14 = addDaysIso(14), ago30 = addDaysIso(-30);
   const visits30 = ps.reduce((n, p) => n + (p.last_visit && p.last_visit >= ago30 ? 1 : 0), 0);
   const due = ps.filter(p => p.next_control && p.next_control.date <= in14).length;
   const recalls = ps.filter(p => { const r = recallReason(p, t); return r && r.level !== 'soft'; }).length;
   app.innerHTML = `${demoBanner()}${msgEl()}
-  <div class="phero"><div><h1>Clienti</h1><p class="hint">Tutte le schede dello studio, visibili a Davide e Morena.</p></div>
+  <div class="phero"><div><h1>Clienti</h1><p class="hint">Che Postura! è condiviso tra Davide e Morena. I clienti di Kinesiologia Studio e di Morena Energy li vede solo chi li segue.</p></div>
     <div class="row"><button class="btn primary big" type="button" id="btnNew">Nuovo cliente</button><button class="btn big" type="button" id="btnRecalls">Richiami${recalls ? ` (${recalls})` : ''}</button><button class="btn" type="button" id="btnBackup">Scarica backup</button></div></div>
   <div class="stats">
     <div class="stat"><b>${ps.length}</b><span>clienti in archivio</span></div>
@@ -375,21 +395,22 @@ async function renderDashboard() {
     <div class="row"><a class="btn" href="../questionario/" target="_blank" rel="noopener">Apri</a><button class="btn" type="button" id="btnQLink">Copia link</button><a class="btn" id="btnQWa" target="_blank" rel="noopener">Manda su WhatsApp</a><button class="btn primary" type="button" id="btnQImport">Crea scheda dalle risposte</button></div></div></div>
   <div class="card">
     <div class="filters"><input type="search" id="q" placeholder="Cerca per nome" aria-label="Cerca cliente" style="flex:1;min-width:160px">
-      <select id="qf" aria-label="Filtra per fase"><option value="">Tutte le fasi</option>${PHASES.map(ph => `<option value="${ph.n}">${ph.n} · ${ph.name}</option>`).join('')}<option value="x">Senza fase</option></select></div>
+      <select id="qf" aria-label="Filtra per fase"><option value="">Tutte le fasi</option>${PHASES.map(ph => `<option value="${ph.n}">${ph.n} · ${ph.name}</option>`).join('')}<option value="x">Senza fase</option></select>
+      <select id="qs" aria-label="Filtra per studio"><option value="">Tutti gli studi</option>${Object.entries(STUDIOS).map(([k, st]) => `<option value="${k}">${esc(st.name)}</option>`).join('')}</select></div>
     <div class="phead"><span>Cliente</span><span class="c2">Ultima visita</span><span class="c3">Prossimo controllo</span><span>Accesso</span></div>
     <div class="plist" id="plist"></div>
   </div>`;
   bindDemo();
   const draw = () => {
-    const q = $('#q').value.trim().toLowerCase(), f = $('#qf').value, box = $('#plist'); box.innerHTML = '';
-    const list = ps.filter(p => (!q || p.full_name.toLowerCase().includes(q)) && (!f || (f === 'x' ? p.phase == null : String(p.phase) === f)));
+    const q = $('#q').value.trim().toLowerCase(), f = $('#qf').value, fs = $('#qs').value, box = $('#plist'); box.innerHTML = '';
+    const list = ps.filter(p => (!q || p.full_name.toLowerCase().includes(q)) && (!f || (f === 'x' ? p.phase == null : String(p.phase) === f)) && (!fs || studioOf(p) === fs));
     if (!list.length) box.innerHTML = `<p class="empty">${ps.length ? 'Nessun cliente con questi criteri.' : 'Nessun cliente ancora: aggiungi il primo con "Nuovo cliente".'}</p>`;
     for (const p of list) {
       const nc = p.next_control;
       const late = nc && nc.date < t;
       const rc = recallReason(p, t);
       const b = h(`<button class="prow" type="button">
-        <span><span class="n">${esc(p.full_name)}</span> ${phasePill(p)}${rc && rc.level !== 'soft' ? ' <span class="pill late">da richiamare</span>' : ''}<small>${p.visits_count} ${p.visits_count === 1 ? 'visita' : 'visite'}${p.phone ? ' · ' + esc(p.phone) : ''}</small></span>
+        <span><span class="n">${esc(p.full_name)}</span> ${studioPill(p)} ${phasePill(p)}${rc && rc.level !== 'soft' ? ' <span class="pill late">da richiamare</span>' : ''}<small>${p.visits_count} ${p.visits_count === 1 ? 'visita' : 'visite'}${p.phone ? ' · ' + esc(p.phone) : ''}</small></span>
         <span class="c2 date">${itDate(p.last_visit)}</span>
         <span class="c3">${nc ? `<span class="date">${itDate(nc.date)}</span><small>${esc(nc.label)}</small>` : '<small>—</small>'}</span>
         <span>${p.user_id ? '<span class="pill ok">Attivo</span>' : '<span class="pill warn">Codice da usare</span>'}</span></button>`);
@@ -398,7 +419,7 @@ async function renderDashboard() {
       box.appendChild(b);
     }
   };
-  $('#q').addEventListener('input', draw); $('#qf').addEventListener('change', draw); draw();
+  $('#q').addEventListener('input', draw); $('#qf').addEventListener('change', draw); $('#qs').addEventListener('change', draw); draw();
   $('#btnNew').addEventListener('click', () => newPatientForm($('#newCard')));
   $('#btnQImport').addEventListener('click', () => importForm($('#newCard')));
   $('#btnRecalls').addEventListener('click', () => go('#richiami'));
@@ -417,7 +438,7 @@ async function renderDashboard() {
 /* ---------------- studio: richiami ---------------- */
 // Chi rischia di perdersi: tagliandi scaduti in mantenimento, clienti fermi in una fase, valutazioni senza seguito.
 async function renderRecalls() {
-  const ps = await Api.listPatients(), t = today();
+  const ps = (await Api.listPatients()).filter(canSee), t = today();
   const rows = ps.map(p => ({ p, r: recallReason(p, t) })).filter(x => x.r);
   const order = { hot: 0, warn: 1, soft: 2 };
   rows.sort((a, b) => (order[a.r.level] - order[b.r.level]) || ((b.r.days || 0) - (a.r.days || 0)));
@@ -439,8 +460,8 @@ async function renderRecalls() {
   for (const { p, r } of rows) {
     const first = (p.full_name || '').split(' ')[0];
     const who = (S.name || '').split(' ')[0] || 'Davide';
-    const wa = waLink(p, `Ciao ${first}, sono ${who} di Kinesiologia Studio. È passato un po' dal nostro ultimo incontro: ti va di fissare il prossimo? Scrivimi quando sei libero/a.`);
-    const row = h(`<div class="rrow ${r.level}"><div><span class="n">${esc(p.full_name)}</span> ${phasePill(p)}${p.profile ? ` <span class="pill">${esc(PROFILES[p.profile] || p.profile)}</span>` : ''}
+    const wa = waLink(p, `Ciao ${first}, sono ${who} di ${STUDIOS[studioOf(p)].name}. È passato un po' dal nostro ultimo incontro: ti va di fissare il prossimo? Scrivimi quando sei libero/a.`);
+    const row = h(`<div class="rrow ${r.level}"><div><span class="n">${esc(p.full_name)}</span> ${studioPill(p)} ${phasePill(p)}${p.profile ? ` <span class="pill">${esc(PROFILES[p.profile] || p.profile)}</span>` : ''}
       <p>${esc(r.text)}${r.since ? ` Ultimo contatto: <span class="date">${itDate(r.since)}</span>.` : ''}</p></div>
       <div class="row"><button class="btn" type="button" data-a="open">Apri scheda</button>${wa ? `<a class="btn primary" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : '<span class="hint">senza telefono</span>'}</div></div>`);
     row.querySelector('[data-a=open]').addEventListener('click', () => go('#p-' + p.id));
@@ -489,9 +510,10 @@ function patientFields(p = {}) {
     <div class="field"><label class="lbl" for="fp">Telefono</label><input id="fp" type="tel" value="${esc(p.phone || '')}"></div>
     <div class="field"><label class="lbl" for="fe">Email</label><input id="fe" type="email" value="${esc(p.email || '')}"></div>
     <div class="field"><label class="lbl" for="fc">Consenso privacy firmato il</label><input id="fc" type="date" value="${esc(p.consent_date || today())}" required></div>
+    <div class="field"><label class="lbl" for="fs">Studio</label>${studioSelect('fs', p.studio)}</div>
   </div>`;
 }
-const readFields = () => ({ full_name: $('#fn').value.trim(), birth: $('#fb').value || null, phone: $('#fp').value.trim() || null, email: $('#fe').value.trim() || null, consent_date: $('#fc').value });
+const readFields = () => ({ full_name: $('#fn').value.trim(), birth: $('#fb').value || null, phone: $('#fp').value.trim() || null, email: $('#fe').value.trim() || null, consent_date: $('#fc').value, studio: $('#fs').value });
 
 function newPatientForm(card) {
   card.hidden = false;
@@ -617,7 +639,7 @@ async function renderPatient(id) {
     <div class="phero">
       <div><h1>${esc(p.full_name)}</h1>
         <p class="hint">${simple ? (p.phone ? esc(p.phone) : '') : `${p.birth ? 'Nato/a il ' + itDate(p.birth) + ' · ' : ''}${p.phone ? esc(p.phone) + ' · ' : ''}${p.email ? esc(p.email) + ' · ' : ''}consenso del ${itDate(p.consent_date)}`}</p>
-        ${simple ? '' : `<div class="row" style="margin-top:6px">${p.user_id ? '<span class="pill ok">Area riservata attiva</span>' : '<span class="pill warn">Il cliente non ha ancora usato il codice</span>'}</div>`}</div>
+        <div class="row" style="margin-top:6px">${studioPill(p)}${simple ? '' : (p.user_id ? '<span class="pill ok">Area riservata attiva</span>' : '<span class="pill warn">Il cliente non ha ancora usato il codice</span>')}<label class="hint" style="margin:0">Studio: ${studioSelect('pStudio', p.studio)}</label></div></div>
       ${simple ? '<div class="row"><button class="btn primary big" type="button" id="bSess2">Nuova seduta</button></div>' : `<div class="row"><a class="btn primary big" href="analisi.html#p-${esc(p.id)}">Nuova visita</a><button class="btn big" type="button" id="bReport">Crea report e proposta</button></div>`}
     </div>
     <div class="row">${simple ? '' : '<button class="btn" type="button" id="bCode">Nuovo codice di accesso</button><button class="btn" type="button" id="bEdit">Modifica dati</button><button class="btn danger" type="button" id="bDel">Elimina cliente</button>'}<button class="btn" type="button" id="bView">${simple ? 'Vista completa' : 'Vista semplice'}</button></div>
@@ -633,6 +655,13 @@ async function renderPatient(id) {
   <div class="card"><h2>Note dello studio</h2><p class="hint">Visibili solo a Davide e Morena.</p><textarea id="pNotes">${esc(p.notes || '')}</textarea><div class="row"><button class="btn" type="button" id="bNotesMic">🎤 Detta</button><button class="btn" type="button" id="bNotes">Salva note</button><span class="hint" id="nOk"></span></div></div>`;
   bindDemo();
   bindPhaseCard(p);
+  $('#pStudio').addEventListener('change', async () => {
+    const k = $('#pStudio').value, st = STUDIOS[k];
+    if (st.owner && st.owner !== me() && !confirm(`${p.full_name} passa a ${st.name}: lo vedrà solo ${st.owner} e sparirà dal tuo elenco. Confermi?`)) { $('#pStudio').value = studioOf(p); return; }
+    await Api.updatePatient(p.id, { studio: k });
+    say(`${p.full_name} è ora di ${st.name}.`);
+    if (st.owner && st.owner !== me()) go(''); else route();
+  });
   $('#bView').addEventListener('click', () => { try { localStorage.setItem('cp-vista', simple ? 'completa' : 'semplice'); } catch (e) {} route(); });
   const s2 = $('#bSess2'); if (s2) s2.addEventListener('click', () => { sessionForm($('#sessForm'), p, vs[0]); $('#sessForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   if (simple) { drawSessions($('#slist'), ss, true, p); $('#bSess').addEventListener('click', () => sessionForm($('#sessForm'), p, vs[0])); dictation($('#bNotesMic'), $('#pNotes'), t => { $('#nOk').textContent = t; }); $('#bNotes').addEventListener('click', async () => { await Api.updatePatient(p.id, { notes: $('#pNotes').value }); $('#nOk').textContent = 'Salvate.'; }); return; }

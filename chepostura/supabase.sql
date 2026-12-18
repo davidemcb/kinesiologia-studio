@@ -32,6 +32,8 @@ create table if not exists public.patients (
 alter table public.patients add column if not exists phase smallint check (phase between 0 and 4);
 alter table public.patients add column if not exists phase_since date;     -- da quando e' in questa fase
 alter table public.patients add column if not exists profile text;         -- acuto, semplice, moderato, cronico, ricorrente
+-- Studio di appartenenza: chepostura (comune), kinesiologia (clienti singoli di Davide), morena (clienti singoli di Morena)
+alter table public.patients add column if not exists studio text not null default 'chepostura' check (studio in ('chepostura', 'kinesiologia', 'morena'));
 
 -- Visite: foto, analisi, problemi, esercizi, piano dei controlli
 create table if not exists public.visits (
