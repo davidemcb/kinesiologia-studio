@@ -159,6 +159,29 @@ create policy "movimenti: quelli condivisi" on public.movements for select
   using (visible_to_patient and patient_id = public.my_patient_id());
 grant select, insert, update, delete on public.movements to authenticated;
 
+-- Proposte scritte con l'assistente AI (percorso Che Postura, sedute con Morena), riviste e salvate dallo studio
+create table if not exists public.proposals (
+  id uuid primary key default gen_random_uuid(),
+  patient_id uuid not null references public.patients (id) on delete cascade,
+  kind text not null default 'morena',       -- morena | percorso
+  title text,
+  content jsonb not null default '{}',       -- pagine e riquadri (vedi proposte.js)
+  params jsonb not null default '{}',        -- cosa e' stato chiesto all'assistente
+  visible_to_patient boolean not null default false,
+  author_id uuid references auth.users (id) on delete set null,
+  author_name text,
+  created_at timestamptz not null default now()
+);
+create index if not exists proposals_patient on public.proposals (patient_id, created_at desc);
+alter table public.proposals enable row level security;
+drop policy if exists "proposte: amministratori" on public.proposals;
+create policy "proposte: amministratori" on public.proposals for all
+  using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "proposte: quelle condivise" on public.proposals;
+create policy "proposte: quelle condivise" on public.proposals for select
+  using (visible_to_patient and patient_id = public.my_patient_id());
+grant select, insert, update, delete on public.proposals to authenticated;
+
 -- Permessi di base per chi e' entrato con email e password (le regole qui sopra decidono poi chi vede cosa)
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on public.profiles, public.visits, public.sessions to authenticated;

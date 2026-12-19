@@ -159,6 +159,17 @@
         return { ...row, ...upd };
       },
       async updateMovement(id, f) { check(await sb.from('movements').update(f).eq('id', id)); },
+      // Proposte (percorso, sedute con Morena) scritte con l'assistente e salvate dopo la revisione
+      async listProposals(pid) { return check(await sb.from('proposals').select('*').eq('patient_id', pid).order('created_at', { ascending: false })); },
+      async getProposal(id) { return check(await sb.from('proposals').select('*').eq('id', id).single()); },
+      async addProposal(pid, p) {
+        const s = await this.session();
+        return check(await sb.from('proposals').insert({ ...p, patient_id: pid, author_id: s ? s.user.id : null, author_name: s ? s.name : null }).select().single());
+      },
+      async updateProposal(id, f) { check(await sb.from('proposals').update(f).eq('id', id)); },
+      async deleteProposal(id) { check(await sb.from('proposals').delete().eq('id', id)); },
+      // token di chi e' entrato, per il servizio dell'assistente (che lo verifica a sua volta)
+      async accessToken() { const { data: { session } } = await sb.auth.getSession(); return session ? session.access_token : null; },
       async deleteMovement(m) { await removeFolder(`${m.patient_id}/mov/${m.id}`); check(await sb.from('movements').delete().eq('id', m.id)); },
       async backup() {
         return { esportato: new Date().toISOString(), clienti: check(await sb.from('patients').select(PCOLS)), visite: check(await sb.from('visits').select('*')), sedute: check(await sb.from('sessions').select('*')), movimenti: check(await sb.from('movements').select('*')) };
@@ -292,6 +303,15 @@
         d.movements.push(row); save(); return row;
       },
       async updateMovement(id, f) { const d = load(); Object.assign((d.movements || []).find(x => x.id === id) || {}, f); save(); },
+      async listProposals(pid) {
+        const d = load(), s = d.session;
+        return (d.proposals || []).filter(x => x.patient_id === pid && (!s || s.role === 'admin' || x.visible_to_patient)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+      },
+      async getProposal(id) { const p = (load().proposals || []).find(x => x.id === id); if (!p) throw err('Proposta non trovata.'); return p; },
+      async addProposal(pid, p) { const d = load(); d.proposals = d.proposals || []; const row = { ...p, id: uid(), patient_id: pid, author_name: d.session ? d.session.name : '', created_at: new Date().toISOString() }; d.proposals.push(row); save(); return row; },
+      async updateProposal(id, f) { const d = load(); Object.assign((d.proposals || []).find(x => x.id === id) || {}, f); save(); },
+      async deleteProposal(id) { const d = load(); d.proposals = (d.proposals || []).filter(x => x.id !== id); save(); },
+      async accessToken() { return null; },
       async deleteMovement(m) {
         for (const k of [m.video_path, m.thumb_path].filter(Boolean)) await idb.del(k);
         const d = load(); d.movements = (d.movements || []).filter(x => x.id !== m.id); save();
