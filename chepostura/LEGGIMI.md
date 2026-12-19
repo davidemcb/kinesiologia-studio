@@ -45,7 +45,12 @@ Dalla scheda del cliente, **Prepara la proposta**. Due tipi:
   moderato / complesso, sedute con le date, mantenimento, attenzioni a casa,
   costo (90 € a seduta, 70 € se si paga tutto prima della seconda).
 - **Sedute con Morena** (per chi non vuole fare movimento da solo): 3 o 5
-  sedute, prezzi, dove si parte, con o senza esercizi per casa.
+  sedute, prezzi, dove si parte. Senza esercizi, 8 pagine.
+- **Scheda esercizi**: si incolla o si detta la scheda scritta da Morena e
+  l'assistente la impagina in A4 con un omino stilizzato accanto a ogni
+  esercizio (disegni in `scheda.js`, libreria di pose), senza cambiare una
+  parola. Le righe non si spezzano tra pagine; le sezioni che continuano
+  ripetono il titolo con "(segue)".
 
 L'assistente legge questionario, visite, sedute e video del movimento,
 scrive la bozza in un formato fisso e aggiunge una **nota per lo studio**
