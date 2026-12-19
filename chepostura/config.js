@@ -8,5 +8,5 @@ window.AREA_CONFIG = {
   supabaseAnonKey: 'sb_publishable_8uL1V43vNuOz-rQr72W6HQ_Y22XBIum',
   /* Indirizzo del servizio che scrive le proposte con l'assistente AI (Cloudflare Worker, vedi worker/).
      Finche' e' vuoto il pulsante "Prepara la proposta" spiega come attivarlo. */
-  aiEndpoint: ''
+  aiEndpoint: 'https://chepostura-ai.davidescuderi1981.workers.dev'
 };
