@@ -43,6 +43,11 @@
     const bucket = () => sb.storage.from('pazienti');
     const urlCache = {};
     const check = ({ data, error }) => { if (error) throw err(error.message || 'Errore del database'); return data; };
+    // Tabelle aggiunte dopo (movements, proposals): se in Supabase non esistono ancora, la scheda funziona lo stesso.
+    const optional = ({ data, error }) => {
+      if (error && /schema cache|does not exist/i.test(error.message || '')) { Api.missingTables = true; return []; }
+      return check({ data, error });
+    };
     async function removeFolder(prefix) {
       const items = check(await bucket().list(prefix, { limit: 1000 })) || [];
       const files = [];
@@ -147,7 +152,7 @@
       async deleteSession(id) { check(await sb.from('sessions').delete().eq('id', id)); },
       // Video del movimento con la loro analisi
       async listMovements(pid) {
-        return check(await sb.from('movements').select('*').eq('patient_id', pid).order('date', { ascending: false }).order('created_at', { ascending: false }));
+        return optional(await sb.from('movements').select('*').eq('patient_id', pid).order('date', { ascending: false }).order('created_at', { ascending: false }));
       },
       async addMovement(pid, m, video, ext, thumb) {
         const s = await this.session();
@@ -160,7 +165,7 @@
       },
       async updateMovement(id, f) { check(await sb.from('movements').update(f).eq('id', id)); },
       // Proposte (percorso, sedute con Morena) scritte con l'assistente e salvate dopo la revisione
-      async listProposals(pid) { return check(await sb.from('proposals').select('*').eq('patient_id', pid).order('created_at', { ascending: false })); },
+      async listProposals(pid) { return optional(await sb.from('proposals').select('*').eq('patient_id', pid).order('created_at', { ascending: false })); },
       async getProposal(id) { return check(await sb.from('proposals').select('*').eq('id', id).single()); },
       async addProposal(pid, p) {
         const s = await this.session();
