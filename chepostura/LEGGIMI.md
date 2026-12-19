@@ -36,6 +36,16 @@ Ogni scheda ha una **fase** (0 ingresso, 1 sblocco, 2 ripristino, 3 consolidamen
 
 Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiunge le tre colonne (`phase`, `phase_since`, `profile`) senza toccare i dati.
 
+## Tre studi, un gestionale
+
+Ogni scheda ha uno **studio**: **Che Postura!** (il progetto comune, lo vedono Davide e Morena), **Kinesiologia Studio** (i clienti singoli di Davide) o **Morena Energy** (i clienti singoli di Morena). Si sceglie creando la scheda e si cambia quando si vuole dal menù "Studio" in cima alla scheda: un cliente singolo che entra nel percorso diventa Che Postura!, e viceversa.
+
+- Nell'elenco ogni riga ha l'etichetta dello studio e si può filtrare per studio.
+- Chi entra vede Che Postura! più i propri clienti singoli; quelli dell'altro restano nascosti (oggi il filtro è nel programma; se serve, si aggiunge anche una regola nel database). Passare un cliente allo studio dell'altro chiede conferma, perché sparisce dal proprio elenco.
+- Per i clienti singoli i richiami usano le stesse soglie di giorni ma senza riferimenti al passaggio tra Davide e Morena.
+
+Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiunge la colonna `studio` (le schede esistenti diventano Che Postura!).
+
 ## Come entra un paziente
 
 1. Lo studio crea la scheda: il programma mostra un **codice di accesso** (valido 60 giorni, si usa una volta).
