@@ -215,6 +215,7 @@
 <script src="test-catalogo.js"></script>
 <script src="report.js"></script>
 <script src="movimento.js"></script>
+<script src="proposte.js"></script>
 <script>
 (() => {
 'use strict';
@@ -694,7 +695,7 @@ function hintsCard(v) {
     ${exs.length ? `<p style="margin:0"><b>Esercizi indicati:</b> ${esc(exs.map(e => e.name).join(', '))}</p>` : ''}</div>`;
 }
 async function renderPatient(id) {
-  const [p, vs, ss, ms] = await Promise.all([Api.getPatient(id), Api.listVisits(id), Api.listSessions(id), Api.listMovements(id)]);
+  const [p, vs, ss, ms, ps] = await Promise.all([Api.getPatient(id), Api.listVisits(id), Api.listSessions(id), Api.listMovements(id), Api.listProposals(id)]);
   const simple = viewSimple();
   app.innerHTML = `${demoBanner()}${msgEl()}
   <button class="btn back" type="button" onclick="location.hash=''">← Tutti i clienti</button>
@@ -703,7 +704,7 @@ async function renderPatient(id) {
       <div><h1>${esc(p.full_name)}</h1>
         <p class="hint">${simple ? (p.phone ? esc(p.phone) : '') : `${p.birth ? 'Nato/a il ' + itDate(p.birth) + ' · ' : ''}${p.phone ? esc(p.phone) + ' · ' : ''}${p.email ? esc(p.email) + ' · ' : ''}consenso del ${itDate(p.consent_date)}`}</p>
         <div class="row" style="margin-top:6px">${studioPill(p)}${simple ? '' : (p.user_id ? '<span class="pill ok">Area riservata attiva</span>' : '<span class="pill warn">Il cliente non ha ancora usato il codice</span>')}<label class="hint" style="margin:0">Studio: ${studioSelect('pStudio', p.studio)}</label></div></div>
-      ${simple ? '<div class="row"><button class="btn primary big" type="button" id="bSess2">Nuova seduta</button></div>' : `<div class="row"><a class="btn primary big" href="analisi.html#p-${esc(p.id)}">Nuova visita</a><button class="btn big" type="button" id="bReport">Crea report e proposta</button></div>`}
+      ${simple ? '<div class="row"><button class="btn primary big" type="button" id="bSess2">Nuova seduta</button><button class="btn big" type="button" id="bProp2">Prepara la proposta</button></div>' : `<div class="row"><a class="btn primary big" href="analisi.html#p-${esc(p.id)}">Nuova visita</a><button class="btn big" type="button" id="bProp2">Prepara la proposta</button><button class="btn big" type="button" id="bReport">Report PDF</button></div>`}
     </div>
     <div class="row">${simple ? '' : '<button class="btn" type="button" id="bCode">Nuovo codice di accesso</button><button class="btn" type="button" id="bEdit">Modifica dati</button><button class="btn danger" type="button" id="bDel">Elimina cliente</button>'}<button class="btn" type="button" id="bView">${simple ? 'Vista completa' : 'Vista semplice'}</button></div>
     <div id="pExtra"></div>
@@ -713,6 +714,8 @@ async function renderPatient(id) {
   ${lastSessionCard(ss[0])}
   ${simple ? hintsCard(vs[0]) : `${trendCard(vs)}
   <div class="card"><h2>Visite</h2><div class="vlist" id="vlist"></div></div>`}
+  <div class="card"><div class="phero"><div><h2>Proposte</h2><p class="hint">Percorso Che Postura o sedute con Morena: l'assistente scrive la bozza dai dati della scheda, voi la rileggete e la mandate.</p></div><button class="btn primary" type="button" id="bProp">Prepara la proposta</button></div>
+    <div id="propForm" hidden></div><div class="vlist" id="plist"></div></div>
   <div class="card"><div class="phero"><div><h2>Movimento</h2><p class="hint">Video di come si muove: squat, camminata, flessione. Il programma misura angoli e simmetrie; con "visibile al cliente" li vede anche lui.</p></div><a class="btn primary" href="movimento.html#p-${esc(p.id)}">Nuovo video</a></div>
     <div class="vlist" id="mlist"></div></div>
   <div class="card"><div class="phero"><div><h2>Diario delle sedute</h2><p class="hint">Trattamenti e allenamenti, con autore e data. Le voci con "visibile al cliente" compaiono anche nella sua area.</p></div><button class="btn primary" type="button" id="bSess">Nuova seduta</button></div>
@@ -730,6 +733,9 @@ async function renderPatient(id) {
   $('#bView').addEventListener('click', () => { try { localStorage.setItem('cp-vista', simple ? 'completa' : 'semplice'); } catch (e) {} route(); });
   const s2 = $('#bSess2'); if (s2) s2.addEventListener('click', () => { sessionForm($('#sessForm'), p, vs[0]); $('#sessForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   drawMovements($('#mlist'), ms, true);
+  drawProposals($('#plist'), ps, true);
+  const openProp = () => { proposalForm($('#propForm'), p, vs, ss, ms); $('#propForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+  $('#bProp').addEventListener('click', openProp); $('#bProp2').addEventListener('click', openProp);
   if (simple) { drawSessions($('#slist'), ss, true, p); $('#bSess').addEventListener('click', () => sessionForm($('#sessForm'), p, vs[0])); dictation($('#bNotesMic'), $('#pNotes'), t => { $('#nOk').textContent = t; }); $('#bNotes').addEventListener('click', async () => { await Api.updatePatient(p.id, { notes: $('#pNotes').value }); $('#nOk').textContent = 'Salvate.'; }); return; }
   const vl = $('#vlist');
   if (!vs.length) vl.innerHTML = '<p class="empty">Nessuna visita. Premi "Nuova visita": carichi le foto, l\'analisi parte da sola e si salva qui.</p>';
@@ -1051,7 +1057,7 @@ function mobCard(mob) {
 /* ---------------- cliente: la mia area ---------------- */
 async function renderMyArea() {
   if (!S.patientId) return renderClaim();
-  const [p, vs, ss, ms] = await Promise.all([Api.getPatient(S.patientId), Api.listVisits(S.patientId), Api.listSessions(S.patientId), Api.listMovements(S.patientId)]);
+  const [p, vs, ss, ms, ps] = await Promise.all([Api.getPatient(S.patientId), Api.listVisits(S.patientId), Api.listSessions(S.patientId), Api.listMovements(S.patientId), Api.listProposals(S.patientId)]);
   const last = vs[0];
   const first = (p.full_name || '').split(' ')[0];
   app.innerHTML = `${demoBanner()}${msgEl()}
@@ -1064,8 +1070,93 @@ async function renderMyArea() {
   if (last) { fillPhotos($('#ph'), last); const b = $('#bLastPdf'); if (b) b.addEventListener('click', () => openPdf(last)); }
   const vl = $('#vlist'); if (vl) for (const v of vs) vl.appendChild(visitRow(v, false));
   if (ss.length) { const c = h('<div class="card"><h2>Le tue sedute</h2><div class="vlist"></div></div>'); app.appendChild(c); drawSessions(c.querySelector('.vlist'), ss, false); }
+  const pv = ps.filter(x => x.visible_to_patient);
+  if (pv.length) { const c = h('<div class="card"><h2>Le tue proposte</h2><div class="vlist"></div></div>'); app.appendChild(c); drawProposals(c.querySelector('.vlist'), pv, false); }
   const mv = ms.filter(m => m.visible_to_patient);
   if (mv.length) { const c = h('<div class="card"><h2>I tuoi video del movimento</h2><p class="hint">Con le misure fatte dal programma. Sono indizi, non diagnosi.</p><div class="vlist"></div></div>'); app.appendChild(c); drawMovements(c.querySelector('.vlist'), mv, false); }
+}
+
+/* ---------------- proposte con l'assistente ---------------- */
+function drawProposals(box, ps, admin) {
+  box.innerHTML = '';
+  if (!ps.length) { box.innerHTML = `<p class="empty">${admin ? 'Nessuna proposta ancora.' : 'Nessuna proposta.'}</p>`; return; }
+  for (const x of ps) {
+    const k = CPProp.KINDS[x.kind] || CPProp.KINDS.morena, br = (x.content && x.content.brief) || {};
+    const row = h(`<div class="srow"><div class="top"><b class="date">${itDate(x.created_at)}</b><span class="pill">${esc(k.name)}</span>${x.author_name ? `<span class="hint">${esc(x.author_name)}</span>` : ''}${admin ? (x.visible_to_patient ? '<span class="pill ok">Visibile al cliente</span>' : '<span class="pill">Solo studio</span>') : ''}</div>
+      <p><b>${esc(x.title || k.name)}</b>${x.content && x.content.subtitle ? ' · ' + esc(x.content.subtitle) : ''}</p>
+      ${admin && br.plan ? `<p class="hint">${esc(br.profile ? br.profile + ' · ' : '')}${esc(br.plan)}</p>` : ''}
+      <div class="row"><a class="btn primary" href="proposta.html#${esc(x.id)}">Apri</a>${admin ? `<button class="btn" type="button" data-a="vis">${x.visible_to_patient ? 'Nascondi al cliente' : 'Mostra al cliente'}</button><button class="btn danger" type="button" data-a="del">Elimina</button>` : ''}</div></div>`);
+    const vis = row.querySelector('[data-a=vis]');
+    if (vis) vis.addEventListener('click', async () => { await Api.updateProposal(x.id, { visible_to_patient: !x.visible_to_patient }); say(x.visible_to_patient ? 'Proposta nascosta al cliente.' : 'Proposta visibile al cliente.'); route(); });
+    const del = row.querySelector('[data-a=del]');
+    if (del) del.addEventListener('click', () => {
+      const c = h(`<div class="confirm"><span>Eliminare questa proposta?</span><div class="row"><button class="btn danger" type="button">Elimina</button><button class="btn" type="button">Annulla</button></div></div>`);
+      const [y, n] = c.querySelectorAll('button');
+      y.addEventListener('click', async () => { await Api.deleteProposal(x.id); say('Proposta eliminata.'); route(); });
+      n.addEventListener('click', () => c.remove());
+      row.appendChild(c);
+    });
+    box.appendChild(row);
+  }
+}
+function proposalForm(box, p, vs, ss, ms) {
+  box.hidden = false;
+  const st = { kind: (S.name || '').startsWith('Morena') ? 'morena' : 'percorso' };
+  const fields = () => st.kind === 'percorso' ? `
+      <div class="row"><div class="field"><label class="lbl" for="pfDate">Data della prima seduta</label><input id="pfDate" type="date" value="${(ss.filter(s => s.kind === 'trattamento')[0] || {}).date || today()}"></div>
+      <div class="field"><label class="lbl" for="pfDays">Giorni liberi del cliente</label><input id="pfDays" type="text" placeholder="es. martedì e giovedì pomeriggio"></div></div>
+      <div class="row"><div class="field"><label class="lbl" for="pfP1">€ a seduta</label><input id="pfP1" type="number" value="90" style="width:90px"></div><div class="field"><label class="lbl" for="pfP2">€ se paga tutto prima della 2ª</label><input id="pfP2" type="number" value="70" style="width:90px"></div><div class="field"><label class="lbl" for="pfP3">€ mantenimento</label><input id="pfP3" type="number" value="90" style="width:90px"></div></div>
+      <div class="field"><label class="lbl" for="pfHome">Attenzioni date da fare a casa</label><input id="pfHome" type="text" placeholder="es. attenzione alla mandibola, accosciata profonda; oppure: nessuna"></div>
+      <div class="field"><label class="lbl" for="pfNotes">Note della prima seduta</label><textarea id="pfNotes" rows="5" placeholder="Cosa ho trovato ai test, cosa ho trattato, il ritest a fine seduta, cosa ho consigliato, eventuali invii al medico. Anche a voce libera.">${esc((ss[0] && ss[0].kind === 'trattamento' && ss[0].text) || '')}</textarea></div>`
+    : `
+      <div class="row"><div class="field"><label class="lbl" for="pfN">Sedute</label><select id="pfN"><option value="3">3 sedute</option><option value="5">5 sedute</option></select></div>
+      <div class="field"><label class="lbl" for="pfPrice">Prezzi</label><input id="pfPrice" type="text" value="3 sedute 200 €; oppure 5 sedute a 60 € l'una, 300 € in tutto" style="min-width:260px"></div></div>
+      <div class="field"><label class="lbl" for="pfVenue">Dove si parte</label><input id="pfVenue" type="text" value="a casa di Morena, a Modena, indirizzo via WhatsApp, nessuna iscrizione"></div>
+      <div class="field"><label class="lbl" for="pfVenue2">Seconda sede o da quando cambia</label><input id="pfVenue2" type="text" value="da gennaio contiamo di avere lo studio e le sedute si spostano lì"></div>
+      <div class="row"><div class="field"><label class="lbl" for="pfDays">Disponibilità del cliente</label><input id="pfDays" type="text" placeholder="es. 3 giorni a settimana, 30 minuti; manubri e tappetino"></div>
+      <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pfEx"> Con esercizi per casa (settimana tipo, esercizi, attenzioni)</label></div>
+      <div class="field"><label class="lbl" for="pfNotes">Note di Morena o di Davide</label><textarea id="pfNotes" rows="4" placeholder="Obiettivo nelle sue parole, cosa è emerso, cosa evitare…"></textarea></div>`;
+  const draw = () => {
+    box.innerHTML = `<h3>Prepara la proposta</h3>
+      <div class="seg" id="pfKind">${Object.entries(CPProp.KINDS).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${st.kind === k}">${esc(v.name)}</button>`).join('')}</div>
+      <p class="hint">${esc(CPProp.KINDS[st.kind].desc)} L'assistente legge questionario, visite, sedute e video della scheda${Api.mode === 'demo' ? ' (nella versione dimostrativa esce un esempio fisso)' : ''}.</p>
+      ${fields()}
+      <div class="field"><label class="lbl" for="pfExtra">Indicazioni in più per questa proposta</label><input id="pfExtra" type="text" placeholder="facoltativo: es. tono più asciutto, non parlare della corsa…"></div>
+      <div class="row"><button class="btn primary" type="button" id="pfGo">Scrivi la bozza con l'assistente</button><button class="btn" type="button" id="pfCancel">Annulla</button><span class="hint" id="pfMsg"></span></div>
+      <div id="pfOut"></div>`;
+    box.querySelectorAll('#pfKind button').forEach(b => b.addEventListener('click', () => { st.kind = b.dataset.k; draw(); }));
+    $('#pfCancel').addEventListener('click', () => { box.hidden = true; });
+    $('#pfGo').addEventListener('click', generateProposal);
+  };
+  async function generateProposal() {
+    const btn = $('#pfGo'), msg = $('#pfMsg'), out = $('#pfOut');
+    const params = st.kind === 'percorso'
+      ? { first_date: $('#pfDate').value, free_days: $('#pfDays').value.trim(), price: +$('#pfP1').value || 90, price_prepaid: +$('#pfP2').value || 70, price_maint: +$('#pfP3').value || 90, home: $('#pfHome').value.trim(), notes: $('#pfNotes').value.trim(), extra: $('#pfExtra').value.trim() }
+      : { sessions: +$('#pfN').value, price_text: $('#pfPrice').value.trim(), venue: $('#pfVenue').value.trim(), venue_next: $('#pfVenue2').value.trim(), free_days: $('#pfDays').value.trim(), with_exercises: $('#pfEx').checked, notes: $('#pfNotes').value.trim(), extra: $('#pfExtra').value.trim() };
+    btn.disabled = true; msg.textContent = 'L\'assistente sta scrivendo: ci vuole circa un minuto…'; out.innerHTML = '';
+    try {
+      const data = CPProp.gather(p, vs, ss, ms);
+      const r = await CPProp.generate(st.kind, params, data);
+      const c = r.result, br = c.brief || {};
+      const row = await Api.addProposal(p.id, { kind: st.kind, title: c.title || CPProp.KINDS[st.kind].name, content: c, params, visible_to_patient: false });
+      msg.textContent = r.usage ? `Fatto (${r.usage.input + r.usage.output} token).` : 'Fatto.';
+      const li = a => (a || []).length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="hint" style="margin:0">Nessuno.</p>';
+      out.innerHTML = `<div class="card" style="background:var(--surface-2);border:0">
+        <h3 style="margin:0">Prima di mandarla: la nota dell'assistente per lo studio</h3>
+        <p style="margin:0"><b>${st.kind === 'percorso' ? 'Profilo' : 'Punto di partenza'}:</b> ${esc(br.profile || '—')}</p>
+        <p style="margin:0"><b>Piano:</b> ${esc(br.plan || '—')}</p>
+        <p style="margin:0"><b>Perché:</b> ${esc(br.why || '—')}</p>
+        <p style="margin:0"><b>Segnali per il medico:</b></p>${li(br.red_flags)}
+        <p style="margin:0"><b>Domande per te:</b></p>${li(br.questions)}
+        <p style="margin:0"><b>Scelte da confermare:</b></p>${li(br.choices)}
+        <div class="row"><a class="btn primary big" href="proposta.html#${esc(row.id)}">Apri la proposta</a><button class="btn" type="button" id="pfAgain">Rifalla con altre indicazioni</button></div>
+        <p class="hint" style="margin:0">La proposta è salvata nella scheda, solo studio. Dalla pagina la stampi o la salvi in PDF, orizzontale o verticale, e la mandi su WhatsApp.</p></div>`;
+      $('#pfAgain').addEventListener('click', () => { $('#pfExtra').focus(); out.innerHTML = ''; });
+      drawProposals($('#plist'), await Api.listProposals(p.id), true);
+    } catch (e) { msg.textContent = ''; out.innerHTML = `<p class="msg err">${esc(e.userMessage || e.message || 'Non ha funzionato.')}</p>`; }
+    btn.disabled = false;
+  }
+  draw();
 }
 
 /* ---------------- video del movimento ---------------- */

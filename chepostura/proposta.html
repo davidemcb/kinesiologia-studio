@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proposta · Che Postura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #dedbd0; font-family: 'DM Sans', -apple-system, sans-serif; color: #22302B; }
+  .tools { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #d9d4c4; padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tools .sp { flex: 1; }
+  .btn { border: 1px solid #d9d4c4; background: #fff; color: #22302B; padding: 8px 13px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: .92rem; text-decoration: none; font-family: inherit; }
+  .btn.primary { background: #1f4034; color: #fff; border-color: #1f4034; }
+  .btn[aria-pressed="true"] { background: #1f4034; color: #fff; border-color: #1f4034; }
+  .hint { color: #6b6f66; font-size: .86rem; margin: 0; }
+  .msg { margin: 20px auto; max-width: 600px; background: #fff; padding: 16px; border-radius: 12px; }
+  #deckWrap { padding: 16px 8px 40px; overflow-x: auto; }
+  @media (max-width: 760px) { .deck.land .pg { transform-origin: top left; } }
+  @page { margin: 0; }
+  @media print { .tools, .msg { display: none !important; } body { background: #fff; } #deckWrap { padding: 0; overflow: visible; } }
+</style>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
+</head>
+<body>
+<div class="tools">
+  <a class="btn" href="index.html" id="back">← Scheda</a>
+  <span class="sp"></span>
+  <button class="btn" type="button" id="oLand" aria-pressed="true">Orizzontale</button>
+  <button class="btn" type="button" id="oPort" aria-pressed="false">Verticale A4</button>
+  <button class="btn primary" type="button" id="print">Stampa o salva PDF</button>
+</div>
+<p class="msg" id="msg">Carico la proposta…</p>
+<div id="deckWrap"><div class="deck land" id="deck"></div></div>
+<style id="pageSize">@page { size: 297mm 167mm; margin: 0; }</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="movimento.js"></script>
+<script src="proposte.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const style = document.createElement('style'); style.textContent = CPProp.CSS; document.head.appendChild(style);
+function orient(o) {
+  const d = $('#deck'); d.classList.toggle('land', o === 'land'); d.classList.toggle('port', o === 'port');
+  $('#oLand').setAttribute('aria-pressed', String(o === 'land')); $('#oPort').setAttribute('aria-pressed', String(o === 'port'));
+  $('#pageSize').textContent = o === 'land' ? '@page { size: 297mm 167mm; margin: 0; }' : '@page { size: A4 portrait; margin: 0; }';
+  try { localStorage.setItem('cp-prop-orient', o); } catch (e) {}
+  fit();
+}
+// su schermi stretti la slide orizzontale si rimpicciolisce per stare nello schermo
+function fit() {
+  const d = $('#deck'), land = d.classList.contains('land');
+  const pageW = land ? 297 : 210, avail = document.documentElement.clientWidth - 16;
+  const mm = 96 / 25.4, needed = pageW * mm;
+  const s = Math.min(1, avail / needed);
+  for (const pg of d.querySelectorAll('.pg')) { pg.style.transform = s < 1 ? `scale(${s})` : ''; pg.style.transformOrigin = 'top left'; pg.style.marginBottom = s < 1 ? `calc(${(pg.offsetHeight * (s - 1))}px + 10mm)` : ''; }
+}
+window.addEventListener('resize', fit);
+window.addEventListener('beforeprint', () => { for (const pg of document.querySelectorAll('.pg')) { pg.style.transform = ''; pg.style.marginBottom = ''; } });
+window.addEventListener('afterprint', fit);
+async function boot() {
+  $('#print').addEventListener('click', () => window.print());
+  $('#oLand').addEventListener('click', () => orient('land')); $('#oPort').addEventListener('click', () => orient('port'));
+  const m = location.hash.match(/^#([A-Za-z0-9._~-]+)$/);
+  let row = null;
+  try {
+    const ses = await Api.session();
+    if (!ses) { location.href = 'index.html'; return; }
+    if (ses.role === 'admin' || ses.role === 'patient') { /* ok */ } else { location.href = 'index.html'; return; }
+    if (m) row = await Api.getProposal(m[1]);
+    else { const d = sessionStorage.getItem('cp-prop-draft'); if (d) row = JSON.parse(d); }
+    if (!row) throw new Error('Proposta non trovata.');
+    $('#back').href = ses.role === 'admin' ? 'index.html#p-' + row.patient_id : 'index.html';
+    document.title = (row.title || 'Proposta') + ' · Che Postura';
+    $('#deck').innerHTML = CPProp.renderHtml(row.content || {});
+    $('#msg').remove();
+    let o = 'land'; try { o = localStorage.getItem('cp-prop-orient') || o; } catch (e) {}
+    if (window.innerWidth < 700 && !localStorage.getItem('cp-prop-orient')) o = 'port';
+    orient(o);
+  } catch (e) { $('#msg').textContent = e.userMessage || e.message || 'Non riesco ad aprire la proposta.'; }
+}
+boot();
+})();
+</script>
+</body>
+</html>

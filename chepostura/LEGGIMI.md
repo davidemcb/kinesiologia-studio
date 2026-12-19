@@ -37,6 +37,27 @@ Ogni scheda ha una **fase** (0 ingresso, 1 sblocco, 2 ripristino, 3 consolidamen
 
 Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiunge le tre colonne (`phase`, `phase_since`, `profile`) senza toccare i dati.
 
+## Proposte scritte dall'assistente
+
+Dalla scheda del cliente, **Prepara la proposta**. Due tipi:
+
+- **Percorso Che Postura** (dopo la prima seduta di Davide): profilo lieve /
+  moderato / complesso, sedute con le date, mantenimento, attenzioni a casa,
+  costo (90 € a seduta, 70 € se si paga tutto prima della seconda).
+- **Sedute con Morena** (per chi non vuole fare movimento da solo): 3 o 5
+  sedute, prezzi, dove si parte, con o senza esercizi per casa.
+
+L'assistente legge questionario, visite, sedute e video del movimento,
+scrive la bozza in un formato fisso e aggiunge una **nota per lo studio**
+(profilo, piano, perché, segnali per il medico, domande, scelte da
+confermare) che il cliente non vede. La proposta si apre in `proposta.html`,
+in orizzontale o verticale A4, e si stampa o salva in PDF dal browser.
+Resta "solo studio" finché non si preme **Mostra al cliente**.
+
+Serve il servizio descritto in `worker/LEGGIMI.md` e l'indirizzo in
+`config.js` → `aiEndpoint`. Nella versione dimostrativa esce un esempio
+fisso. Tabella `proposals` in `supabase.sql`.
+
 ## Video del movimento
 
 Dalla scheda del cliente, "Nuovo video": si riprende dal telefono o si sceglie un video (fino a 30 secondi), si indica il movimento e l'analisi parte da sola. Il video viene ridotto e salvato nell'archivio privato con lo scheletro disegnato sopra: pesa 1-3 MB invece di 100. La pagina capisce da sola se la ripresa e' di fronte o di lato: di lato non misura bacino, spalle e ginocchio verso l'interno. Le soglie "da guardare" (10 gradi tra i due lati, 8 gradi di bacino, 10% di ginocchio verso l'interno) sono un punto di partenza, non una diagnosi.

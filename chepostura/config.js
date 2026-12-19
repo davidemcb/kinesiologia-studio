@@ -5,5 +5,8 @@
    fanno le regole del database. La chiave "service_role" NON va mai messa qui. */
 window.AREA_CONFIG = {
   supabaseUrl: 'https://prhwszarghqfyxzlplkw.supabase.co',
-  supabaseAnonKey: 'sb_publishable_8uL1V43vNuOz-rQr72W6HQ_Y22XBIum'
+  supabaseAnonKey: 'sb_publishable_8uL1V43vNuOz-rQr72W6HQ_Y22XBIum',
+  /* Indirizzo del servizio che scrive le proposte con l'assistente AI (Cloudflare Worker, vedi worker/).
+     Finche' e' vuoto il pulsante "Prepara la proposta" spiega come attivarlo. */
+  aiEndpoint: ''
 };
