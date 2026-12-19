@@ -734,6 +734,7 @@ async function renderPatient(id) {
   const s2 = $('#bSess2'); if (s2) s2.addEventListener('click', () => { sessionForm($('#sessForm'), p, vs[0]); $('#sessForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   drawMovements($('#mlist'), ms, true);
   drawProposals($('#plist'), ps, true);
+  if (Api.missingTables) $('#plist').insertAdjacentHTML('beforebegin', '<p class="msg err">In Supabase mancano ancora le tabelle nuove (video e proposte): va eseguito il codice di supabase.sql nell\'editor SQL. Fino ad allora salvare non funziona.</p>');
   const openProp = () => { proposalForm($('#propForm'), p, vs, ss, ms); $('#propForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
   $('#bProp').addEventListener('click', openProp); $('#bProp2').addEventListener('click', openProp);
   if (simple) { drawSessions($('#slist'), ss, true, p); $('#bSess').addEventListener('click', () => sessionForm($('#sessForm'), p, vs[0])); dictation($('#bNotesMic'), $('#pNotes'), t => { $('#nOk').textContent = t; }); $('#bNotes').addEventListener('click', async () => { await Api.updatePatient(p.id, { notes: $('#pNotes').value }); $('#nOk').textContent = 'Salvate.'; }); return; }
