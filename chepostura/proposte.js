@@ -57,7 +57,7 @@
                 type: 'object', additionalProperties: false,
                 required: ['type', 'label', 'text', 'items', 'columns', 'rows'],
                 properties: {
-                  type: { type: 'string', enum: ['text', 'boxes', 'columns', 'table', 'list', 'note', 'signature'] },
+                  type: { type: 'string', enum: ['text', 'boxes', 'columns', 'table', 'list', 'note', 'signature', 'photos', 'measures', 'movement'] },
                   label: { ...str, description: 'Titoletto del blocco; vuoto se non serve' },
                   text: { ...str, description: 'Per text e note; per gli altri tipi lascia vuoto' },
                   items: { type: 'array', description: 'Per boxes, columns e list: riquadri o voci', items: { type: 'object', additionalProperties: false, required: ['label', 'text'], properties: { label: str, text: str } } },
@@ -112,6 +112,9 @@ FORMATO
 - La risposta e' un JSON con: brief (per lo studio, non per il cliente), title, subtitle, footer, pages.
 - Ogni pagina ha layout ("cover" solo la prima), kicker (occhiello breve), title e blocks.
 - Tipi di blocco: "text" (paragrafo in text), "boxes" (riquadri: items con label e text, da 2 a 4), "columns" (tre colonne: items con label e text), "table" (columns e rows), "list" (items con label breve e text), "note" (riquadro in evidenza, text), "signature" (riquadro finale con i contatti in text).
+- Blocchi speciali che il sistema riempie da solo (tu li metti vuoti, al massimo con un label): "photos" (le foto della valutazione con le linee tracciate; se ci sono due visite, prima e dopo), "measures" (la tabella delle misure prese dalle foto: cosa abbiamo misurato, valore, nota; con due visite anche la colonna "prima"), "movement" (i fotogrammi e i numeri dei video del movimento).
+- Se nei dati c'e' la riga "FOTO DISPONIBILI", aggiungi subito dopo la pagina "Da dove partiamo" (o "Il tuo punto di partenza") una pagina con kicker "Le tue foto", titolo tipo "Cosa si vede nelle foto", un text di 2-3 frasi che dice cosa guardare (allineamenti, differenze tra i due lati, senza diagnosi) e perche' le rifacciamo ai controlli per confrontare, poi un blocco "photos" e un blocco "measures". Se nei dati c'e' "FOTO DI DUE VISITE", scrivi che si vedono prima e dopo e cosa e' cambiato (dai numeri). Se c'e' "VIDEO DEL MOVIMENTO" con fotogrammi, aggiungi nella stessa pagina o nella successiva un blocco "movement" con una frase. Se non ci sono foto, non creare questa pagina e non parlare di foto.
+- Nella pagina del mantenimento, se ci sono le foto, di' che ai controlli (circa a 3 e a 6 mesi) le foto e le misure si rifanno e si confrontano con queste.
 - Nei blocchi lascia vuoti i campi che non usi (stringa vuota o lista vuota).
 - Il brief e' la tua nota per lo studio: profilo o punto di partenza, piano, perche', segnali per il medico, domande, scelte fatte da solo da confermare. Sii schietto e concreto.`;
 
@@ -168,6 +171,25 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
   }
 
   /* ---------------- dati dalla scheda ---------------- */
+  const VIEW_LABELS = { frontale: 'Di fronte', posteriore: 'Da dietro', lat_dx: 'Lato destro', lat_sx: 'Lato sinistro', talloni: 'Talloni', bocca: 'Bocca' };
+  const viewLabel = k => VIEW_LABELS[k] || (k.startsWith('mob_') ? 'Mobilità: ' + k.slice(4).replace(/_/g, ' ') : k.replace(/_/g, ' '));
+  // Foto e misure da allegare alla proposta: ultima visita e, se c'e', la prima (per il prima/dopo); video del movimento con fotogramma.
+  function media(vs, ms) {
+    const list = (vs || []).filter(v => v && v.photos && Object.keys(v.photos).length);
+    const last = list[0], first = list.length > 1 ? list[list.length - 1] : null;
+    const pick = v => Object.entries(v.photos).filter(([k]) => !k.startsWith('mob_')).slice(0, 6).map(([k, path]) => ({ key: k, label: viewLabel(k), path }));
+    const out = { visit_id: last ? last.id : null, date: last ? last.date : null, photos: last ? pick(last) : [], auto: last ? (last.auto || []) : [], prev: null, movements: [] };
+    if (first) out.prev = { visit_id: first.id, date: first.date, photos: pick(first), auto: first.auto || [] };
+    out.movements = (ms || []).filter(m => m.thumb_path).slice(0, 3).map(m => ({ id: m.id, date: m.date, test: m.test, thumb_path: m.thumb_path, line: window.CPMov ? CPMov.oneLine(m.analysis) : '', name: window.CPMov && CPMov.TESTS[m.test] ? CPMov.TESTS[m.test].name : m.test }));
+    return out;
+  }
+  // Risolve gli indirizzi firmati delle immagini (valgono un'ora): { path: url }
+  async function resolveMedia(c) {
+    const urls = {}, m = c && c.media; if (!m || !window.Api) return urls;
+    const paths = [...(m.photos || []), ...((m.prev && m.prev.photos) || [])].map(x => x.path).concat((m.movements || []).map(x => x.thumb_path)).filter(Boolean);
+    await Promise.all(paths.map(async p => { try { urls[p] = await Api.fileUrl(p); } catch (e) {} }));
+    return urls;
+  }
   function gather(p, vs, ss, ms) {
     const L = [];
     L.push(`Nome di battesimo: ${firstName(p.full_name)}`);
@@ -179,6 +201,11 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
     if (v) {
       const copy = { ...v }; delete copy.photos; delete copy.pdf_path; delete copy.id; delete copy.patient_id; delete copy.created_by; delete copy.created_at;
       L.push(`\nULTIMA VISITA (${longDate(v.date)})\n${JSON.stringify(copy).slice(0, 6000)}`);
+      const m = media(vs, ms);
+      if (m.photos.length) {
+        L.push(`\nFOTO DISPONIBILI: ${m.photos.map(x => x.label).join(', ')} (con le linee e gli angoli tracciati)`);
+        if (m.prev) L.push(`FOTO DI DUE VISITE: prima del ${longDate(m.prev.date)}, oggi del ${longDate(m.date)}. Misure della prima visita: ${JSON.stringify((m.prev.auto || []).map(a => [a.label, a.val]))}`);
+      }
     }
     const sess = (ss || []).slice(0, 8);
     if (sess.length) {
@@ -248,7 +275,32 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
   /* ---------------- impaginazione ---------------- */
   // Ogni testo porta data-p = percorso nel JSON (es. pages.2.blocks.1.items.0.text), cosi' la pagina si puo' correggere a mano e risalvare.
   const dp = path => ` data-p="${path}"`;
+  let MEDIA = null, URLS = {};
+  function mediaBlock(b, lab) {
+    const m = MEDIA || {}; const img = x => URLS[x.path] ? `<img src="${esc(URLS[x.path])}" alt="${esc(x.label)}">` : `<div class="noimg">${esc(x.label)}</div>`;
+    if (b.type === 'photos') {
+      if (!(m.photos || []).length) return '';
+      if (m.prev && m.prev.photos.length) {
+        const row = (set, cap) => `<div class="prow"><span class="pcap">${esc(cap)}</span>${set.map(x => `<figure>${img(x)}<figcaption>${esc(x.label)}</figcaption></figure>`).join('')}</div>`;
+        return `${lab}<div class="photos two">${row(m.prev.photos, 'Prima · ' + longDate(m.prev.date))}${row(m.photos, 'Oggi · ' + longDate(m.date))}</div>`;
+      }
+      return `${lab}<div class="photos n${Math.min(6, m.photos.length)}">${m.photos.map(x => `<figure>${img(x)}<figcaption>${esc(x.label)}</figcaption></figure>`).join('')}</div>`;
+    }
+    if (b.type === 'measures') {
+      const auto = (m.auto || []).filter(a => a && a.label); if (!auto.length) return '';
+      const prev = m.prev ? m.prev.auto || [] : null;
+      const cols = ['Cosa abbiamo misurato', ...(prev ? ['Prima', 'Oggi'] : ['Valore']), 'Cosa vuol dire'];
+      const rows = auto.map(a => { const pa = prev ? (prev.find(x => x.label === a.label) || {}).val || '—' : null; return `<tr><td class="first">${esc(a.label)}</td>${prev ? `<td>${esc(pa)}</td>` : ''}<td>${esc(a.val || '')}</td><td>${esc(a.desc || '')}</td></tr>`; }).join('');
+      return `${lab}<table class="measures"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+    }
+    if (b.type === 'movement') {
+      const mv = m.movements || []; if (!mv.length) return '';
+      return `${lab}<div class="movs">${mv.map(x => `<figure>${img({ path: x.thumb_path, label: x.name })}<figcaption><b>${esc(x.name)}</b> · ${esc(longDate(x.date))}<br>${esc(x.line)}</figcaption></figure>`).join('')}</div>`;
+    }
+    return '';
+  }
   function blockHtml(b, bp) {
+    if (b.type === 'photos' || b.type === 'measures' || b.type === 'movement') return mediaBlock(b, b.label ? `<h3${dp(bp + '.label')}>${esc(b.label)}</h3>` : '');
     const items = (b.items || []).map((it, k) => ({ ...it, _k: k })).filter(i => i && (i.label || i.text));
     const lab = b.label ? `<h3${dp(bp + '.label')}>${esc(b.label)}</h3>` : '';
     const ip = (i, f) => dp(`${bp}.items.${i._k}.${f}`);
@@ -262,7 +314,8 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
       default: return `${lab}<div class="txt"${dp(bp + '.text')}>${String(b.text || '').split(/\n{2,}/).map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
     }
   }
-  function renderHtml(c) {
+  function renderHtml(c, urls) {
+    MEDIA = c.media || null; URLS = urls || {};
     const pages = c.pages || [];
     return pages.map((pg, i) => {
       const cover = pg.layout === 'cover' || (i === 0 && pg.layout !== 'page');
@@ -307,6 +360,13 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
     .deck td { padding: 2.5mm 3mm; border-bottom: 1px solid #d9d4c4; vertical-align: top; line-height: 1.35; } .deck td.first { font-weight: 700; color: var(--g); white-space: nowrap; }
     .deck ul { margin: 0; padding-left: 5mm; display: grid; gap: 1.5mm; font-size: 11pt; line-height: 1.4; } .deck li b { color: var(--g); }
     .deck .note { background: var(--beige); border-left: 2mm solid var(--peach); border-radius: 3mm; padding: 4mm 5mm; font-size: 10.5pt; line-height: 1.45; }
+    .deck .photos { display: grid; gap: 3mm; } .deck .photos.n1, .deck .photos.n2 { grid-template-columns: repeat(2, 1fr); } .deck .photos.n3 { grid-template-columns: repeat(3, 1fr); } .deck .photos.n4, .deck .photos.n5, .deck .photos.n6 { grid-template-columns: repeat(4, 1fr); }
+    .deck .photos figure { margin: 0; display: flex; flex-direction: column; gap: 1mm; min-width: 0; } .deck .photos img, .deck .movs img { width: 100%; height: 58mm; object-fit: contain; background: #fff; border-radius: 2.5mm; border: 1px solid #e3dfd2; }
+    .deck .photos figcaption, .deck .movs figcaption { font-size: 8.5pt; color: #4a5650; text-align: center; } .deck .noimg { height: 58mm; border-radius: 2.5mm; background: var(--beige); display: flex; align-items: center; justify-content: center; font-size: 9pt; color: #6b6f66; }
+    .deck .photos.two { grid-template-columns: 1fr; gap: 2mm; } .deck .prow { display: grid; grid-template-columns: 18mm repeat(4, 1fr); gap: 2mm; align-items: center; } .deck .prow .pcap { font-size: 8.5pt; font-weight: 600; color: var(--rust); } .deck .photos.two img, .deck .photos.two .noimg { height: 32mm; }
+    .deck .movs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; } .deck .movs figure { margin: 0; } .deck .movs img { height: 40mm; } .deck .movs figcaption { text-align: left; }
+    .deck table.measures { font-size: 9pt; } .deck table.measures td { padding: 1.2mm 2mm; }
+    .deck.port .photos img, .deck.port .noimg { height: 70mm; } .deck.port .photos.n4, .deck.port .photos.n5, .deck.port .photos.n6 { grid-template-columns: repeat(2, 1fr); } .deck.port .prow { grid-template-columns: repeat(4, 1fr); } .deck.port .prow .pcap { grid-column: 1 / -1; } .deck.port .photos.two img, .deck.port .photos.two .noimg { height: 42mm; } .deck.port .photos.n4 img, .deck.port .photos.n4 .noimg { height: 62mm; }
     .deck .sig { font-family: 'Fraunces', Georgia, serif; color: var(--g); font-size: 12pt; border-top: 1px solid var(--g); padding-top: 3mm; margin-top: auto; }
     .deck .cover { background: var(--g); color: #fff; } .deck .cover .kick { color: var(--peach); } .deck .cover h1 { color: #fff; font-size: 40pt; } .deck .cover .sub { color: #fff; font-size: 16pt; }
     .deck .cover .note { background: rgba(255,255,255,.08); border-left-color: var(--peach); color: #fff; } .deck .cover .sig { color: var(--peach); border-top-color: var(--peach); } .deck .cover footer { color: rgba(255,255,255,.7); }
@@ -361,6 +421,7 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
       pages: [
         { layout: 'cover', kicker: 'Che Postura!', title: 'Il tuo percorso', blocks: [blk('text', { text: 'Da dove parti, cosa abbiamo trovato, le sedute con le date e come si mantiene il risultato.' }), blk('note', { text: `Proposta riservata a ${name} · prima seduta del ${longDate(new Date().toISOString())}` })] },
         { layout: 'page', kicker: 'Da dove partiamo', title: 'Quello che ci hai detto e quello che abbiamo misurato', blocks: [blk('columns', { items: [{ label: 'Quello che ci hai raccontato', text: 'Dolore lombare a fine giornata, da qualche mese, peggio da seduta.' }, { label: 'Quello che abbiamo misurato', text: 'Bacino più alto a destra, anca destra più rigida, respiro alto.' }, { label: 'Cosa significa', text: 'La schiena compensa un\'anca che non si muove e un respiro che non scende: lavoriamo lì.' }] })] },
+        ...(String(data || '').includes('FOTO DISPONIBILI') ? [{ layout: 'page', kicker: 'Le tue foto', title: 'Cosa si vede nelle foto', blocks: [blk('text', { text: 'Le linee mostrano come stanno spalle, bacino e testa rispetto al filo a piombo: sono misure, non diagnosi. Le rifaremo ai controlli per confrontarle con queste.' }), blk('photos'), blk('measures'), blk('movement')] }] : []),
         { layout: 'page', kicker: 'Il percorso', title: 'Le sedute, con le date indicative', blocks: [blk('table', { columns: ['Seduta', 'Quando (indicativo)', 'Cosa facciamo', 'Perché'], rows: [['1', 'fatta', 'Valutazione e primo trattamento', 'Capire da dove parti'], ['2', 'giovedì prossimo', 'Sblocco anca e diaframma', 'Togliere il freno principale'], ['3', 'tra 2 settimane', P.with_morena ? 'Ritest e trattamento, inizio con Morena' : 'Ritest e trattamento', 'Consolidare e far lavorare i muscoli']] }), blk('text', { text: 'Le date si aggiustano sui test, non sul calendario.' })] },
         { layout: 'page', kicker: 'Il costo', title: 'Come preferisci', blocks: [blk('boxes', { items: [{ label: 'Seduta per seduta', text: '90 € a seduta.' }, { label: 'Tutte insieme', text: 'Le 6 sedute che restano a 70 €: 420 € invece di 540 €, risparmi 120 €.' }, { label: 'Mantenimento', text: '90 € a seduta, ogni 3 mesi.' }] })] },
         { layout: 'page', kicker: 'Come si prosegue', title: 'Il prossimo passo', blocks: [blk('text', { text: 'La seconda seduta la fissiamo adesso, prima che tu esca dallo studio.' }), note, blk('signature', { text: P.with_morena ? CONTACTS : CONTACTS_DAVIDE })] }
@@ -368,5 +429,5 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
     };
   }
 
-  window.CPProp = { KINDS, SCHEMA, SCHEMA_SCHEDA, systemPrompt, userPrompt, gather, generate, renderHtml, applyEdits, CSS, sample, firstName };
+  window.CPProp = { KINDS, SCHEMA, SCHEMA_SCHEDA, systemPrompt, userPrompt, gather, generate, renderHtml, applyEdits, media, resolveMedia, CSS, sample, firstName };
 })();

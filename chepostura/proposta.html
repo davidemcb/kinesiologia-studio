@@ -117,7 +117,8 @@ async function boot() {
     $('#back').href = ses.role === 'admin' ? 'index.html#p-' + row.patient_id : 'index.html';
     document.title = (row.title || 'Proposta') + ' · Che Postura';
     const isSched = row.kind === 'scheda';
-    const draw = () => { if (isSched) drawScheda(row.content || {}); else $('#deck').innerHTML = CPProp.renderHtml(row.content || {}); fit(); };
+    const urls = isSched ? {} : await CPProp.resolveMedia(row.content || {});
+    const draw = () => { if (isSched) drawScheda(row.content || {}); else $('#deck').innerHTML = CPProp.renderHtml(row.content || {}, urls); fit(); };
     if (isSched) { $('#oLand').hidden = true; $('#oPort').hidden = true; $('#deck').classList.remove('deck', 'land', 'port'); $('#deck').classList.add('sched'); const st = document.createElement('style'); st.textContent = CPScheda.CSS; document.head.appendChild(st); }
     draw();
     $('#msg').remove();
