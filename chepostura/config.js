@@ -4,6 +4,6 @@
    La "anon public key" e' fatta per stare in una pagina pubblica: la sicurezza la
    fanno le regole del database. La chiave "service_role" NON va mai messa qui. */
 window.AREA_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://prhwszarghqfyxzlplkw.supabase.co',
+  supabaseAnonKey: 'sb_publishable_8uL1V43vNuOz-rQr72W6HQ_Y22XBIum'
 };
