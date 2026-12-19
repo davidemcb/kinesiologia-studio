@@ -132,6 +132,9 @@
   .mrow video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; }
   .mrow table { font-size: .86rem; } .mrow td, .mrow th { white-space: normal; padding: 5px 8px; }
   .movchart { width: 100%; height: auto; }
+  .btn.mic { padding: 6px 12px; font-size: .9rem; }
+  .btn.mic.on { background: #b24f2a; color: #fff; border-color: transparent; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .6; } }
   tr.flag td { background: var(--warn-soft); }
   @media (max-width: 420px) { .mrow { grid-template-columns: 64px minmax(0, 1fr); } .mrow .th { width: 64px; } }
   .hello { font-family: var(--font-display); font-size: 1.8rem; }
@@ -1077,6 +1080,29 @@ async function renderMyArea() {
   if (mv.length) { const c = h('<div class="card"><h2>I tuoi video del movimento</h2><p class="hint">Con le misure fatte dal programma. Sono indizi, non diagnosi.</p><div class="vlist"></div></div>'); app.appendChild(c); drawMovements(c.querySelector('.vlist'), mv, false); }
 }
 
+/* ---------------- dettatura col microfono ---------------- */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+function attachMic(btn) {
+  const ta = document.getElementById(btn.dataset.mic);
+  if (!SpeechRec || !ta) { btn.hidden = true; return; }
+  let rec = null, base = '';
+  const stop = () => { const r = rec; rec = null; if (r) { try { r.stop(); } catch (e) {} } btn.textContent = '🎤 Detta'; btn.classList.remove('on'); };
+  btn.addEventListener('click', () => {
+    if (rec) { stop(); return; }
+    rec = new SpeechRec(); rec.lang = 'it-IT'; rec.continuous = true; rec.interimResults = true;
+    base = ta.value.trim(); if (base) base += '\n';
+    let finalText = '';
+    rec.onresult = ev => {
+      let interim = '';
+      finalText = ''; for (let i = 0; i < ev.results.length; i++) { const t = ev.results[i][0].transcript; if (ev.results[i].isFinal) finalText += t.trim() + ' '; else interim += t; }
+      ta.value = base + finalText + interim; ta.scrollTop = ta.scrollHeight;
+    };
+    rec.onerror = ev => { stop(); const m = document.getElementById('pfMsg'); if (m) m.textContent = ev.error === 'not-allowed' ? 'Il browser non ha il permesso di usare il microfono: controlla le impostazioni del sito.' : (ev.error === 'no-speech' ? 'Non ho sentito niente: riprova.' : 'Il microfono si è fermato: riprova.'); };
+    rec.onend = () => { if (rec) stop(); };
+    try { rec.start(); btn.textContent = '⏹ Ferma'; btn.classList.add('on'); } catch (e) { stop(); }
+  });
+}
+
 /* ---------------- proposte con l'assistente ---------------- */
 function drawProposals(box, ps, admin) {
   box.innerHTML = '';
@@ -1108,7 +1134,7 @@ function proposalForm(box, p, vs, ss, ms) {
       <div class="field"><label class="lbl" for="pfDays">Giorni liberi del cliente</label><input id="pfDays" type="text" placeholder="es. martedì e giovedì pomeriggio"></div></div>
       <div class="row"><div class="field"><label class="lbl" for="pfP1">€ a seduta</label><input id="pfP1" type="number" value="90" style="width:90px"></div><div class="field"><label class="lbl" for="pfP2">€ se paga tutto prima della 2ª</label><input id="pfP2" type="number" value="70" style="width:90px"></div><div class="field"><label class="lbl" for="pfP3">€ mantenimento</label><input id="pfP3" type="number" value="90" style="width:90px"></div></div>
       <div class="field"><label class="lbl" for="pfHome">Attenzioni date da fare a casa</label><input id="pfHome" type="text" placeholder="es. attenzione alla mandibola, accosciata profonda; oppure: nessuna"></div>
-      <div class="field"><label class="lbl" for="pfNotes">Note della prima seduta</label><textarea id="pfNotes" rows="5" placeholder="Cosa ho trovato ai test, cosa ho trattato, il ritest a fine seduta, cosa ho consigliato, eventuali invii al medico. Anche a voce libera.">${esc((ss[0] && ss[0].kind === 'trattamento' && ss[0].text) || '')}</textarea></div>`
+      <div class="field"><div class="row" style="justify-content:space-between;align-items:center"><label class="lbl" for="pfNotes">Note della prima seduta</label><button class="btn mic" type="button" data-mic="pfNotes">🎤 Detta</button></div><textarea id="pfNotes" rows="5" placeholder="Cosa ho trovato ai test, cosa ho trattato, il ritest a fine seduta, cosa ho consigliato, eventuali invii al medico. Anche a voce libera, o dettate col microfono.">${esc((ss[0] && ss[0].kind === 'trattamento' && ss[0].text) || '')}</textarea></div>`
     : `
       <div class="row"><div class="field"><label class="lbl" for="pfN">Sedute</label><select id="pfN"><option value="3">3 sedute</option><option value="5">5 sedute</option></select></div>
       <div class="field"><label class="lbl" for="pfPrice">Prezzi</label><input id="pfPrice" type="text" value="3 sedute 200 €; oppure 5 sedute a 60 € l'una, 300 € in tutto" style="min-width:260px"></div></div>
@@ -1116,7 +1142,7 @@ function proposalForm(box, p, vs, ss, ms) {
       <div class="field"><label class="lbl" for="pfVenue2">Seconda sede o da quando cambia</label><input id="pfVenue2" type="text" value="da gennaio contiamo di avere lo studio e le sedute si spostano lì"></div>
       <div class="row"><div class="field"><label class="lbl" for="pfDays">Disponibilità del cliente</label><input id="pfDays" type="text" placeholder="es. 3 giorni a settimana, 30 minuti; manubri e tappetino"></div>
       <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pfEx"> Con esercizi per casa (settimana tipo, esercizi, attenzioni)</label></div>
-      <div class="field"><label class="lbl" for="pfNotes">Note di Morena o di Davide</label><textarea id="pfNotes" rows="4" placeholder="Obiettivo nelle sue parole, cosa è emerso, cosa evitare…"></textarea></div>`;
+      <div class="field"><div class="row" style="justify-content:space-between;align-items:center"><label class="lbl" for="pfNotes">Note di Morena o di Davide</label><button class="btn mic" type="button" data-mic="pfNotes">🎤 Detta</button></div><textarea id="pfNotes" rows="4" placeholder="Obiettivo nelle sue parole, cosa è emerso, cosa evitare… Anche dettato col microfono."></textarea></div>`;
   const draw = () => {
     box.innerHTML = `<h3>Prepara la proposta</h3>
       <div class="seg" id="pfKind">${Object.entries(CPProp.KINDS).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${st.kind === k}">${esc(v.name)}</button>`).join('')}</div>
@@ -1126,6 +1152,7 @@ function proposalForm(box, p, vs, ss, ms) {
       <div class="row"><button class="btn primary" type="button" id="pfGo">Scrivi la bozza con l'assistente</button><button class="btn" type="button" id="pfCancel">Annulla</button><span class="hint" id="pfMsg"></span></div>
       <div id="pfOut"></div>`;
     box.querySelectorAll('#pfKind button').forEach(b => b.addEventListener('click', () => { st.kind = b.dataset.k; draw(); }));
+    box.querySelectorAll('[data-mic]').forEach(attachMic);
     $('#pfCancel').addEventListener('click', () => { box.hidden = true; });
     $('#pfGo').addEventListener('click', generateProposal);
   };
