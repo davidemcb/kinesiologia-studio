@@ -29,6 +29,9 @@
 <div class="tools">
   <a class="btn" href="index.html" id="back">← Scheda</a>
   <span class="sp"></span>
+  <button class="btn" type="button" id="edit" hidden>Modifica</button>
+  <button class="btn primary" type="button" id="save" hidden>Salva le modifiche</button>
+  <button class="btn" type="button" id="cancel" hidden>Annulla</button>
   <button class="btn" type="button" id="oLand" aria-pressed="true">Orizzontale</button>
   <button class="btn" type="button" id="oPort" aria-pressed="false">Verticale A4</button>
   <button class="btn primary" type="button" id="print">Stampa o salva PDF</button>
@@ -79,8 +82,32 @@ async function boot() {
     if (!row) throw new Error('Proposta non trovata.');
     $('#back').href = ses.role === 'admin' ? 'index.html#p-' + row.patient_id : 'index.html';
     document.title = (row.title || 'Proposta') + ' · Che Postura';
+    const draw = () => { $('#deck').innerHTML = CPProp.renderHtml(row.content || {}); fit(); };
     $('#deck').innerHTML = CPProp.renderHtml(row.content || {});
     $('#msg').remove();
+    if (ses.role === 'admin') {
+      const deck = $('#deck'), note = document.createElement('p'); note.className = 'msg'; note.hidden = true; $('#deckWrap').before(note);
+      const setEditing = on => {
+        deck.classList.toggle('editing', on);
+        for (const el of deck.querySelectorAll('[data-p]')) el.contentEditable = on ? 'plaintext-only' : 'false';
+        $('#edit').hidden = on; $('#save').hidden = !on; $('#cancel').hidden = !on; $('#print').hidden = on; $('#oLand').hidden = on; $('#oPort').hidden = on;
+        note.hidden = !on; note.textContent = on ? 'Tocca un testo e correggilo. Poi "Salva le modifiche".' : '';
+      };
+      $('#edit').hidden = false;
+      $('#edit').addEventListener('click', () => setEditing(true));
+      $('#cancel').addEventListener('click', () => { draw(); setEditing(false); });
+      $('#save').addEventListener('click', async () => {
+        $('#save').disabled = true;
+        try {
+          const content = CPProp.applyEdits(row.content || {}, deck);
+          if (row.id && m) await Api.updateProposal(row.id, { content, title: content.title || row.title });
+          else sessionStorage.setItem('cp-prop-draft', JSON.stringify({ ...row, content }));
+          row.content = content; draw(); setEditing(false);
+          note.hidden = false; note.textContent = 'Modifiche salvate.'; setTimeout(() => { note.hidden = true; }, 2500);
+        } catch (e) { note.hidden = false; note.textContent = e.userMessage || e.message || 'Non sono riuscito a salvare.'; }
+        $('#save').disabled = false;
+      });
+    }
     let o = 'land'; try { o = localStorage.getItem('cp-prop-orient') || o; } catch (e) {}
     if (window.innerWidth < 700 && !localStorage.getItem('cp-prop-orient')) o = 'port';
     orient(o);

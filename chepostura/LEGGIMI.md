@@ -52,7 +52,10 @@ scrive la bozza in un formato fisso e aggiunge una **nota per lo studio**
 (profilo, piano, perché, segnali per il medico, domande, scelte da
 confermare) che il cliente non vede. La proposta si apre in `proposta.html`,
 in orizzontale o verticale A4, e si stampa o salva in PDF dal browser.
-Resta "solo studio" finché non si preme **Mostra al cliente**.
+Resta "solo studio" finché non si preme **Mostra al cliente**. Con **Modifica**
+si corregge a mano qualsiasi testo della proposta (date, prezzi, frasi) e si
+risalva. Nel modulo si può fissare il numero di sedute e dire se nel percorso
+c'è anche il movimento con Morena: se no, Morena non compare da nessuna parte.
 
 Serve il servizio descritto in `worker/LEGGIMI.md` e l'indirizzo in
 `config.js` → `aiEndpoint`. Nella versione dimostrativa esce un esempio

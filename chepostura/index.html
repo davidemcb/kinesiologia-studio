@@ -1132,7 +1132,10 @@ function proposalForm(box, p, vs, ss, ms) {
   const fields = () => st.kind === 'percorso' ? `
       <div class="row"><div class="field"><label class="lbl" for="pfDate">Data della prima seduta</label><input id="pfDate" type="date" value="${(ss.filter(s => s.kind === 'trattamento')[0] || {}).date || today()}"></div>
       <div class="field"><label class="lbl" for="pfDays">Giorni liberi del cliente</label><input id="pfDays" type="text" placeholder="es. martedì e giovedì pomeriggio"></div></div>
-      <div class="row"><div class="field"><label class="lbl" for="pfP1">€ a seduta</label><input id="pfP1" type="number" value="90" style="width:90px"></div><div class="field"><label class="lbl" for="pfP2">€ se paga tutto prima della 2ª</label><input id="pfP2" type="number" value="70" style="width:90px"></div><div class="field"><label class="lbl" for="pfP3">€ mantenimento</label><input id="pfP3" type="number" value="90" style="width:90px"></div></div>
+      <div class="row"><div class="field"><label class="lbl" for="pfP1">€ a seduta</label><input id="pfP1" type="number" value="90" style="width:90px"></div><div class="field"><label class="lbl" for="pfP2">€ se paga tutto prima della 2ª</label><input id="pfP2" type="number" value="70" style="width:90px"></div><div class="field"><label class="lbl" for="pfP3">€ mantenimento</label><input id="pfP3" type="number" value="90" style="width:90px"></div>
+      <div class="field"><label class="lbl" for="pfN2">Sedute in tutto</label><input id="pfN2" type="number" min="2" max="20" placeholder="auto" style="width:90px"></div></div>
+      <p class="hint" style="margin:-4px 0 0">Sedute: lascia vuoto e l'assistente le decide dal profilo; scrivi un numero e usa quello. Prezzi e tutto il resto si possono poi correggere a mano nella proposta.</p>
+      <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pfMov"> Nel percorso c'è anche il movimento con Morena (se no, Morena non compare)</label>
       <div class="field"><label class="lbl" for="pfHome">Attenzioni date da fare a casa</label><input id="pfHome" type="text" placeholder="es. attenzione alla mandibola, accosciata profonda; oppure: nessuna"></div>
       <div class="field"><div class="row" style="justify-content:space-between;align-items:center"><label class="lbl" for="pfNotes">Note della prima seduta</label><button class="btn mic" type="button" data-mic="pfNotes">🎤 Detta</button></div><textarea id="pfNotes" rows="5" placeholder="Cosa ho trovato ai test, cosa ho trattato, il ritest a fine seduta, cosa ho consigliato, eventuali invii al medico. Anche a voce libera, o dettate col microfono.">${esc((ss[0] && ss[0].kind === 'trattamento' && ss[0].text) || '')}</textarea></div>`
     : `
@@ -1159,7 +1162,7 @@ function proposalForm(box, p, vs, ss, ms) {
   async function generateProposal() {
     const btn = $('#pfGo'), msg = $('#pfMsg'), out = $('#pfOut');
     const params = st.kind === 'percorso'
-      ? { first_date: $('#pfDate').value, free_days: $('#pfDays').value.trim(), price: +$('#pfP1').value || 90, price_prepaid: +$('#pfP2').value || 70, price_maint: +$('#pfP3').value || 90, home: $('#pfHome').value.trim(), notes: $('#pfNotes').value.trim(), extra: $('#pfExtra').value.trim() }
+      ? { first_date: $('#pfDate').value, free_days: $('#pfDays').value.trim(), price: +$('#pfP1').value || 90, price_prepaid: +$('#pfP2').value || 70, price_maint: +$('#pfP3').value || 90, sessions: +$('#pfN2').value || 0, with_morena: $('#pfMov').checked, home: $('#pfHome').value.trim(), notes: $('#pfNotes').value.trim(), extra: $('#pfExtra').value.trim() }
       : { sessions: +$('#pfN').value, price_text: $('#pfPrice').value.trim(), venue: $('#pfVenue').value.trim(), venue_next: $('#pfVenue2').value.trim(), free_days: $('#pfDays').value.trim(), with_exercises: $('#pfEx').checked, notes: $('#pfNotes').value.trim(), extra: $('#pfExtra').value.trim() };
     btn.disabled = true; msg.textContent = 'L\'assistente sta scrivendo: ci vuole circa un minuto…'; out.innerHTML = '';
     try {
@@ -1178,7 +1181,7 @@ function proposalForm(box, p, vs, ss, ms) {
         <p style="margin:0"><b>Domande per te:</b></p>${li(br.questions)}
         <p style="margin:0"><b>Scelte da confermare:</b></p>${li(br.choices)}
         <div class="row"><a class="btn primary big" href="proposta.html#${esc(row.id)}">Apri la proposta</a><button class="btn" type="button" id="pfAgain">Rifalla con altre indicazioni</button></div>
-        <p class="hint" style="margin:0">La proposta è salvata nella scheda, solo studio. Dalla pagina la stampi o la salvi in PDF, orizzontale o verticale, e la mandi su WhatsApp.</p></div>`;
+        <p class="hint" style="margin:0">La proposta è salvata nella scheda, solo studio. Dalla pagina puoi correggere a mano ogni testo (bottone Modifica), poi la stampi o la salvi in PDF, orizzontale o verticale, e la mandi su WhatsApp.</p></div>`;
       $('#pfAgain').addEventListener('click', () => { $('#pfExtra').focus(); out.innerHTML = ''; });
       drawProposals($('#plist'), await Api.listProposals(p.id), true);
     } catch (e) { msg.textContent = ''; out.innerHTML = `<p class="msg err">${esc(e.userMessage || e.message || 'Non ha funzionato.')}</p>`; }
