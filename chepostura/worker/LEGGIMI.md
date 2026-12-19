@@ -6,6 +6,11 @@ amministratore del gestionale e tiene la chiave API al sicuro.
 
 File: `chepostura-ai.js` (un solo file, da incollare così com'è).
 
+Stato: pubblicato il 19/12/2026 all'indirizzo
+`https://chepostura-ai.davidescuderi1981.workers.dev` (già in `config.js`).
+Manca solo il segreto `ANTHROPIC_API_KEY`, da inserire a mano nella dashboard
+Cloudflare (vedi sotto, punto 3).
+
 ## Cosa serve
 
 1. **Chiave API Anthropic**: da https://console.anthropic.com → API Keys →
