@@ -13,6 +13,7 @@
   const DISC2 = 'Trattamenti e attività motoria non sostituiscono le terapie del medico.';
   const HOME_NOTICE = 'Dalle prossime sedute, in base a quello che emerge e a come rispondi, aggiungeremo insieme esercizi muscolari mirati per rinforzare quello che non sta lavorando bene.';
   const CONTACTS = 'Morena 371 368 2776 (WhatsApp) · Davide 348 151 4382, Via Capilupi 21, Modena · davidemcb.github.io/che-postura';
+  const CONTACTS_DAVIDE = 'Dott. Davide Scuderi · 348 151 4382 (WhatsApp) · Via Capilupi 21, Modena · davidemcb.github.io/che-postura';
 
   const KINDS = {
     percorso: { name: 'Percorso Che Postura', who: 'Davide', footer: 'Che Postura! · Il tuo percorso', desc: 'Dopo la prima seduta di Davide: profilo, sedute con le date, mantenimento, attenzioni a casa, costo.' },
@@ -95,7 +96,8 @@ FORMATO
     if (kind === 'percorso') return common + `
 
 IL PERCORSO CHE POSTURA (dopo la prima seduta di Davide)
-Il percorso ha fasi: 1 Sblocco (una o due sedute ravvicinate con Davide, a 4-10 giorni), 2 Ripristino (Davide ogni 15 giorni, Morena 1-2 volte a settimana, 4-8 settimane), 3 Consolidamento (Davide ogni mese, Morena dirada e introduce il carico, 2-4 mesi), 4 Mantenimento (Davide ogni 3 mesi come tagliando, Morena con i corsi di gruppo). Si passa di fase quando lo dicono i test e il dolore, non il calendario.
+Il percorso ha fasi: 1 Sblocco (una o due sedute ravvicinate con Davide, a 4-10 giorni), 2 Ripristino (Davide ogni 15 giorni, 4-8 settimane), 3 Consolidamento (Davide ogni mese, 2-4 mesi), 4 Mantenimento (Davide ogni 3 mesi come tagliando). Si passa di fase quando lo dicono i test e il dolore, non il calendario.
+Il parametro "con_movimento" dice se nel percorso c'e' anche il movimento con Morena. Se e' vero: nel Ripristino Morena 1-2 volte a settimana, nel Consolidamento Morena dirada e introduce il carico, nel Mantenimento i corsi di gruppo di Morena; i contatti finali sono: ${CONTACTS}. Se e' falso: il percorso e' solo con Davide, non nominare Morena ne' il movimento con lei da nessuna parte (ne' nel piano, ne' nel mantenimento, ne' nella firma), e i contatti finali sono solo: ${CONTACTS_DAVIDE}.
 Profili, con durate di partenza: Acuto (dolore sopra 6/10, da meno di 2 settimane, dopo un movimento o un trauma: 2 sedute di sblocco a 4-7 giorni, poi ogni 15 giorni per 8 settimane, poi mensile per 3 mesi, mantenimento ogni 3 mesi). Semplice (un distretto, 1-3 mesi, dolore 3-5/10: 1 seduta di sblocco, ogni 15 giorni per 4 settimane, mensile per 2 mesi). Moderato (piu' distretti, 3-12 mesi, lavoro seduto o sforzi: 2 sedute di sblocco, ogni 15 giorni per 6 settimane, mensile per 2-3 mesi). Cronico strutturale (artrosi, ernie, discopatie, scoliosi strutturata, oltre un anno: 2 sedute di sblocco, ogni 15 giorni per 8 settimane, mensile per 4 mesi, mantenimento che non si chiude: ogni 1-2 mesi il primo anno, poi ogni 3). Ricorrente ("gia' passato e tornato", "da sempre a fasi alterne": come il profilo di base piu' un mese, e si cerca cosa lo fa tornare). Prima il medico: se un test di sicurezza e' positivo si rimanda al medico e si riparte dopo.
 
 PAGINE DA SCRIVERE, in quest'ordine
@@ -108,7 +110,7 @@ PAGINE DA SCRIVERE, in quest'ordine
 7. Le attenzioni a casa: list con le attenzioni date (se "nessuna", dillo con una frase) e sempre questo note testuale: "${HOME_NOTICE}"
 8. Le regole di ogni seduta: list con come si svolge una seduta (ritest all'inizio, trattamento, ritest alla fine, cosa scrivere nella scheda) e un note con i segnali per cui ci si ferma e si sente il medico.
 9. Il costo: boxes con tre riquadri: "Seduta per seduta" (prezzo pieno), "Tutte insieme" (prezzo ridotto se paga in anticipo tutte le sedute che restano prima della seconda: scrivi quante sedute comprende, il totale e il risparmio rispetto al prezzo pieno), "Mantenimento" (prezzo pieno a seduta). Usa i prezzi forniti nei parametri, fai bene i conti: le sedute che restano sono quelle del percorso dopo la prima.
-10. Come si prosegue: text con il prossimo passo concreto (la seconda seduta si fissa adesso), un note con le due frasi di tutela e un blocco signature con i contatti: ${CONTACTS}`;
+10. Come si prosegue: text con il prossimo passo concreto (la seconda seduta si fissa adesso), un note con le due frasi di tutela e un blocco signature con i contatti (quelli indicati sopra in base a con_movimento).`;
 
     return common + `
 
@@ -168,6 +170,8 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
       L.push(`- Giorni liberi della persona: ${P.free_days || 'non indicati'}`);
       L.push(`- Prezzo a seduta: ${P.price || 90} €; se paga in anticipo tutte le sedute che restano, prima della seconda: ${P.price_prepaid || 70} € a seduta; mantenimento ${P.price_maint || P.price || 90} € a seduta`);
       L.push(`- Attenzioni date da fare a casa: ${P.home || 'nessuna'}`);
+      L.push(`- Numero di sedute con Davide in tutto, compresa la prima: ${P.sessions ? P.sessions + ' (richiesto da Davide: usa esattamente questo numero e distribuisci le fasi di conseguenza)' : 'decidi tu dal profilo'}`);
+      L.push(`- con_movimento: ${P.with_morena ? 'vero (nel percorso c\'e\' anche il movimento con Morena)' : 'falso (solo sedute con Davide: non nominare Morena)'}`);
       if (P.notes) L.push(`\nNOTE DELLA PRIMA SEDUTA (cosa ho trovato ai test, cosa ho trattato, il ritest, cosa ho consigliato, eventuali invii al medico)\n${P.notes}`);
     } else {
       L.push('PARAMETRI');
@@ -199,36 +203,54 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
   }
 
   /* ---------------- impaginazione ---------------- */
-  function blockHtml(b) {
-    const items = (b.items || []).filter(i => i && (i.label || i.text));
-    const lab = b.label ? `<h3>${esc(b.label)}</h3>` : '';
+  // Ogni testo porta data-p = percorso nel JSON (es. pages.2.blocks.1.items.0.text), cosi' la pagina si puo' correggere a mano e risalvare.
+  const dp = path => ` data-p="${path}"`;
+  function blockHtml(b, bp) {
+    const items = (b.items || []).map((it, k) => ({ ...it, _k: k })).filter(i => i && (i.label || i.text));
+    const lab = b.label ? `<h3${dp(bp + '.label')}>${esc(b.label)}</h3>` : '';
+    const ip = (i, f) => dp(`${bp}.items.${i._k}.${f}`);
     switch (b.type) {
-      case 'boxes': return `${lab}<div class="boxes n${Math.min(4, Math.max(2, items.length))}">${items.map(i => `<div class="box">${i.label ? `<b>${esc(i.label)}</b>` : ''}<p>${esc(i.text)}</p></div>`).join('')}</div>`;
-      case 'columns': return `${lab}<div class="cols">${items.map(i => `<div class="col"><h4>${esc(i.label)}</h4><p>${esc(i.text)}</p></div>`).join('')}</div>`;
-      case 'table': return `${lab}<table><thead><tr>${(b.columns || []).map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map(r => `<tr>${(r || []).map((c, i) => `<td${i === 0 ? ' class="first"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-      case 'list': return `${lab}<ul>${items.map(i => `<li>${i.label ? `<b>${esc(i.label)}</b> ` : ''}${esc(i.text)}</li>`).join('')}</ul>`;
-      case 'note': return `${lab}<div class="note">${esc(b.text)}</div>`;
-      case 'signature': return `${lab}<div class="sig">${esc(b.text)}</div>`;
-      default: return `${lab}${String(b.text || '').split(/\n{2,}/).map(t => `<p>${esc(t)}</p>`).join('')}`;
+      case 'boxes': return `${lab}<div class="boxes n${Math.min(4, Math.max(2, items.length))}">${items.map(i => `<div class="box">${i.label ? `<b${ip(i, 'label')}>${esc(i.label)}</b>` : ''}<p${ip(i, 'text')}>${esc(i.text)}</p></div>`).join('')}</div>`;
+      case 'columns': return `${lab}<div class="cols">${items.map(i => `<div class="col"><h4${ip(i, 'label')}>${esc(i.label)}</h4><p${ip(i, 'text')}>${esc(i.text)}</p></div>`).join('')}</div>`;
+      case 'table': return `${lab}<table><thead><tr>${(b.columns || []).map((c, k) => `<th${dp(`${bp}.columns.${k}`)}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map((r, ri) => `<tr>${(r || []).map((c, i) => `<td${i === 0 ? ' class="first"' : ''}${dp(`${bp}.rows.${ri}.${i}`)}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      case 'list': return `${lab}<ul>${items.map(i => `<li>${i.label ? `<b${ip(i, 'label')}>${esc(i.label)}</b> ` : ''}<span${ip(i, 'text')}>${esc(i.text)}</span></li>`).join('')}</ul>`;
+      case 'note': return `${lab}<div class="note"${dp(bp + '.text')}>${esc(b.text)}</div>`;
+      case 'signature': return `${lab}<div class="sig"${dp(bp + '.text')}>${esc(b.text)}</div>`;
+      default: return `${lab}<div class="txt"${dp(bp + '.text')}>${String(b.text || '').split(/\n{2,}/).map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
     }
   }
   function renderHtml(c) {
     const pages = c.pages || [];
     return pages.map((pg, i) => {
       const cover = pg.layout === 'cover' || (i === 0 && pg.layout !== 'page');
+      const pp = `pages.${i}`;
       return `<section class="pg${cover ? ' cover' : ''}">
-        <div class="in">${cover ? `<p class="kick">${esc(pg.kicker || 'Che Postura!')}</p><h1>${esc(pg.title || c.title)}</h1>${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ''}` : `<p class="kick">${esc(pg.kicker)}</p><h2>${esc(pg.title)}</h2>`}
-          ${(pg.blocks || []).map(blockHtml).join('')}
+        <div class="in">${cover ? `<p class="kick"${dp(pp + '.kicker')}>${esc(pg.kicker || 'Che Postura!')}</p><h1${dp(pg.title ? pp + '.title' : 'title')}>${esc(pg.title || c.title)}</h1>${c.subtitle ? `<p class="sub"${dp('subtitle')}>${esc(c.subtitle)}</p>` : ''}` : `<p class="kick"${dp(pp + '.kicker')}>${esc(pg.kicker)}</p><h2${dp(pp + '.title')}>${esc(pg.title)}</h2>`}
+          ${(pg.blocks || []).map((b, k) => blockHtml(b, `${pp}.blocks.${k}`)).join('')}
         </div>
-        <footer><span>${esc(c.footer || '')}</span><span>${i + 1} / ${pages.length}</span></footer>
+        <footer><span${dp('footer')}>${esc(c.footer || '')}</span><span>${i + 1} / ${pages.length}</span></footer>
       </section>`;
     }).join('');
+  }
+  // Riporta nel JSON i testi modificati a mano nella pagina (elementi con data-p).
+  function applyEdits(c, root) {
+    const out = JSON.parse(JSON.stringify(c || {}));
+    for (const el of root.querySelectorAll('[data-p]')) {
+      const ps = el.querySelectorAll(':scope > p');
+      const val = (ps.length ? Array.from(ps).map(p => p.innerText) : [el.innerText]).map(t => t.replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').trim()).filter(Boolean).join('\n\n');
+      const path = el.dataset.p.split('.'); let o = out;
+      for (let i = 0; i < path.length - 1; i++) { const k = /^\d+$/.test(path[i]) ? +path[i] : path[i]; if (o[k] == null) o[k] = /^\d+$/.test(path[i + 1]) ? [] : {}; o = o[k]; }
+      const last = path[path.length - 1]; o[/^\d+$/.test(last) ? +last : last] = val;
+    }
+    return out;
   }
   const CSS = `
     .deck { --g: #1f4034; --peach: #e9a56e; --cream: #f8f6ef; --beige: #ece8d8; --rust: #b24f2a; font-family: 'DM Sans', 'Instrument Sans', -apple-system, sans-serif; color: #22302B; }
     .deck .pg { background: var(--cream); position: relative; display: flex; flex-direction: column; break-after: page; page-break-after: always; overflow: hidden; }
     .deck .pg:last-child { break-after: auto; page-break-after: auto; }
     .deck .in { flex: 1; padding: 11mm 13mm 8mm; display: flex; flex-direction: column; gap: 4mm; }
+    .deck.editing [data-p] { outline: 1px dashed rgba(178,79,42,.55); outline-offset: 2px; border-radius: 3px; cursor: text; min-width: 2em; }
+    .deck.editing [data-p]:hover, .deck.editing [data-p]:focus { outline: 2px solid var(--rust); background: rgba(233,165,110,.14); }
     .deck footer { display: flex; justify-content: space-between; padding: 0 13mm 6mm; font-size: 9pt; color: #6b6f66; }
     .deck .kick { margin: 0; color: var(--rust); text-transform: uppercase; letter-spacing: .16em; font-size: 9pt; font-weight: 700; }
     .deck h1, .deck h2 { font-family: 'Fraunces', Georgia, serif; color: var(--g); margin: 0 0 1mm; font-weight: 700; line-height: 1.1; }
@@ -256,6 +278,7 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
 
   /* ---------------- esempio per la versione dimostrativa ---------------- */
   function sample(kind, params, data) {
+    const P = params || {};
     const name = (String(data || '').match(/Nome di battesimo: (\S+)/) || [])[1] || 'Maria';
     const note = { type: 'note', label: '', text: DISC1 + ' ' + DISC2, items: [], columns: [], rows: [] };
     const blk = (type, o) => ({ type, label: '', text: '', items: [], columns: [], rows: [], ...o });
@@ -277,12 +300,12 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
       pages: [
         { layout: 'cover', kicker: 'Che Postura!', title: 'Il tuo percorso', blocks: [blk('text', { text: 'Da dove parti, cosa abbiamo trovato, le sedute con le date e come si mantiene il risultato.' }), blk('note', { text: `Proposta riservata a ${name} · prima seduta del ${longDate(new Date().toISOString())}` })] },
         { layout: 'page', kicker: 'Da dove partiamo', title: 'Quello che ci hai detto e quello che abbiamo misurato', blocks: [blk('columns', { items: [{ label: 'Quello che ci hai raccontato', text: 'Dolore lombare a fine giornata, da qualche mese, peggio da seduta.' }, { label: 'Quello che abbiamo misurato', text: 'Bacino più alto a destra, anca destra più rigida, respiro alto.' }, { label: 'Cosa significa', text: 'La schiena compensa un\'anca che non si muove e un respiro che non scende: lavoriamo lì.' }] })] },
-        { layout: 'page', kicker: 'Il percorso', title: 'Le sedute, con le date indicative', blocks: [blk('table', { columns: ['Seduta', 'Quando (indicativo)', 'Cosa facciamo', 'Perché'], rows: [['1', 'fatta', 'Valutazione e primo trattamento', 'Capire da dove parti'], ['2', 'giovedì prossimo', 'Sblocco anca e diaframma', 'Togliere il freno principale'], ['3', 'tra 2 settimane', 'Ritest e trattamento, inizio con Morena', 'Consolidare e far lavorare i muscoli']] }), blk('text', { text: 'Le date si aggiustano sui test, non sul calendario.' })] },
+        { layout: 'page', kicker: 'Il percorso', title: 'Le sedute, con le date indicative', blocks: [blk('table', { columns: ['Seduta', 'Quando (indicativo)', 'Cosa facciamo', 'Perché'], rows: [['1', 'fatta', 'Valutazione e primo trattamento', 'Capire da dove parti'], ['2', 'giovedì prossimo', 'Sblocco anca e diaframma', 'Togliere il freno principale'], ['3', 'tra 2 settimane', P.with_morena ? 'Ritest e trattamento, inizio con Morena' : 'Ritest e trattamento', 'Consolidare e far lavorare i muscoli']] }), blk('text', { text: 'Le date si aggiustano sui test, non sul calendario.' })] },
         { layout: 'page', kicker: 'Il costo', title: 'Come preferisci', blocks: [blk('boxes', { items: [{ label: 'Seduta per seduta', text: '90 € a seduta.' }, { label: 'Tutte insieme', text: 'Le 6 sedute che restano a 70 €: 420 € invece di 540 €, risparmi 120 €.' }, { label: 'Mantenimento', text: '90 € a seduta, ogni 3 mesi.' }] })] },
-        { layout: 'page', kicker: 'Come si prosegue', title: 'Il prossimo passo', blocks: [blk('text', { text: 'La seconda seduta la fissiamo adesso, prima che tu esca dallo studio.' }), note, blk('signature', { text: CONTACTS })] }
+        { layout: 'page', kicker: 'Come si prosegue', title: 'Il prossimo passo', blocks: [blk('text', { text: 'La seconda seduta la fissiamo adesso, prima che tu esca dallo studio.' }), note, blk('signature', { text: P.with_morena ? CONTACTS : CONTACTS_DAVIDE })] }
       ]
     };
   }
 
-  window.CPProp = { KINDS, SCHEMA, systemPrompt, userPrompt, gather, generate, renderHtml, CSS, sample, firstName };
+  window.CPProp = { KINDS, SCHEMA, systemPrompt, userPrompt, gather, generate, renderHtml, applyEdits, CSS, sample, firstName };
 })();
