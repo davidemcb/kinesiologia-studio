@@ -145,8 +145,23 @@
         return check(await sb.from('sessions').insert({ ...e, patient_id: pid, author_id: s ? s.user.id : null, author_name: s ? s.name : null }).select().single());
       },
       async deleteSession(id) { check(await sb.from('sessions').delete().eq('id', id)); },
+      // Video del movimento con la loro analisi
+      async listMovements(pid) {
+        return check(await sb.from('movements').select('*').eq('patient_id', pid).order('date', { ascending: false }).order('created_at', { ascending: false }));
+      },
+      async addMovement(pid, m, video, ext, thumb) {
+        const s = await this.session();
+        const row = check(await sb.from('movements').insert({ ...m, patient_id: pid, author_id: s ? s.user.id : null, author_name: s ? s.name : null }).select().single());
+        const upd = {};
+        if (video) { upd.video_path = `${pid}/mov/${row.id}/video.${ext || 'webm'}`; check(await bucket().upload(upd.video_path, video, { contentType: video.type || 'video/webm', upsert: true })); }
+        if (thumb) { upd.thumb_path = `${pid}/mov/${row.id}/thumb.jpg`; check(await bucket().upload(upd.thumb_path, thumb, { contentType: 'image/jpeg', upsert: true })); }
+        if (Object.keys(upd).length) check(await sb.from('movements').update(upd).eq('id', row.id));
+        return { ...row, ...upd };
+      },
+      async updateMovement(id, f) { check(await sb.from('movements').update(f).eq('id', id)); },
+      async deleteMovement(m) { await removeFolder(`${m.patient_id}/mov/${m.id}`); check(await sb.from('movements').delete().eq('id', m.id)); },
       async backup() {
-        return { esportato: new Date().toISOString(), clienti: check(await sb.from('patients').select(PCOLS)), visite: check(await sb.from('visits').select('*')), sedute: check(await sb.from('sessions').select('*')) };
+        return { esportato: new Date().toISOString(), clienti: check(await sb.from('patients').select(PCOLS)), visite: check(await sb.from('visits').select('*')), sedute: check(await sb.from('sessions').select('*')), movimenti: check(await sb.from('movements').select('*')) };
       }
     };
   }
@@ -229,6 +244,7 @@
       async deletePatient(id) {
         const d = load();
         for (const v of d.visits.filter(v => v.patient_id === id)) await this.deleteVisit(v);
+        for (const m of (d.movements || []).filter(m => m.patient_id === id)) await this.deleteMovement(m);
         d.patients = d.patients.filter(p => p.id !== id); save();
       },
       async listVisits(pid) { return load().visits.filter(v => v.patient_id === pid).sort((a, b) => (a.date === b.date ? (a.created_at < b.created_at ? 1 : -1) : a.date < b.date ? 1 : -1)); },
@@ -263,6 +279,23 @@
         d.sessions.push(row); save(); return row;
       },
       async deleteSession(id) { const d = load(); d.sessions = (d.sessions || []).filter(x => x.id !== id); save(); },
+      async listMovements(pid) {
+        const d = load(), s = d.session;
+        return (d.movements || []).filter(x => x.patient_id === pid && (!s || s.role === 'admin' || x.visible_to_patient))
+          .sort((a, b) => (a.date === b.date ? (a.created_at < b.created_at ? 1 : -1) : a.date < b.date ? 1 : -1));
+      },
+      async addMovement(pid, m, video, ext, thumb) {
+        const d = load(); d.movements = d.movements || [];
+        const row = { ...m, id: uid(), patient_id: pid, author_name: d.session ? d.session.name : '', created_at: new Date().toISOString(), video_path: null, thumb_path: null };
+        if (video) { row.video_path = `${pid}/mov/${row.id}/video.${ext || 'webm'}`; await idb.put(row.video_path, video); }
+        if (thumb) { row.thumb_path = `${pid}/mov/${row.id}/thumb.jpg`; await idb.put(row.thumb_path, thumb); }
+        d.movements.push(row); save(); return row;
+      },
+      async updateMovement(id, f) { const d = load(); Object.assign((d.movements || []).find(x => x.id === id) || {}, f); save(); },
+      async deleteMovement(m) {
+        for (const k of [m.video_path, m.thumb_path].filter(Boolean)) await idb.del(k);
+        const d = load(); d.movements = (d.movements || []).filter(x => x.id !== m.id); save();
+      },
       async backup() { const d = load(); return { esportato: new Date().toISOString(), clienti: d.patients, visite: d.visits, sedute: d.sessions || [] }; },
       async resetDemo() { mem.data = seed(); save(); await mergeExtra(); }
     };
