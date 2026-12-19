@@ -134,6 +134,31 @@ drop policy if exists "sedute: quelle condivise" on public.sessions;
 create policy "sedute: quelle condivise" on public.sessions for select
   using (visible_to_patient and patient_id = public.my_patient_id());
 
+-- Video del movimento (squat, camminata...) con l'analisi automatica: angoli, simmetrie, grafico
+create table if not exists public.movements (
+  id uuid primary key default gen_random_uuid(),
+  patient_id uuid not null references public.patients (id) on delete cascade,
+  date date not null default current_date,
+  test text not null default 'altro',       -- squat, cammino, flessione, monopodalico, altro
+  video_path text,                          -- nell'archivio privato: <paziente>/mov/<id>/video.webm|mp4
+  thumb_path text,
+  analysis jsonb not null default '{}',     -- riepilogo e serie calcolati da movimento.js
+  notes text,
+  visible_to_patient boolean not null default false,
+  author_id uuid references auth.users (id) on delete set null,
+  author_name text,
+  created_at timestamptz not null default now()
+);
+create index if not exists movements_patient_date on public.movements (patient_id, date desc);
+alter table public.movements enable row level security;
+drop policy if exists "movimenti: amministratori" on public.movements;
+create policy "movimenti: amministratori" on public.movements for all
+  using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "movimenti: quelli condivisi" on public.movements;
+create policy "movimenti: quelli condivisi" on public.movements for select
+  using (visible_to_patient and patient_id = public.my_patient_id());
+grant select, insert, update, delete on public.movements to authenticated;
+
 -- Permessi di base per chi e' entrato con email e password (le regole qui sopra decidono poi chi vede cosa)
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on public.profiles, public.visits, public.sessions to authenticated;

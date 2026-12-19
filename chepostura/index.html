@@ -123,6 +123,17 @@
   .zoom { position: fixed; inset: 0; background: rgba(0, 0, 0, .85); display: grid; place-items: center; z-index: 20; padding: 16px; cursor: zoom-out; }
   .zoom img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   .empty { color: var(--muted); margin: 0; }
+  .mrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px 12px; padding: 12px; border-radius: 12px; background: var(--surface-2); align-items: start; }
+  .mrow .th { width: 84px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; background: #000; display: block; }
+  .mrow .th.ph { display: grid; place-items: center; color: var(--muted); font-size: 1.6rem; }
+  .mrow .top { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .mrow p { margin: 0; font-size: .9rem; }
+  .mrow .det { grid-column: 1 / -1; display: grid; gap: 10px; }
+  .mrow video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; }
+  .mrow table { font-size: .86rem; } .mrow td, .mrow th { white-space: normal; padding: 5px 8px; }
+  .movchart { width: 100%; height: auto; }
+  tr.flag td { background: var(--warn-soft); }
+  @media (max-width: 420px) { .mrow { grid-template-columns: 64px minmax(0, 1fr); } .mrow .th { width: 64px; } }
   .hello { font-family: var(--font-display); font-size: 1.8rem; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); flex-wrap: wrap; }
   .seg button { border: 0; background: transparent; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: .9rem; }
@@ -203,6 +214,7 @@
 <script src="api.js"></script>
 <script src="test-catalogo.js"></script>
 <script src="report.js"></script>
+<script src="movimento.js"></script>
 <script>
 (() => {
 'use strict';
@@ -682,7 +694,7 @@ function hintsCard(v) {
     ${exs.length ? `<p style="margin:0"><b>Esercizi indicati:</b> ${esc(exs.map(e => e.name).join(', '))}</p>` : ''}</div>`;
 }
 async function renderPatient(id) {
-  const [p, vs, ss] = await Promise.all([Api.getPatient(id), Api.listVisits(id), Api.listSessions(id)]);
+  const [p, vs, ss, ms] = await Promise.all([Api.getPatient(id), Api.listVisits(id), Api.listSessions(id), Api.listMovements(id)]);
   const simple = viewSimple();
   app.innerHTML = `${demoBanner()}${msgEl()}
   <button class="btn back" type="button" onclick="location.hash=''">← Tutti i clienti</button>
@@ -701,6 +713,8 @@ async function renderPatient(id) {
   ${lastSessionCard(ss[0])}
   ${simple ? hintsCard(vs[0]) : `${trendCard(vs)}
   <div class="card"><h2>Visite</h2><div class="vlist" id="vlist"></div></div>`}
+  <div class="card"><div class="phero"><div><h2>Movimento</h2><p class="hint">Video di come si muove: squat, camminata, flessione. Il programma misura angoli e simmetrie; con "visibile al cliente" li vede anche lui.</p></div><a class="btn primary" href="movimento.html#p-${esc(p.id)}">Nuovo video</a></div>
+    <div class="vlist" id="mlist"></div></div>
   <div class="card"><div class="phero"><div><h2>Diario delle sedute</h2><p class="hint">Trattamenti e allenamenti, con autore e data. Le voci con "visibile al cliente" compaiono anche nella sua area.</p></div><button class="btn primary" type="button" id="bSess">Nuova seduta</button></div>
     <div id="sessForm" hidden></div><div class="vlist" id="slist"></div></div>
   <div class="card"><h2>Note dello studio</h2><p class="hint">Visibili solo a Davide e Morena.</p><textarea id="pNotes">${esc(p.notes || '')}</textarea><div class="row"><button class="btn" type="button" id="bNotesMic">🎤 Detta</button><button class="btn" type="button" id="bNotes">Salva note</button><span class="hint" id="nOk"></span></div></div>`;
@@ -715,6 +729,7 @@ async function renderPatient(id) {
   });
   $('#bView').addEventListener('click', () => { try { localStorage.setItem('cp-vista', simple ? 'completa' : 'semplice'); } catch (e) {} route(); });
   const s2 = $('#bSess2'); if (s2) s2.addEventListener('click', () => { sessionForm($('#sessForm'), p, vs[0]); $('#sessForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  drawMovements($('#mlist'), ms, true);
   if (simple) { drawSessions($('#slist'), ss, true, p); $('#bSess').addEventListener('click', () => sessionForm($('#sessForm'), p, vs[0])); dictation($('#bNotesMic'), $('#pNotes'), t => { $('#nOk').textContent = t; }); $('#bNotes').addEventListener('click', async () => { await Api.updatePatient(p.id, { notes: $('#pNotes').value }); $('#nOk').textContent = 'Salvate.'; }); return; }
   const vl = $('#vlist');
   if (!vs.length) vl.innerHTML = '<p class="empty">Nessuna visita. Premi "Nuova visita": carichi le foto, l\'analisi parte da sola e si salva qui.</p>';
@@ -1036,7 +1051,7 @@ function mobCard(mob) {
 /* ---------------- cliente: la mia area ---------------- */
 async function renderMyArea() {
   if (!S.patientId) return renderClaim();
-  const [p, vs, ss] = await Promise.all([Api.getPatient(S.patientId), Api.listVisits(S.patientId), Api.listSessions(S.patientId)]);
+  const [p, vs, ss, ms] = await Promise.all([Api.getPatient(S.patientId), Api.listVisits(S.patientId), Api.listSessions(S.patientId), Api.listMovements(S.patientId)]);
   const last = vs[0];
   const first = (p.full_name || '').split(' ')[0];
   app.innerHTML = `${demoBanner()}${msgEl()}
@@ -1049,6 +1064,41 @@ async function renderMyArea() {
   if (last) { fillPhotos($('#ph'), last); const b = $('#bLastPdf'); if (b) b.addEventListener('click', () => openPdf(last)); }
   const vl = $('#vlist'); if (vl) for (const v of vs) vl.appendChild(visitRow(v, false));
   if (ss.length) { const c = h('<div class="card"><h2>Le tue sedute</h2><div class="vlist"></div></div>'); app.appendChild(c); drawSessions(c.querySelector('.vlist'), ss, false); }
+  const mv = ms.filter(m => m.visible_to_patient);
+  if (mv.length) { const c = h('<div class="card"><h2>I tuoi video del movimento</h2><p class="hint">Con le misure fatte dal programma. Sono indizi, non diagnosi.</p><div class="vlist"></div></div>'); app.appendChild(c); drawMovements(c.querySelector('.vlist'), mv, false); }
+}
+
+/* ---------------- video del movimento ---------------- */
+function drawMovements(box, ms, admin) {
+  box.innerHTML = '';
+  if (!ms.length) { box.innerHTML = `<p class="empty">${admin ? 'Nessun video ancora. Premi "Nuovo video": riprendi dal telefono, l\'analisi parte da sola.' : 'Nessun video.'}</p>`; return; }
+  for (const m of ms) {
+    const a = m.analysis || {}, t = CPMov.TESTS[m.test] || CPMov.TESTS.altro;
+    const row = h(`<div class="mrow"><div class="th ph">▶</div><div><div class="top"><b>${itDate(m.date)}</b><span class="pill">${esc(t.name)}</span>${m.author_name ? `<span class="hint">${esc(m.author_name)}</span>` : ''}${admin ? (m.visible_to_patient ? '<span class="pill ok">Visibile al cliente</span>' : '<span class="pill">Solo studio</span>') : ''}</div>
+      <p>${esc(CPMov.oneLine(a))}</p>${m.notes ? `<p class="hint">${esc(m.notes)}</p>` : ''}
+      <div class="row" style="margin-top:6px"><button class="btn" type="button" data-a="open">Apri</button>${admin ? `<button class="btn" type="button" data-a="vis">${m.visible_to_patient ? 'Nascondi al cliente' : 'Mostra al cliente'}</button><button class="btn danger" type="button" data-a="del">Elimina</button>` : ''}</div></div></div>`);
+    if (m.thumb_path) Api.fileUrl(m.thumb_path).then(u => { if (!u) return; const img = h(`<img class="th" alt="" src="${esc(u)}">`); row.querySelector('.th').replaceWith(img); });
+    row.querySelector('[data-a=open]').addEventListener('click', async e => {
+      const old = row.querySelector('.det'); if (old) { old.remove(); e.currentTarget.textContent = 'Apri'; return; }
+      e.currentTarget.textContent = 'Chiudi';
+      const det = h(`<div class="det"><div class="pl"></div>${CPMov.chartSvg(a)}${CPMov.tableHtml(a)}</div>`);
+      row.appendChild(det);
+      const url = m.video_path ? await Api.fileUrl(m.video_path) : null;
+      const pl = det.querySelector('.pl');
+      if (url) { const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.muted = true; v.loop = true; v.src = url; pl.appendChild(v); } else pl.innerHTML = '<p class="hint">Per questo movimento ci sono solo le misure, senza video.</p>';
+    });
+    const vis = row.querySelector('[data-a=vis]');
+    if (vis) vis.addEventListener('click', async () => { await Api.updateMovement(m.id, { visible_to_patient: !m.visible_to_patient }); say(m.visible_to_patient ? 'Video nascosto al cliente.' : 'Video visibile al cliente.'); route(); });
+    const del = row.querySelector('[data-a=del]');
+    if (del) del.addEventListener('click', () => {
+      const c = h(`<div class="confirm" style="grid-column:1/-1"><span>Eliminare questo video con le sue misure?</span><div class="row"><button class="btn danger" type="button">Elimina</button><button class="btn" type="button">Annulla</button></div></div>`);
+      const [y, n] = c.querySelectorAll('button');
+      y.addEventListener('click', async () => { await Api.deleteMovement(m); say('Video eliminato.'); route(); });
+      n.addEventListener('click', () => c.remove());
+      row.appendChild(c);
+    });
+    box.appendChild(row);
+  }
 }
 
 boot();

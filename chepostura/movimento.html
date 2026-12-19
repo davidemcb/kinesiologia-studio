@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Video del movimento · Che Postura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #F4F3EC; --surface: #FFFFFF; --surface-2: #ECEDE3; --ink: #22302B; --muted: #5C6B64; --line: #DDE0D2;
+    --brand: #2F5D51; --brand-ink: #F2F7F3; --brand-soft: #E2ECE5; --accent: #C98632;
+    --danger: #AC4530; --danger-soft: #F4E2DC; --warn-soft: #F6ECD9; --ok: #3E7A5E; --ok-soft: #DFEDE4;
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif; --font-data: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141A17; --surface: #1D2521; --surface-2: #242D28; --ink: #E8ECE6; --muted: #9AA79F; --line: #2E3833;
+      --brand: #7FB5A3; --brand-ink: #10201A; --brand-soft: #24352E; --accent: #DFA24C; --warn-soft: #3A3020;
+      --danger: #E07A62; --danger-soft: #3A2521; --ok: #72B894; --ok-soft: #1F3329; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.45; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 16px 16px 60px; display: grid; gap: 12px; }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; margin: 0; }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; margin: 0; }
+  .top { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 13px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: .92rem; text-decoration: none; display: inline-block; }
+  .btn:hover { border-color: var(--brand); }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .btn.big { padding: 12px 18px; font-size: 1rem; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .hint { font-size: .86rem; color: var(--muted); margin: 0; }
+  .msg { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); }
+  .msg.err { background: var(--danger-soft); color: var(--danger); }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 12px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: .88rem; }
+  .seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .field { display: grid; gap: 4px; }
+  .lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  input, textarea, select { font: inherit; color: inherit; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 10px; min-width: 0; }
+  textarea { width: 100%; min-height: 80px; resize: vertical; }
+  .stage { position: relative; background: #000; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+  .stage canvas, .stage video { display: block; max-width: 100%; height: auto; }
+  .bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--brand); transition: width .2s; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  tr.flag td { background: var(--warn-soft); }
+  .movchart { width: 100%; height: auto; }
+  .empty { color: var(--muted); margin: 0; }
+  .disc { font-size: .8rem; color: var(--muted); margin: 0; }
+  #fileIn { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+</style>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Video del movimento</h1><p class="hint" id="who">Riprendi come si muove la persona: il programma riconosce il corpo in ogni fotogramma e misura angoli e simmetrie.</p></div>
+    <a class="btn" href="index.html" id="toArea">← Scheda</a>
+  </header>
+
+  <section class="card" id="step1">
+    <h2>1 · Che movimento riprendi?</h2>
+    <div class="seg" id="tests"></div>
+    <p class="hint" id="testHint"></p>
+  </section>
+
+  <section class="card" id="step2">
+    <h2>2 · Il video</h2>
+    <p class="hint">Telefono fermo, tutta la persona nell'inquadratura, luce davanti a lei. Fino a 30 secondi: se è più lungo analizziamo i primi 30.</p>
+    <div class="row">
+      <label class="btn primary big" for="fileIn" id="pick">Riprendi o scegli un video</label>
+      <input id="fileIn" type="file" accept="video/*" capture="environment">
+      <span class="hint" id="fileName"></span>
+    </div>
+    <div id="prog" hidden><div class="bar"><div id="progBar"></div></div><p class="hint" id="status"></p></div>
+    <p class="msg err" id="err" hidden></p>
+    <div class="stage" id="stage" hidden><canvas id="cv"></canvas></div>
+  </section>
+
+  <section class="card" id="step3" hidden>
+    <h2>3 · Che cosa vediamo</h2>
+    <div class="stage" id="player" hidden></div>
+    <div id="chart"></div>
+    <div id="table"></div>
+    <div class="field"><label class="lbl" for="notes">Appunti dello studio</label><textarea id="notes" placeholder="Cosa hai notato guardando il video…"></textarea></div>
+    <div class="row">
+      <div class="field"><label class="lbl" for="date">Data</label><input id="date" type="date"></div>
+      <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="vis"> Visibile al cliente nella sua area</label>
+    </div>
+    <div class="row"><button class="btn primary big" type="button" id="save">Salva nella scheda</button><button class="btn" type="button" id="again">Altro video</button><span class="hint" id="saveMsg"></span></div>
+    <p class="disc">Sono misure e indizi, non diagnosi: la diagnosi è di competenza medica.</p>
+  </section>
+</div>
+
+<video id="src" playsinline muted preload="auto" style="position:fixed;left:-9999px;top:0;width:10px;height:10px;opacity:0"></video>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="movimento.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => new Date().toISOString().slice(0, 10);
+const MAX_SEC = 30, FPS = 10, OUT_W = 640;
+const MP_VER = '0.10.14';
+const ST = { patient: null, test: 'squat', file: null, samples: [], aspect: 1, analysis: null, videoBlob: null, videoExt: 'webm', thumb: null, busy: false };
+
+/* ---------- riconoscimento della posa (MediaPipe, nel browser) ---------- */
+let posePromise = null;
+function getPose() {
+  if (window.__CP_TEST_POSE) return Promise.resolve({ detectForVideo: (v, t) => ({ landmarks: [window.__CP_TEST_POSE(t)] }) });
+  if (!posePromise) {
+    posePromise = (async () => {
+      const base = window.__MP_BASE || `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`;
+      const m = await import(base + '/vision_bundle.mjs');
+      const local = await fetch('mp/pose_model.txt').catch(() => null);
+      const opts = { runningMode: 'VIDEO', numPoses: 1 };
+      if (local && local.ok) {
+        const fileset = { wasmLoaderPath: base + '/wasm/vision_wasm_internal.js', wasmBinaryPath: new URL('mp/vision_wasm_internal.wasm', location.href).href };
+        const bin = atob((await local.text()).trim()), model = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) model[i] = bin.charCodeAt(i);
+        return m.PoseLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetBuffer: model, delegate: 'CPU' }, ...opts });
+      }
+      const fileset = await m.FilesetResolver.forVisionTasks(base + '/wasm');
+      return m.PoseLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task', delegate: 'CPU' }, ...opts });
+    })();
+    posePromise.catch(() => { posePromise = null; });
+  }
+  return posePromise;
+}
+
+/* ---------- interfaccia ---------- */
+const setStatus = (t, pct) => { $('#prog').hidden = false; $('#status').textContent = t; if (pct != null) $('#progBar').style.width = Math.round(pct * 100) + '%'; };
+const fail = t => { $('#err').hidden = false; $('#err').textContent = t; $('#prog').hidden = true; ST.busy = false; $('#pick').removeAttribute('aria-disabled'); };
+function drawTests() {
+  const box = $('#tests'); box.innerHTML = '';
+  for (const [k, t] of Object.entries(CPMov.TESTS)) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t.name; b.dataset.k = k; b.setAttribute('aria-pressed', String(ST.test === k));
+    b.addEventListener('click', () => { ST.test = k; drawTests(); });
+    box.appendChild(b);
+  }
+  $('#testHint').textContent = CPMov.TESTS[ST.test].hint;
+}
+
+function loadMeta(video) {
+  return new Promise((res, rej) => {
+    const done = () => { video.onloadedmetadata = null; video.onerror = null; res(); };
+    video.onloadedmetadata = () => {
+      if (isFinite(video.duration)) return done();
+      // alcuni video registrati dal telefono non dichiarano la durata: la si forza
+      video.currentTime = 1e6; video.ontimeupdate = () => { video.ontimeupdate = null; video.currentTime = 0; done(); };
+    };
+    video.onerror = () => rej(new Error('Questo formato video non si apre su questo telefono. Prova a registrarlo di nuovo da qui, con il pulsante, oppure a convertirlo in MP4.'));
+  });
+}
+const seek = (video, t) => new Promise(res => { const h = () => { video.removeEventListener('seeked', h); res(); }; video.addEventListener('seeked', h); video.currentTime = t; });
+
+// Scheletro sul fotogramma
+const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28], [27, 31], [28, 32]];
+function drawPose(ctx, lm, W, H) {
+  if (!lm) return;
+  ctx.lineWidth = Math.max(2, W / 240); ctx.strokeStyle = 'rgba(127,181,163,.95)'; ctx.fillStyle = '#DFA24C';
+  for (const [a, b] of BONES) { if (!lm[a] || !lm[b]) continue; ctx.beginPath(); ctx.moveTo(lm[a].x * W, lm[a].y * H); ctx.lineTo(lm[b].x * W, lm[b].y * H); ctx.stroke(); }
+  for (const i of [11, 12, 23, 24, 25, 26, 27, 28]) { if (!lm[i]) continue; ctx.beginPath(); ctx.arc(lm[i].x * W, lm[i].y * H, Math.max(3, W / 160), 0, Math.PI * 2); ctx.fill(); }
+}
+const nearest = (samples, t) => { let lo = 0, hi = samples.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (samples[m].t < t) lo = m + 1; else hi = m; } return samples[lo] && samples[lo].lm ? samples[lo].lm : (samples[lo - 1] ? samples[lo - 1].lm : null); };
+
+async function onFile(file) {
+  if (!file || ST.busy) return;
+  ST.busy = true; ST.file = file; $('#err').hidden = true; $('#step3').hidden = true; $('#fileName').textContent = file.name || 'video';
+  const video = $('#src');
+  try {
+    setStatus('Apro il video…', 0);
+    video.src = URL.createObjectURL(file);
+    await loadMeta(video);
+    const dur = Math.min(video.duration || MAX_SEC, MAX_SEC);
+    const W = video.videoWidth, H = video.videoHeight;
+    if (!W || !H) throw new Error('Il video non ha immagini leggibili.');
+    ST.aspect = W / H;
+    const cv = $('#cv'), scale = Math.min(1, OUT_W / W); cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+    $('#stage').hidden = false;
+    const ctx = cv.getContext('2d');
+    setStatus('Carico il riconoscimento del corpo (solo la prima volta richiede qualche secondo)…', 0.02);
+    const pose = await getPose();
+    // passata 1: un fotogramma ogni 1/FPS secondi
+    ST.samples = [];
+    const n = Math.max(2, Math.floor(dur * FPS));
+    for (let i = 0; i < n; i++) {
+      const t = i / FPS;
+      await seek(video, t);
+      let lm = null;
+      try { const r = pose.detectForVideo(video, Math.round(t * 1000) + 1); lm = r && r.landmarks && r.landmarks[0] ? r.landmarks[0].map(p => ({ x: p.x, y: p.y, visibility: p.visibility })) : null; } catch (e) { lm = null; }
+      ST.samples.push({ t, lm });
+      if (i % 5 === 0 || i === n - 1) { ctx.drawImage(video, 0, 0, cv.width, cv.height); drawPose(ctx, lm, cv.width, cv.height); setStatus(`Analizzo il movimento… ${Math.round(t)} s su ${Math.round(dur)}`, 0.05 + 0.6 * (i + 1) / n); }
+    }
+    ST.analysis = CPMov.analyze(ST.samples, ST.aspect, ST.test);
+    if (!ST.analysis.ok) throw new Error(ST.analysis.reason);
+    // miniatura: fotogramma centrale con lo scheletro
+    const midS = ST.samples[Math.floor(ST.samples.length / 2)];
+    await seek(video, midS.t); ctx.drawImage(video, 0, 0, cv.width, cv.height); drawPose(ctx, midS.lm, cv.width, cv.height);
+    ST.thumb = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.8));
+    // passata 2: video ridotto con lo scheletro sopra
+    setStatus('Preparo il video con lo scheletro…', 0.7);
+    await renderVideo(video, cv, ctx, dur);
+    showResult();
+  } catch (e) {
+    fail(e.message || 'Qualcosa non ha funzionato con questo video.');
+    return;
+  }
+  ST.busy = false; $('#prog').hidden = true;
+}
+
+function pickMime() {
+  if (typeof MediaRecorder === 'undefined') return null;
+  for (const m of ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']) if (MediaRecorder.isTypeSupported(m)) return m;
+  return null;
+}
+async function renderVideo(video, cv, ctx, dur) {
+  const mime = pickMime();
+  ST.videoBlob = null;
+  if (!mime || !cv.captureStream) {
+    // niente registrazione su questo browser: si tiene l'originale se non e' troppo grande
+    if (ST.file.size <= 45 * 1024 * 1024) { ST.videoBlob = ST.file; ST.videoExt = (ST.file.name || '').split('.').pop().toLowerCase() || 'mp4'; }
+    return;
+  }
+  const stream = cv.captureStream(30);
+  const chunks = [];
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 1200000 });
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+  await seek(video, 0);
+  rec.start(250);
+  let raf = 0;
+  const tick = () => {
+    ctx.drawImage(video, 0, 0, cv.width, cv.height);
+    drawPose(ctx, nearest(ST.samples, video.currentTime), cv.width, cv.height);
+    setStatus(`Preparo il video con lo scheletro… ${Math.round(video.currentTime)} s su ${Math.round(dur)}`, 0.7 + 0.3 * Math.min(1, video.currentTime / dur));
+    if (video.currentTime >= dur - 0.05 || video.ended) { video.pause(); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  const ended = new Promise(r => { video.onpause = r; video.onended = r; });
+  await video.play();
+  tick();
+  await ended; cancelAnimationFrame(raf);
+  rec.stop(); await stopped;
+  video.onpause = video.onended = null;
+  ST.videoBlob = new Blob(chunks, { type: mime.split(';')[0] });
+  ST.videoExt = mime.startsWith('video/mp4') ? 'mp4' : 'webm';
+}
+
+function showResult() {
+  $('#step3').hidden = false;
+  const pl = $('#player'); pl.innerHTML = ''; pl.hidden = !ST.videoBlob;
+  if (ST.videoBlob) { const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.loop = true; v.muted = true; v.src = URL.createObjectURL(ST.videoBlob); v.style.maxHeight = '70vh'; pl.appendChild(v); }
+  $('#chart').innerHTML = CPMov.chartSvg(ST.analysis);
+  $('#table').innerHTML = CPMov.tableHtml(ST.analysis);
+  if (!ST.videoBlob) $('#table').insertAdjacentHTML('afterbegin', '<p class="msg err">Su questo browser non riesco a salvare il video: salvo solo le misure.</p>');
+  $('#step3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function save() {
+  if (!ST.analysis || !ST.patient) return;
+  const b = $('#save'); b.disabled = true; $('#saveMsg').textContent = 'Salvo…';
+  try {
+    await Api.addMovement(ST.patient.id, { date: $('#date').value || today(), test: ST.test, analysis: ST.analysis, notes: $('#notes').value.trim() || null, visible_to_patient: $('#vis').checked }, ST.videoBlob, ST.videoExt, ST.thumb);
+    location.href = 'index.html#p-' + ST.patient.id;
+  } catch (e) { $('#saveMsg').textContent = e.userMessage || e.message || 'Non sono riuscito a salvare.'; b.disabled = false; }
+}
+
+async function boot() {
+  drawTests(); $('#date').value = today();
+  const m = location.hash.match(/^#p-([A-Za-z0-9._~-]+)$/);
+  try {
+    const ses = await Api.session();
+    if (!ses || ses.role !== 'admin') { location.href = 'index.html'; return; }
+    if (!m) { location.href = 'index.html'; return; }
+    ST.patient = await Api.getPatient(m[1]);
+  } catch (e) { location.href = 'index.html'; return; }
+  $('#toArea').href = 'index.html#p-' + ST.patient.id; $('#toArea').textContent = '← Scheda di ' + ST.patient.full_name;
+  $('#who').textContent = `Per ${ST.patient.full_name}. Il programma riconosce il corpo in ogni fotogramma e misura angoli e simmetrie.`;
+  $('#fileIn').addEventListener('change', e => onFile(e.target.files[0]));
+  $('#save').addEventListener('click', save);
+  $('#again').addEventListener('click', () => { $('#step3').hidden = true; $('#stage').hidden = true; $('#fileIn').value = ''; $('#fileName').textContent = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+boot();
+})();
+</script>
+</body>
+</html>

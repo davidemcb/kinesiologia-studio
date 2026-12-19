@@ -9,6 +9,7 @@ Gestionale posturale dello studio: Davide e Morena vedono tutti i pazienti, ogni
 |---|---|
 | `index.html` | Accesso, elenco pazienti (con fase e filtro), vista Richiami, scheda paziente con il percorso in fasi, area del paziente |
 | `analisi.html` | Nuova visita: foto, analisi automatica, consulto, esercizi, PDF, salvataggio nella scheda |
+| `movimento.html` + `movimento.js` | Video del movimento: squat, camminata, flessione, equilibrio. Il corpo viene riconosciuto in ogni fotogramma nel browser (MediaPipe, gratis); escono angoli di ginocchia e anche, inclinazione di tronco, bacino e spalle, ginocchio verso l'interno, con grafico e video ridotto con lo scheletro sopra. Si salva nella scheda, anche visibile al cliente |
 | `api.js` | Collegamento ai dati: Supabase online, oppure demo nel browser |
 | `config.js` | Indirizzo e chiave pubblica di Supabase (vuoti = demo) |
 | `supabase.sql` | Tabelle, regole di sicurezza e archivio foto da creare su Supabase |
@@ -35,6 +36,10 @@ Ogni scheda ha una **fase** (0 ingresso, 1 sblocco, 2 ripristino, 3 consolidamen
 - **Richiami** (pulsante in alto e riquadro "da richiamare"): chi rischia di perdersi. Regole: in mantenimento senza seduta con Davide (visita o trattamento) da oltre 4 mesi, 2 sul cronico; in fase 2 o 3 senza sedute da oltre 3 settimane; in fase 0 o 1 senza sedute da oltre 2 settimane; valutazione fatta ma fase mai assegnata. Da ogni riga si apre la scheda o si scrive su WhatsApp con un messaggio già pronto. Le soglie stanno in `RECALL_DAYS` in cima allo script di `index.html`.
 
 Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiunge le tre colonne (`phase`, `phase_since`, `profile`) senza toccare i dati.
+
+## Video del movimento
+
+Dalla scheda del cliente, "Nuovo video": si riprende dal telefono o si sceglie un video (fino a 30 secondi), si indica il movimento e l'analisi parte da sola. Il video viene ridotto e salvato nell'archivio privato con lo scheletro disegnato sopra: pesa 1-3 MB invece di 100. La pagina capisce da sola se la ripresa e' di fronte o di lato: di lato non misura bacino, spalle e ginocchio verso l'interno. Le soglie "da guardare" (10 gradi tra i due lati, 8 gradi di bacino, 10% di ginocchio verso l'interno) sono un punto di partenza, non una diagnosi.
 
 ## Tre studi, un gestionale
 
