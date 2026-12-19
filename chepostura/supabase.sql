@@ -134,6 +134,12 @@ drop policy if exists "sedute: quelle condivise" on public.sessions;
 create policy "sedute: quelle condivise" on public.sessions for select
   using (visible_to_patient and patient_id = public.my_patient_id());
 
+-- Permessi di base per chi e' entrato con email e password (le regole qui sopra decidono poi chi vede cosa)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles, public.visits, public.sessions to authenticated;
+grant insert, update, delete on public.patients to authenticated;
+grant execute on function public.is_admin(), public.my_patient_id(), public.my_admin_name(), public.can_see_studio(text) to authenticated;
+
 -- Il codice di accesso (cifrato) non si legge da nessuna pagina: si puo' solo scrivere
 revoke select on public.patients from anon, authenticated;
 grant select (id, full_name, birth, phone, email, consent_date, notes, user_id, code_created_at, created_at, updated_at, phase, phase_since, profile, studio)
