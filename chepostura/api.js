@@ -74,6 +74,16 @@
         if (!data.session) throw err('Controlla la tua email per confermare l\'accesso, poi entra.');
       },
       async signOut() { await sb.auth.signOut(); },
+      // Password dimenticata: Supabase manda un'email con un link che riporta qui, dove si sceglie la nuova password
+      async resetPassword(email) {
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+        if (error) throw err(/rate|limit|seconds/i.test(error.message) ? 'Troppi tentativi: riprova tra qualche minuto.' : error.message);
+      },
+      async changePassword(password) {
+        const { error } = await sb.auth.updateUser({ password });
+        if (error) throw err(/same|different/i.test(error.message) ? 'La nuova password deve essere diversa da quella attuale.' : error.message);
+      },
+      onRecovery(fn) { sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') fn(); }); },
       async claim(code) {
         const { data, error } = await sb.rpc('claim_patient', { code: normCode(code) });
         if (error) throw err(/scaduto|valido/i.test(error.message) ? 'Codice non valido o scaduto: chiedi allo studio un nuovo codice.' : error.message);
@@ -197,6 +207,9 @@
       async signIn() { throw err('Nella versione dimostrativa entra con i pulsanti di prova qui sotto.'); },
       async signUp() { throw err('Nella versione dimostrativa entra con i pulsanti di prova qui sotto.'); },
       async signOut() { load().session = null; save(); },
+      async resetPassword() { throw err('Nella versione dimostrativa non ci sono password.'); },
+      async changePassword() { throw err('Nella versione dimostrativa non ci sono password.'); },
+      onRecovery() {},
       async claim(code) {
         const d = load(), p = d.patients.find(x => x.demo_code && normCode(x.demo_code) === normCode(code));
         if (!p) throw err('Codice non valido o scaduto: chiedi allo studio un nuovo codice.');
