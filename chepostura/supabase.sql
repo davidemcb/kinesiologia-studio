@@ -76,9 +76,23 @@ drop policy if exists "profilo: lettura" on public.profiles;
 create policy "profilo: lettura" on public.profiles for select
   using (id = auth.uid() or public.is_admin());
 
+-- Nome dell'amministratore che sta usando il sito (per capire se e' Davide o Morena)
+create or replace function public.my_admin_name() returns text
+language sql stable security definer set search_path = public as $$
+  select coalesce(full_name, '') from public.profiles where id = auth.uid() and role = 'admin';
+$$;
+-- Un amministratore vede Che Postura! e i propri clienti singoli: Kinesiologia Studio e' di Davide, Morena Energy di Morena.
+-- Puo' pero' passare un cliente allo studio dell'altro (il controllo in scrittura chiede solo di essere amministratore).
+create or replace function public.can_see_studio(st text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_admin() and (
+    coalesce(st, 'chepostura') = 'chepostura'
+    or (st = 'kinesiologia' and public.my_admin_name() ilike 'Davide%')
+    or (st = 'morena' and public.my_admin_name() ilike 'Morena%'));
+$$;
 drop policy if exists "pazienti: amministratori" on public.patients;
 create policy "pazienti: amministratori" on public.patients for all
-  using (public.is_admin()) with check (public.is_admin());
+  using (public.can_see_studio(studio)) with check (public.is_admin());
 drop policy if exists "pazienti: la propria scheda" on public.patients;
 create policy "pazienti: la propria scheda" on public.patients for select
   using (user_id = auth.uid());
@@ -122,7 +136,7 @@ create policy "sedute: quelle condivise" on public.sessions for select
 
 -- Il codice di accesso (cifrato) non si legge da nessuna pagina: si puo' solo scrivere
 revoke select on public.patients from anon, authenticated;
-grant select (id, full_name, birth, phone, email, consent_date, notes, user_id, code_created_at, created_at, updated_at, phase, phase_since, profile)
+grant select (id, full_name, birth, phone, email, consent_date, notes, user_id, code_created_at, created_at, updated_at, phase, phase_since, profile, studio)
   on public.patients to authenticated;
 
 -- Primo accesso del paziente: collega il suo account alla scheda con il codice dato dallo studio
