@@ -15,7 +15,7 @@ Gestionale posturale dello studio: Davide e Morena vedono tutti i pazienti, ogni
 | `PERCORSO.md` | Il percorso in cinque fasi: chi guida, ritmo, profili, richiami. È la base del campo fase e della vista Richiami |
 | `../questionario/` | Questionario prima della valutazione: le risposte arrivano su WhatsApp a Davide, le domande stanno in `questionario/domande.txt`. Link e condivisione dall'elenco clienti. Con **Crea scheda dalle risposte** si incolla il messaggio WhatsApp e la scheda nasce in fase 0, con le risposte nelle note dello studio |
 
-Finché `config.js` è vuoto l'area gira in **versione dimostrativa**, con pazienti inventati salvati solo nel browser.
+L'area è collegata al progetto Supabase dello studio (regione Irlanda, Unione Europea). Se `config.js` viene svuotato, torna in **versione dimostrativa**, con pazienti inventati salvati solo nel browser.
 
 ## Attivarla (piano gratuito, senza carta di credito)
 
