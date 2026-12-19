@@ -50,7 +50,8 @@ Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiu
 
 1. Lo studio crea la scheda: il programma mostra un **codice di accesso** (valido 60 giorni, si usa una volta).
 2. Il paziente va sull'Area riservata, crea email e password, inserisce il codice.
-3. Da quel momento vede solo la sua scheda. Password persa: lo studio genera un nuovo codice e il paziente crea un nuovo accesso.
+3. Da quel momento vede solo la sua scheda.
+4. Password: chi e' entrato la cambia dal pulsante "Password" in alto. Chi l'ha persa tocca "Password dimenticata?" nella pagina di accesso e riceve un'email con il link per sceglierne una nuova. Perche' il link riporti al gestionale, in Supabase (Authentication > URL Configuration) il Site URL deve essere l'indirizzo dell'area riservata (es. https://davidemcb.github.io/kinesiologia-studio/chepostura/).
 
 ## Limiti del piano gratuito
 

@@ -186,6 +186,7 @@
     <div class="brand">Che Postura<small>Area riservata · Kinesiologia Studio · Dott. Davide Scuderi · Dott.ssa Morena Anastasi</small></div>
     <span class="sp"></span>
     <span class="who" id="who"></span>
+    <button class="btn" id="btnPw" type="button" hidden title="Cambia password">Password</button>
     <button class="btn" id="btnOut" type="button" hidden>Esci</button>
   </div>
 </header>
@@ -268,6 +269,7 @@ function waLink(p, text) {
   return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
 }
 let S = null;          // sessione
+let recovering = false; // arrivati dal link "password dimenticata": si sceglie la nuova password
 let flash = null;      // messaggio da mostrare una volta
 
 function h(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
@@ -278,10 +280,14 @@ const go = hash => { if (location.hash === hash) route(); else location.hash = h
 async function boot() {
   try { S = await Api.session(); } catch (e) { S = null; }
   $('#btnOut').hidden = !S;
+  $('#btnPw').hidden = !S || Api.mode === 'demo';
   $('#who').textContent = S ? (S.name || S.user.email) + (S.role === 'admin' ? ' · studio' : '') : '';
   route();
 }
-$('#btnOut').addEventListener('click', async () => { await Api.signOut(); location.hash = ''; boot(); });
+const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+$('#btnOut').addEventListener('click', async () => { await Api.signOut(); recovering = false; clearHash(); boot(); });
+$('#btnPw').addEventListener('click', () => go('#password'));
+Api.onRecovery(() => { recovering = true; boot(); });
 window.addEventListener('hashchange', route);
 $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true; });
 
@@ -294,6 +300,7 @@ function bindDemo() { const b = $('#btnReset'); if (b) b.addEventListener('click
 async function route() {
   const hsh = location.hash.slice(1);
   if (!S) return renderLogin();
+  if (recovering || hsh === 'password') return renderPassword();
   if (!S.role) return renderClaim();
   try {
     if (S.role === 'admin') {
@@ -314,27 +321,55 @@ function renderLogin(mode = 'in') {
   if (Api.mode === 'demo') return renderDemoLogin();
   app.innerHTML = `${demoBanner()}
   <div class="card login">
-    <h1>${mode === 'in' ? 'Entra' : 'Primo accesso'}</h1>
-    <p class="hint">${mode === 'in' ? 'Clienti e studio entrano con la propria email e password.' : 'Crea il tuo accesso con email e password. Subito dopo inserirai il codice che ti ha dato lo studio.'}</p>
+    <h1>${{ in: 'Entra', up: 'Primo accesso', reset: 'Password dimenticata' }[mode]}</h1>
+    <p class="hint">${{ in: 'Clienti e studio entrano con la propria email e password.', up: 'Crea il tuo accesso con email e password. Subito dopo inserirai il codice che ti ha dato lo studio.', reset: 'Scrivi la tua email: ti mandiamo un link per scegliere una nuova password.' }[mode]}</p>
     ${msgEl()}
     <form class="card" style="border:0;padding:0" id="fLogin">
       <div class="field"><label class="lbl" for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
-      <div class="field"><label class="lbl" for="pw">Password</label><input id="pw" type="password" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" minlength="8" required></div>
-      <button class="btn primary big" type="submit">${mode === 'in' ? 'Entra' : 'Crea il mio accesso'}</button>
+      ${mode === 'reset' ? '' : `<div class="field"><label class="lbl" for="pw">Password</label><input id="pw" type="password" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" minlength="8" required></div>`}
+      <button class="btn primary big" type="submit">${{ in: 'Entra', up: 'Crea il mio accesso', reset: 'Mandami il link' }[mode]}</button>
     </form>
-    <p class="hint">${mode === 'in' ? 'Prima volta? <a href="#" id="toUp">Crea il tuo accesso con il codice dello studio</a>.' : 'Hai già un accesso? <a href="#" id="toIn">Entra</a>.'}</p>
-    <p class="hint">Password dimenticata? Chiedi allo studio un nuovo codice di accesso.</p>
+    ${mode === 'in' ? '<p class="hint">Prima volta? <a href="#" id="toUp">Crea il tuo accesso con il codice dello studio</a>.</p><p class="hint"><a href="#" id="toReset">Password dimenticata?</a></p>' : '<p class="hint">Hai già un accesso? <a href="#" id="toIn">Entra</a>.</p>'}
   </div>`;
   bindDemo();
   $('#fLogin').addEventListener('submit', async e => {
     e.preventDefault();
-    const em = $('#em').value.trim(), pw = $('#pw').value;
-    try { if (mode === 'in') await Api.signIn(em, pw); else await Api.signUp(em, pw); await boot(); }
-    catch (x) { say(x.userMessage || x.message, true); renderLogin(mode); }
+    const em = $('#em').value.trim(), pw = mode === 'reset' ? '' : $('#pw').value;
+    try {
+      if (mode === 'reset') { await Api.resetPassword(em); say(`Se ${em} ha un accesso, riceve tra poco un'email con il link per la nuova password. Controlla anche la posta indesiderata.`); return renderLogin('in'); }
+      if (mode === 'in') await Api.signIn(em, pw); else await Api.signUp(em, pw);
+      await boot();
+    } catch (x) { say(x.userMessage || x.message, true); renderLogin(mode); }
   });
-  const up = $('#toUp'), inn = $('#toIn');
+  const up = $('#toUp'), inn = $('#toIn'), rs = $('#toReset');
   if (up) up.addEventListener('click', e => { e.preventDefault(); renderLogin('up'); });
   if (inn) inn.addEventListener('click', e => { e.preventDefault(); renderLogin('in'); });
+  if (rs) rs.addEventListener('click', e => { e.preventDefault(); renderLogin('reset'); });
+}
+
+/* Nuova password: da "Password dimenticata" (link nell'email) o dal pulsante Password in alto */
+function renderPassword() {
+  app.innerHTML = `${demoBanner()}
+  <div class="card login">
+    <h1>${recovering ? 'Scegli la nuova password' : 'Cambia password'}</h1>
+    <p class="hint">Almeno 8 caratteri. ${recovering ? 'Poi entri subito.' : 'Vale per ' + esc(S.user.email) + '.'}</p>
+    ${msgEl()}
+    <form class="card" style="border:0;padding:0" id="fPw">
+      <div class="field"><label class="lbl" for="np1">Nuova password</label><input id="np1" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label class="lbl" for="np2">Ripeti la nuova password</label><input id="np2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="row"><button class="btn primary big" type="submit">Salva la password</button>${recovering ? '' : '<button class="btn" type="button" id="pwBack">Annulla</button>'}</div>
+    </form>
+  </div>`;
+  bindDemo();
+  const back = $('#pwBack');
+  if (back) back.addEventListener('click', () => go(''));
+  $('#fPw').addEventListener('submit', async e => {
+    e.preventDefault();
+    const a = $('#np1').value, b = $('#np2').value;
+    if (a !== b) { say('Le due password non coincidono.', true); return renderPassword(); }
+    try { await Api.changePassword(a); recovering = false; say('Password salvata.'); clearHash(); await boot(); }
+    catch (x) { say(x.userMessage || x.message, true); renderPassword(); }
+  });
 }
 
 /* Versione di prova: niente email e password, si sceglie con chi entrare. */
@@ -559,6 +594,15 @@ function parseQuestionnaire(text, questions) {
   }
   return out;
 }
+// "12/03/1984" (o 12-3-84, 12.03.1984) -> "1984-03-12"; altrimenti vuoto
+function itToIso(t) {
+  const m = String(t || '').match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{2,4})/);
+  if (!m) return '';
+  let y = +m[3]; if (y < 100) y += y > (new Date().getFullYear() % 100) ? 1900 : 2000;
+  const d = new Date(Date.UTC(y, +m[2] - 1, +m[1]));
+  if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[1] || y < 1900) return '';
+  return d.toISOString().slice(0, 10);
+}
 const answerOf = (parsed, start) => { const a = parsed.answers.find(x => x.q.toLowerCase().startsWith(start)); return a ? a.a : ''; };
 function importForm(card) {
   card.hidden = false;
@@ -576,11 +620,13 @@ function importForm(card) {
     if (!parsed.answers.length) { er.hidden = false; er.textContent = 'Non riconosco le risposte: deve essere il messaggio generato dal questionario.'; return; }
     const name = answerOf(parsed, 'nome e cognome');
     const age = answerOf(parsed, 'età').replace(/\D/g, '');
+    const birth = itToIso(answerOf(parsed, 'data di nascita'));
+    const phone = answerOf(parsed, 'telefono').replace(/[^\d+ ]/g, '').trim();
     const reason = answerOf(parsed, 'cosa ti porta');
     const notes = `Questionario${parsed.date ? ' del ' + parsed.date : ''}\n` + parsed.answers.map(x => `${x.q}: ${x.a}`).join('\n');
     card.innerHTML = `<h2>Nuovo cliente dal questionario</h2>
-      ${patientFields({ full_name: name })}
-      <p class="hint">${age ? `Età dichiarata: ${esc(age)} anni. ` : ''}La data di nascita e i contatti si prendono dal modulo di consenso.</p>
+      ${patientFields({ full_name: name, birth, phone })}
+      <p class="hint">${age ? `Età dichiarata: ${esc(age)} anni. ` : ''}Controlla data di nascita e telefono: se mancano, si prendono dal modulo di consenso.</p>
       ${reason ? `<div class="field"><span class="lbl">Motivo per cui arriva</span><p style="margin:0;white-space:pre-wrap">${esc(reason)}</p></div>` : ''}
       <div class="field"><label class="lbl" for="qNotes">Note dello studio (risposte del questionario)</label><textarea id="qNotes" rows="6">${esc(notes)}</textarea></div>
       <label class="row hint"><input type="checkbox" id="fok"> Ha firmato il consenso per foto, dati e area riservata.</label>
