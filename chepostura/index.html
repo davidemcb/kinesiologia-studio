@@ -1177,6 +1177,7 @@ function proposalForm(box, p, vs, ss, ms) {
       const data = CPProp.gather(p, vs, ss, ms);
       const r = await CPProp.generate(st.kind, params, data);
       const c = r.result, br = c.brief || {};
+      if (st.kind !== 'scheda') { const md = CPProp.media(vs, ms); if (md.photos.length || md.movements.length) c.media = md; }
       const row = await Api.addProposal(p.id, { kind: st.kind, title: c.title || CPProp.KINDS[st.kind].name, content: c, params, visible_to_patient: false });
       msg.textContent = r.usage ? `Fatto (${r.usage.input + r.usage.output} token).` : 'Fatto.';
       const li = a => (a || []).length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="hint" style="margin:0">Nessuno.</p>';

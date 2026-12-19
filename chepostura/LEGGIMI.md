@@ -62,6 +62,12 @@ si corregge a mano qualsiasi testo della proposta (date, prezzi, frasi) e si
 risalva. Nel modulo si può fissare il numero di sedute e dire se nel percorso
 c'è anche il movimento con Morena: se no, Morena non compare da nessuna parte.
 
+Se la scheda ha le foto della valutazione, la proposta aggiunge la pagina
+"Le tue foto" con le foto (linee e angoli tracciati), la tabella delle misure
+e, se ci sono due visite, il prima/dopo; i video del movimento compaiono col
+fotogramma e i numeri. Senza foto la pagina non c'è: per chi non fa il
+percorso posturale non servono.
+
 Serve il servizio descritto in `worker/LEGGIMI.md` e l'indirizzo in
 `config.js` → `aiEndpoint`. Nella versione dimostrativa esce un esempio
 fisso. Tabella `proposals` in `supabase.sql`.
