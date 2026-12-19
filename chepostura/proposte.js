@@ -17,7 +17,8 @@
 
   const KINDS = {
     percorso: { name: 'Percorso Che Postura', who: 'Davide', footer: 'Che Postura! · Il tuo percorso', desc: 'Dopo la prima seduta di Davide: profilo, sedute con le date, mantenimento, attenzioni a casa, costo.' },
-    morena: { name: 'Sedute con Morena', who: 'Morena', footer: 'Che Postura! · Sedute con Morena', desc: 'Pacchetto di 3 o 5 sedute di movimento con Morena, con o senza esercizi per casa.' }
+    morena: { name: 'Sedute con Morena', who: 'Morena', footer: 'Che Postura! · Sedute con Morena', desc: 'Proposta di 3 o 5 sedute di movimento con Morena, senza esercizi (8 pagine).' },
+    scheda: { name: 'Scheda esercizi', who: 'Morena', footer: 'Che Postura! · Scheda esercizi', desc: 'La scheda di esercizi di Morena rifatta in A4 con un disegno accanto a ogni esercizio: testi e dosi restano identici.' }
   };
 
   /* ---------------- schema della risposta ---------------- */
@@ -72,6 +73,27 @@
   };
 
   /* ---------------- istruzioni per l'assistente ---------------- */
+  const FIG = { type: 'object', additionalProperties: false, required: ['start', 'end', 'arrow', 'label'], properties: {
+    start: { ...str, description: 'Codice della figura di partenza, dalla libreria' }, end: { ...str, description: 'Codice della figura di arrivo se c\'e\' un movimento; altrimenti stringa vuota' },
+    arrow: { type: 'string', enum: ['', 'right', 'up', 'down', 'back', 'rotate'], description: 'Direzione del movimento; vuoto se non c\'e\' movimento' }, label: { ...str, description: 'Scritta brevissima dentro il disegno, solo se serve' } } };
+  const SCHEMA_SCHEDA = {
+    type: 'object', additionalProperties: false,
+    required: ['brief', 'title', 'subtitle', 'footer', 'author', 'date', 'intro', 'sections', 'notes'],
+    properties: {
+      brief: SCHEMA.properties.brief,
+      title: str, subtitle: str, footer: str,
+      author: { ...str, description: 'Chi firma la scheda, es. "Dott.ssa Morena Anastasi"' },
+      date: { ...str, description: 'Data della scheda per esteso, se c\'e\'; altrimenti vuota' },
+      intro: { type: 'array', description: 'Riquadri introduttivi della scheda originale (es. come usarla, frequenza, avvertenze)', items: { type: 'object', additionalProperties: false, required: ['label', 'text'], properties: { label: str, text: str } } },
+      sections: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'exercises'], properties: {
+        title: str,
+        exercises: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['name', 'dose', 'description', 'figure'], properties: {
+          name: str, dose: { ...str, description: 'Serie, ripetizioni, tempi, come scritti nell\'originale' }, description: str, figure: FIG } } }
+      } } },
+      notes: { ...str, description: 'Note finali della scheda, se ci sono; altrimenti vuota' }
+    }
+  };
+
   function systemPrompt(kind) {
     const common = `Scrivi proposte per i clienti di "Che Postura!", il progetto del Dott. Davide Scuderi (valutazione posturale e trattamento, massoterapista posturologo, Via Capilupi 21, Modena) e della Dott.ssa Morena Anastasi (movimento, chinesiologa laureata in Scienze Motorie). Rispondi solo con il JSON richiesto, in italiano.
 
@@ -112,11 +134,11 @@ PAGINE DA SCRIVERE, in quest'ordine
 9. Il costo: boxes con tre riquadri: "Seduta per seduta" (prezzo pieno), "Tutte insieme" (prezzo ridotto se paga in anticipo tutte le sedute che restano prima della seconda: scrivi quante sedute comprende, il totale e il risparmio rispetto al prezzo pieno), "Mantenimento" (prezzo pieno a seduta). Usa i prezzi forniti nei parametri, fai bene i conti: le sedute che restano sono quelle del percorso dopo la prima.
 10. Come si prosegue: text con il prossimo passo concreto (la seconda seduta si fissa adesso), un note con le due frasi di tutela e un blocco signature con i contatti (quelli indicati sopra in base a con_movimento).`;
 
-    return common + `
+    if (kind === 'morena') return common + `
 
 LE SEDUTE CON MORENA
 Pacchetto di sedute di movimento da un'ora con Morena, una a settimana. Morena parte dai dati della valutazione di Davide se c'e' stata, altrimenti dalla valutazione della prima seduta. Si valuta con misure semplici (muro, metro, bastone, cronometro), uguali all'inizio e alla fine, scelte sui fastidi della persona. Gli esercizi si innestano su quello che la persona gia' fa e stanno nel tempo che ha. Tutto viene registrato nella scheda Che Postura.
-Se la persona non vuole esercizi a casa (parametro "con_esercizi" falso), non scrivere la settimana tipo, gli esercizi per fronti, le attenzioni e la pagina "dopo le sedute".
+Questa proposta e' SENZA esercizi: non scrivere la settimana tipo, gli esercizi per fronti, la pagina delle attenzioni ne' la pagina "dopo le sedute" (gli esercizi stanno nella scheda a parte).
 
 PAGINE DA SCRIVERE, in quest'ordine
 1. Copertina (layout cover): titolo "Sedute con Morena", sottotitolo sull'obiettivo della persona, un text di due righe con sede e prezzi, un note "Proposta riservata a [nome]", un signature con "Dott. Davide Scuderi · Dott.ssa Morena Anastasi".
@@ -127,7 +149,22 @@ PAGINE DA SCRIVERE, in quest'ordine
 ${'6'}. Dove ci si allena: boxes con due riquadri, "Si parte qui" (la sede di adesso: attrezzi, orari da concordare, nessun costo in piu') e "Da gennaio" o la seconda sede (tre punti soltanto: le sedute si spostano li' appena e' pronto, il percorso non cambia, le sedute che restano si fanno li'). Non scrivere che indirizzo e data verranno comunicati.
 7. Il costo: boxes con tre riquadri (il pacchetto base, il pacchetto piu' lungo, cosa e' compreso e nessun costo in piu'). Usa i prezzi dei parametri.
 8. I tuoi riferimenti: solo contatti e riepilogo, senza inviti a scrivere o chiamare perche' vi siete gia' sentiti: un note "Proposta riservata" con nome e prezzi, un note con le due frasi di tutela, un signature con: ${CONTACTS}
-Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table con i giorni della settimana tra sedute, palestra e casa), "Gli esercizi per fronti" (columns: per esempio dorso e spalle, anche e seduta, dentro l'allenamento), "Le attenzioni" (boxes: cosa non si fa, cosa si fa sempre, quando ci si ferma e si sente il medico) e, prima dei riferimenti, "Dopo le sedute" (columns: A programma da solo, B altre sedute con Morena, C percorso completo con Davide e Morena).`;
+`;
+
+    return common + `
+
+LA SCHEDA ESERCIZI DI MORENA
+Ricevi il testo di una scheda di esercizi scritta da Morena (incollato o dettato). Devi solo riorganizzarlo nella struttura richiesta e scegliere il disegno per ogni esercizio.
+- Mantieni IDENTICI testi, dosi (serie, ripetizioni, tempi), ordine degli esercizi, sezioni e riquadri introduttivi. Non aggiungere, togliere o riscrivere nulla; correggi solo evidenti errori di battitura della dettatura. Se il testo non ha sezioni, mettine una sola col titolo "Esercizi".
+- Se un esercizio compare piu' volte, usa la stessa figura.
+- Per ogni esercizio scegli le figure dalla libreria qui sotto (usa solo questi codici): "start" e' la posizione di partenza; "end" la posizione di arrivo quando c'e' un movimento (altrimenti lascia "end" vuoto); "arrow" la direzione (right, up, down, back, rotate); "label" una scritta brevissima dentro il disegno solo se serve (es. "su avambracci", "senza sederti"), altrimenti vuota.
+- Vista di profilo come regola; vista frontale (figure front_*, lateral_*, wall_angel_*, side_*, sumo_squat, overhead_stick, jumping_jack_open, hip_abduction) per i movimenti laterali; la vista dall'alto (top_rotation) solo per le rotazioni che di lato non si capiscono.
+- Rispetta i dettagli della descrizione (su avambracci, senza sederti, in piedi e non da seduta, con elastico, con sedia, con manubri, al muro, sul gradino): la libreria ha figure con questi attrezzi.
+- Nel brief metti in "choices" l'elenco degli esercizi in cui hai dovuto interpretare la posizione perche' il testo non bastava, e in "questions" cio' che chiederesti a Morena.
+- title: il titolo della scheda (se non c'e', "Scheda esercizi"); subtitle: per chi e' e a cosa serve, in una riga (solo nome di battesimo); intro: i riquadri introduttivi della scheda originale (se non ci sono, lascia la lista vuota); notes: eventuali note finali della scheda; footer: "Che Postura! · Scheda esercizi · [nome]".
+
+LIBRERIA DELLE FIGURE (codice: descrizione)
+${window.CPScheda ? CPScheda.poseList() : ''}`;
   }
 
   /* ---------------- dati dalla scheda ---------------- */
@@ -173,6 +210,12 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
       L.push(`- Numero di sedute con Davide in tutto, compresa la prima: ${P.sessions ? P.sessions + ' (richiesto da Davide: usa esattamente questo numero e distribuisci le fasi di conseguenza)' : 'decidi tu dal profilo'}`);
       L.push(`- con_movimento: ${P.with_morena ? 'vero (nel percorso c\'e\' anche il movimento con Morena)' : 'falso (solo sedute con Davide: non nominare Morena)'}`);
       if (P.notes) L.push(`\nNOTE DELLA PRIMA SEDUTA (cosa ho trovato ai test, cosa ho trattato, il ritest, cosa ho consigliato, eventuali invii al medico)\n${P.notes}`);
+    } else if (kind === 'scheda') {
+      L.push('PARAMETRI');
+      if (P.title) L.push(`- Titolo della scheda: ${P.title}`);
+      L.push(`- Firma: ${P.author || 'Dott.ssa Morena Anastasi'}`);
+      if (P.notes) L.push(`- Note particolari: ${P.notes}`);
+      L.push(`\nTESTO DELLA SCHEDA (da riprodurre identico)\n${P.text || '(vuoto)'}`);
     } else {
       L.push('PARAMETRI');
       L.push(`- Pacchetto: ${P.sessions || 3} sedute da un'ora con Morena, una a settimana${P.sessions_alt ? `; in alternativa ${P.sessions_alt} sedute` : ''}`);
@@ -180,19 +223,19 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
       L.push(`- Sede di adesso: ${P.venue || 'a casa di Morena, a Modena, indirizzo via WhatsApp, nessuna iscrizione'}`);
       L.push(`- Seconda sede o da quando cambia: ${P.venue_next || 'da gennaio contiamo di avere lo studio e le sedute si spostano lì'}`);
       L.push(`- Pagamento: ${P.payment || 'seduta per seduta o in un\'unica soluzione'}`);
-      L.push(`- con_esercizi: ${P.with_exercises ? 'vero' : 'falso'}`);
+      L.push('- Proposta senza esercizi (gli esercizi vanno nella scheda a parte)');
       L.push(`- Disponibilità della persona: ${P.free_days || 'non indicate'}`);
       if (P.notes) L.push(`\nNOTE DI MORENA O DI DAVIDE\n${P.notes}`);
     }
     if (P.extra) L.push(`\nINDICAZIONI IN PIÙ PER QUESTA PROPOSTA\n${P.extra}`);
-    L.push('', 'Scrivi ora il JSON della proposta.');
+    L.push('', kind === 'scheda' ? 'Scrivi ora il JSON della scheda.' : 'Scrivi ora il JSON della proposta.');
     return L.join('\n');
   }
 
   /* ---------------- chiamata al servizio ---------------- */
   async function generate(kind, params, data) {
     const cfg = window.AREA_CONFIG || {};
-    const body = { system: systemPrompt(kind), user: userPrompt(kind, params, data), schema: SCHEMA, effort: 'high' };
+    const body = { system: systemPrompt(kind), user: userPrompt(kind, params, data), schema: kind === 'scheda' ? SCHEMA_SCHEDA : SCHEMA, effort: 'high' };
     if (window.Api && Api.mode === 'demo') { await new Promise(r => setTimeout(r, 600)); return { result: sample(kind, params, data), demo: true }; }
     if (!cfg.aiEndpoint) throw Object.assign(new Error('Il servizio dell\'assistente non è ancora attivo: vedi chepostura/worker/LEGGIMI.md.'), { userMessage: 'Il servizio dell\'assistente non è ancora attivo: manca l\'indirizzo in config.js (aiEndpoint). Le istruzioni sono in chepostura/worker/LEGGIMI.md.' });
     const token = await Api.accessToken();
@@ -282,6 +325,24 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
     const name = (String(data || '').match(/Nome di battesimo: (\S+)/) || [])[1] || 'Maria';
     const note = { type: 'note', label: '', text: DISC1 + ' ' + DISC2, items: [], columns: [], rows: [] };
     const blk = (type, o) => ({ type, label: '', text: '', items: [], columns: [], rows: [], ...o });
+    if (kind === 'scheda') return {
+      brief: { profile: `Scheda di ${name}: 6 esercizi in 2 sezioni, come scritti da Morena.`, plan: 'Testi e dosi riprodotti identici; un disegno per esercizio.', why: 'Esempio della versione dimostrativa.', red_flags: [], questions: [], choices: ['Ponte: ho interpretato la posizione delle braccia lungo i fianchi.'] },
+      title: 'Scheda esercizi', subtitle: `Per ${name}: 3 volte a settimana, 20 minuti.`, footer: `Che Postura! · Scheda esercizi · ${name}`, author: 'Dott.ssa Morena Anastasi', date: longDate(new Date().toISOString()),
+      intro: [{ label: 'Come usarla', text: 'Fai gli esercizi nell\'ordine scritto, senza fretta. Respira sempre.' }, { label: 'Quando fermarsi', text: 'Se un esercizio dà dolore acuto o formicolio, fermati e scrivimi.' }],
+      sections: [
+        { title: 'Riscaldamento', exercises: [
+          { name: 'Gatto e mucca', dose: '2 x 8', description: 'A quattro zampe, arrotonda la schiena verso l\'alto espirando, poi inarcala dolcemente inspirando.', figure: { start: 'cat', end: 'cow', arrow: 'right', label: '' } },
+          { name: 'Ponte', dose: '3 x 10, tieni 3 secondi', description: 'Supino con le ginocchia piegate, solleva il bacino fino ad avere spalle, anche e ginocchia in linea. Scendi lento.', figure: { start: 'bridge_down', end: 'bridge_up', arrow: 'up', label: '' } },
+          { name: 'Bird dog', dose: '2 x 6 per lato', description: 'A quattro zampe, allunga un braccio avanti e la gamba opposta indietro senza muovere il bacino.', figure: { start: 'quadruped', end: 'bird_dog', arrow: 'right', label: '' } }
+        ] },
+        { title: 'Forza', exercises: [
+          { name: 'Squat alla sedia', dose: '3 x 10', description: 'Davanti alla sedia, scendi come per sederti sfiorando la seduta senza sederti, poi risali spingendo coi talloni.', figure: { start: 'sit_to_stand_up', end: 'chair_stand', arrow: 'down', label: 'senza sederti' } },
+          { name: 'Rematore con elastico', dose: '3 x 12', description: 'Elastico agganciato davanti all\'altezza del petto. Tira i gomiti indietro stringendo le scapole, torna lento.', figure: { start: 'row_start', end: 'row_end', arrow: 'back', label: '' } },
+          { name: 'Plank su avambracci', dose: '3 x 20-30 secondi', description: 'Gomiti sotto le spalle, corpo in linea, pancia attiva. Non lasciar cadere il bacino.', figure: { start: 'plank_forearms', end: '', arrow: '', label: 'su avambracci' } }
+        ] }
+      ],
+      notes: 'Le misure posturali sono misure, non diagnosi: la diagnosi è di competenza medica. Trattamenti e attività motoria non sostituiscono le terapie del medico.'
+    };
     if (kind === 'morena') return {
       brief: { profile: 'Impiegata, lombalgia saltuaria, nessun infortunio; 3 giorni a settimana da 30 minuti.', plan: '3 sedute da un\'ora, una a settimana; poi si decide se proseguire con altre 2.', why: 'Il fastidio si lega alle ore da seduta e a poca forza di sostegno: tre sedute bastano per calmare, insegnare a sostenersi e caricare.', red_flags: [], questions: ['Ha davvero manubri a casa o solo il tappetino?'], choices: ['Ho ipotizzato le sedute al martedì, il primo giorno libero indicato.'] },
       title: 'Sedute con Morena', subtitle: `Per stare seduta senza fastidio e sentirti più forte, ${name}.`, footer: `Che Postura! · Sedute con Morena · Proposta per ${name}`,
@@ -307,5 +368,5 @@ Se con_esercizi e' vero, aggiungi dopo la pagina 5: "La settimana tipo" (table c
     };
   }
 
-  window.CPProp = { KINDS, SCHEMA, systemPrompt, userPrompt, gather, generate, renderHtml, applyEdits, CSS, sample, firstName };
+  window.CPProp = { KINDS, SCHEMA, SCHEMA_SCHEDA, systemPrompt, userPrompt, gather, generate, renderHtml, applyEdits, CSS, sample, firstName };
 })();

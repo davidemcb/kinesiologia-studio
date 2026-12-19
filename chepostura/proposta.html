@@ -44,6 +44,7 @@
 <script src="config.js"></script>
 <script src="api.js"></script>
 <script src="movimento.js"></script>
+<script src="scheda.js"></script>
 <script src="proposte.js"></script>
 <script>
 (() => {
@@ -68,6 +69,39 @@ function fit() {
 window.addEventListener('resize', fit);
 window.addEventListener('beforeprint', () => { for (const pg of document.querySelectorAll('.pg')) { pg.style.transform = ''; pg.style.marginBottom = ''; } });
 window.addEventListener('afterprint', fit);
+// Scheda esercizi: riempie le pagine A4 misurando l'altezza vera; una riga non si spezza mai, le sezioni che continuano ripetono il titolo con "(segue)".
+function drawScheda(content) {
+  const deck = $('#deck'); deck.innerHTML = '';
+  const r = CPScheda.renderHtml(content);
+  let page = null, body = null, lastTitle = null, titlePending = null, n = 0;
+  const newPage = (first) => {
+    page = document.createElement('section'); page.className = 'pg'; n++;
+    page.innerHTML = (first ? r.head + r.intro : '') + '<div class="pbody"></div>' + r.foot;
+    deck.appendChild(page); body = page.querySelector('.pbody');
+    if (!first && lastTitle) { const h = document.createElement('h2'); h.className = 'sect cont'; h.textContent = lastTitle; body.appendChild(h); }
+  };
+  const overflow = () => page.scrollHeight > page.clientHeight + 1;
+  newPage(true);
+  const add = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); const el = t.content.firstElementChild; body.appendChild(el); return el; };
+  for (const row of r.rows) {
+    if (row.kind === 'title') {
+      const el = add(row.html); lastTitle = row.title; titlePending = el;
+      if (overflow()) { el.remove(); newPage(false); body.innerHTML = ''; body.appendChild(el); titlePending = el; }
+      continue;
+    }
+    const el = add(row.html);
+    if (overflow()) {
+      el.remove();
+      const carry = titlePending && titlePending.parentNode === body ? titlePending : null; if (carry) carry.remove();
+      newPage(false);
+      if (carry) { body.innerHTML = ''; body.appendChild(carry); }
+      body.appendChild(el);
+    }
+    titlePending = null;
+  }
+  if (r.notes) { const el = add(r.notes); if (overflow()) { el.remove(); lastTitle = null; newPage(false); body.appendChild(el); } }
+  const pages = deck.querySelectorAll('.pg'); pages.forEach((pg, i) => { pg.querySelector('.pn').textContent = `${i + 1} / ${pages.length}`; });
+}
 async function boot() {
   $('#print').addEventListener('click', () => window.print());
   $('#oLand').addEventListener('click', () => orient('land')); $('#oPort').addEventListener('click', () => orient('port'));
@@ -82,15 +116,17 @@ async function boot() {
     if (!row) throw new Error('Proposta non trovata.');
     $('#back').href = ses.role === 'admin' ? 'index.html#p-' + row.patient_id : 'index.html';
     document.title = (row.title || 'Proposta') + ' · Che Postura';
-    const draw = () => { $('#deck').innerHTML = CPProp.renderHtml(row.content || {}); fit(); };
-    $('#deck').innerHTML = CPProp.renderHtml(row.content || {});
+    const isSched = row.kind === 'scheda';
+    const draw = () => { if (isSched) drawScheda(row.content || {}); else $('#deck').innerHTML = CPProp.renderHtml(row.content || {}); fit(); };
+    if (isSched) { $('#oLand').hidden = true; $('#oPort').hidden = true; $('#deck').classList.remove('deck', 'land', 'port'); $('#deck').classList.add('sched'); const st = document.createElement('style'); st.textContent = CPScheda.CSS; document.head.appendChild(st); }
+    draw();
     $('#msg').remove();
     if (ses.role === 'admin') {
       const deck = $('#deck'), note = document.createElement('p'); note.className = 'msg'; note.hidden = true; $('#deckWrap').before(note);
       const setEditing = on => {
         deck.classList.toggle('editing', on);
         for (const el of deck.querySelectorAll('[data-p]')) el.contentEditable = on ? 'plaintext-only' : 'false';
-        $('#edit').hidden = on; $('#save').hidden = !on; $('#cancel').hidden = !on; $('#print').hidden = on; $('#oLand').hidden = on; $('#oPort').hidden = on;
+        $('#edit').hidden = on; $('#save').hidden = !on; $('#cancel').hidden = !on; $('#print').hidden = on; $('#oLand').hidden = on || isSched; $('#oPort').hidden = on || isSched;
         note.hidden = !on; note.textContent = on ? 'Tocca un testo e correggilo. Poi "Salva le modifiche".' : '';
       };
       $('#edit').hidden = false;
@@ -110,7 +146,7 @@ async function boot() {
     }
     let o = 'land'; try { o = localStorage.getItem('cp-prop-orient') || o; } catch (e) {}
     if (window.innerWidth < 700 && !localStorage.getItem('cp-prop-orient')) o = 'port';
-    orient(o);
+    if (isSched) { $('#pageSize').textContent = '@page { size: A4 portrait; margin: 0; }'; fit(); } else orient(o);
   } catch (e) { $('#msg').textContent = e.userMessage || e.message || 'Non riesco ad aprire la proposta.'; }
 }
 boot();
