@@ -8,7 +8,13 @@
   const PCOLS0 = 'id,full_name,birth,phone,email,consent_date,notes,user_id,code_created_at,created_at,updated_at,phase,phase_since,profile,studio';
   // "issues" (problematiche principali) e' una colonna aggiunta dopo: se in Supabase non c'e' ancora, si rilegge senza.
   let PCOLS = PCOLS0 + ',issues';
-  const pcheck = async run => { let r = await run(PCOLS); if (r.error && /issues/.test(r.error.message || '')) { PCOLS = PCOLS0; r = await run(PCOLS); } return check(r); };
+  // Se la colonna "issues" non esiste ancora in Supabase, riprova senza.
+  const pcheck = async run => {
+    let r = await run(PCOLS);
+    if (r.error && /issues/.test(r.error.message || '')) { PCOLS = PCOLS0; r = await run(PCOLS); }
+    if (r.error) throw err(r.error.message || 'Errore del database');
+    return r.data;
+  };
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
   const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
