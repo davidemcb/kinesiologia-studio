@@ -5,7 +5,10 @@
   'use strict';
   const CFG = window.AREA_CONFIG || {};
   const ONLINE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
-  const PCOLS = 'id,full_name,birth,phone,email,consent_date,notes,user_id,code_created_at,created_at,updated_at,phase,phase_since,profile,studio';
+  const PCOLS0 = 'id,full_name,birth,phone,email,consent_date,notes,user_id,code_created_at,created_at,updated_at,phase,phase_since,profile,studio';
+  // "issues" (problematiche principali) e' una colonna aggiunta dopo: se in Supabase non c'e' ancora, si rilegge senza.
+  let PCOLS = PCOLS0 + ',issues';
+  const pcheck = async run => { let r = await run(PCOLS); if (r.error && /issues/.test(r.error.message || '')) { PCOLS = PCOLS0; r = await run(PCOLS); } return check(r); };
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
   const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -95,16 +98,16 @@
         return data;
       },
       async listPatients() {
-        const ps = check(await sb.from('patients').select(PCOLS).order('full_name'));
+        const ps = await pcheck(c => sb.from('patients').select(c).order('full_name'));
         const vs = check(await sb.from('visits').select('patient_id,date,plan'));
         const ss = check(await sb.from('sessions').select('patient_id,date,kind'));
         return summarize(ps, vs, ss);
       },
-      async getPatient(id) { return check(await sb.from('patients').select(PCOLS).eq('id', id).single()); },
+      async getPatient(id) { return pcheck(c => sb.from('patients').select(c).eq('id', id).single()); },
       async createPatient(d) {
         const code = newCode();
         const row = { ...d, access_code_hash: await sha256(normCode(code)), code_created_at: new Date().toISOString() };
-        const patient = check(await sb.from('patients').insert(row).select(PCOLS).single());
+        const patient = await pcheck(c => sb.from('patients').insert(row).select(c).single());
         return { patient, code };
       },
       async updatePatient(id, d) { check(await sb.from('patients').update({ ...d, updated_at: new Date().toISOString() }).eq('id', id)); },
@@ -177,7 +180,7 @@
       async accessToken() { const { data: { session } } = await sb.auth.getSession(); return session ? session.access_token : null; },
       async deleteMovement(m) { await removeFolder(`${m.patient_id}/mov/${m.id}`); check(await sb.from('movements').delete().eq('id', m.id)); },
       async backup() {
-        return { esportato: new Date().toISOString(), clienti: check(await sb.from('patients').select(PCOLS)), visite: check(await sb.from('visits').select('*')), sedute: check(await sb.from('sessions').select('*')), movimenti: check(await sb.from('movements').select('*')) };
+        return { esportato: new Date().toISOString(), clienti: await pcheck(c => sb.from('patients').select(c)), visite: check(await sb.from('visits').select('*')), sedute: check(await sb.from('sessions').select('*')), movimenti: check(await sb.from('movements').select('*')) };
       }
     };
   }

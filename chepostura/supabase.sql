@@ -135,6 +135,10 @@ create policy "sedute: quelle condivise" on public.sessions for select
   using (visible_to_patient and patient_id = public.my_patient_id());
 
 -- Video del movimento (squat, camminata...) con l'analisi automatica: angoli, simmetrie, grafico
+-- Problematiche principali della persona (riquadro in cima alla scheda): [{text, status: aperta|meglio|risolta, since, updated, note}]
+alter table public.patients add column if not exists issues jsonb not null default '[]';
+grant select (issues) on public.patients to authenticated;
+
 create table if not exists public.movements (
   id uuid primary key default gen_random_uuid(),
   patient_id uuid not null references public.patients (id) on delete cascade,
@@ -190,7 +194,7 @@ grant execute on function public.is_admin(), public.my_patient_id(), public.my_a
 
 -- Il codice di accesso (cifrato) non si legge da nessuna pagina: si puo' solo scrivere
 revoke select on public.patients from anon, authenticated;
-grant select (id, full_name, birth, phone, email, consent_date, notes, user_id, code_created_at, created_at, updated_at, phase, phase_since, profile, studio)
+grant select (id, full_name, birth, phone, email, consent_date, notes, user_id, code_created_at, created_at, updated_at, phase, phase_since, profile, studio, issues)
   on public.patients to authenticated;
 
 -- Primo accesso del paziente: collega il suo account alla scheda con il codice dato dallo studio
