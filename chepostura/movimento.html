@@ -10,17 +10,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   :root {
-    --bg: #F4F3EC; --surface: #FFFFFF; --surface-2: #ECEDE3; --ink: #22302B; --muted: #5C6B64; --line: #DDE0D2;
-    --brand: #2F5D51; --brand-ink: #F2F7F3; --brand-soft: #E2ECE5; --accent: #C98632;
-    --danger: #AC4530; --danger-soft: #F4E2DC; --warn-soft: #F6ECD9; --ok: #3E7A5E; --ok-soft: #DFEDE4;
+    /* Stessi colori del sito chepostura (stile.css): verde, verde scuro, crema, carta, sabbia, arancio. */
+    --verde-scuro: #24493F; --arancio-chiaro: #F2A46C; --crema: #F6F3EA;
+    --bg: #F6F3EA; --surface: #FDFCF8; --surface-2: #ECE8DA; --ink: #22302B; --muted: #5C6B64; --line: #DDD9C9;
+    --brand: #2F5D51; --brand-ink: #F6F3EA; --brand-soft: #E3ECE6; --accent: #E8742A; --warn-soft: #FBE7D8;
+    --danger: #A6522E; --danger-soft: #F4E2DC; --ok: #3E7A5E; --ok-soft: #DFEDE4;
     --font-display: 'Fraunces', Georgia, serif; --font-body: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif; --font-data: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141A17; --surface: #1D2521; --surface-2: #242D28; --ink: #E8ECE6; --muted: #9AA79F; --line: #2E3833;
-      --brand: #7FB5A3; --brand-ink: #10201A; --brand-soft: #24352E; --accent: #DFA24C; --warn-soft: #3A3020;
-      --danger: #E07A62; --danger-soft: #3A2521; --ok: #72B894; --ok-soft: #1F3329; color-scheme: dark;
-    }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.45; }
