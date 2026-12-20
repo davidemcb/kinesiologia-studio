@@ -41,8 +41,12 @@ Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiu
 
 In cima alla scheda, sotto l'anagrafica: le 2-4 cose per cui la persona è
 venuta, ognuna con stato (aperta, in miglioramento, risolta), data, nota.
-Si aggiornano seduta dopo seduta; "Prendi dalla visita" le ricava dai
-risultati dell'ultima valutazione. Le aperte compaiono anche nell'area del
+Si aggiornano seduta dopo seduta. Non vanno scritte a mano per forza:
+quando la scheda nasce dal questionario, la risposta a "cosa ti porta"
+diventa la prima problematica; **Ricava da questionario e sedute** chiede
+all'assistente di leggere questionario, note, visite e sedute e propone
+le problematiche (e gli aggiornamenti di stato), da confermare con una
+spunta; "Prendi dalla visita" copia i risultati dell'ultima valutazione. Le aperte compaiono anche nell'area del
 cliente ("Su cosa stiamo lavorando") e l'assistente le legge per le
 proposte. Colonna `issues` di `patients` (in `supabase.sql`).
 

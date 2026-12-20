@@ -262,9 +262,9 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
   }
 
   /* ---------------- chiamata al servizio ---------------- */
-  async function generate(kind, params, data) {
+  async function generate(kind, params, data, custom) {
     const cfg = window.AREA_CONFIG || {};
-    const body = { system: systemPrompt(kind), user: userPrompt(kind, params, data), schema: kind === 'scheda' ? SCHEMA_SCHEDA : SCHEMA, effort: 'high' };
+    const body = custom || { system: systemPrompt(kind), user: userPrompt(kind, params, data), schema: kind === 'scheda' ? SCHEMA_SCHEDA : SCHEMA, effort: 'high' };
     if (window.Api && Api.mode === 'demo') { await new Promise(r => setTimeout(r, 600)); return { result: sample(kind, params, data), demo: true }; }
     if (!cfg.aiEndpoint) throw Object.assign(new Error('Il servizio dell\'assistente non è ancora attivo: vedi chepostura/worker/LEGGIMI.md.'), { userMessage: 'Il servizio dell\'assistente non è ancora attivo: manca l\'indirizzo in config.js (aiEndpoint). Le istruzioni sono in chepostura/worker/LEGGIMI.md.' });
     const token = await Api.accessToken();
@@ -431,5 +431,36 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
     };
   }
 
-  window.CPProp = { KINDS, SCHEMA, SCHEMA_SCHEDA, systemPrompt, userPrompt, gather, generate, renderHtml, applyEdits, media, resolveMedia, CSS, sample, firstName };
+  /* ---------------- problematiche principali: ricavate da questionario, visite e sedute ---------------- */
+  const SCHEMA_ISSUES = {
+    type: 'object', additionalProperties: false, required: ['issues'],
+    properties: { issues: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'status', 'note', 'source'], properties: {
+      text: { type: 'string', description: 'La problematica, in 3-10 parole, come la direbbe la persona: cosa fa male o cosa non riesce a fare, dove, quando' },
+      status: { type: 'string', enum: ['aperta', 'meglio', 'risolta'] },
+      note: { type: 'string', description: 'Com\'è adesso, in una riga (es. "dopo la 2ª seduta 3/10, resta al mattino"); vuota se non si sa' },
+      source: { type: 'string', description: 'Da dove viene: questionario, visita del …, seduta del …' } } } } }
+  };
+  const ISSUES_SYSTEM = `Lavori per lo studio "Che Postura!" (Dott. Davide Scuderi, kinesiologo e massoterapista posturologo, e Morena Anastasi, movimento).
+Dai dati della scheda di una persona ricavi le sue PROBLEMATICHE PRINCIPALI: le 2-5 cose per cui è venuta e su cui lo studio lavora.
+Regole:
+- Una problematica = una frase corta in italiano semplice (3-10 parole), senza termini tecnici: "Dolore lombare a fine giornata", "Non riesce a stare seduta più di 30 minuti", "Formicolio alla mano destra di notte". Niente diagnosi, niente nomi di muscoli.
+- Prendile dal questionario e dalle note dello studio ("cosa ti porta", dolori, limitazioni, obiettivi), poi dalla visita e dalle sedute. Non inventare.
+- Lo stato: "aperta" se non ci sono notizie di miglioramento; "meglio" se dalle sedute più recenti risulta che va meglio; "risolta" solo se è scritto chiaramente che non c'è più.
+- Se nella scheda ci sono già problematiche segnate dallo studio, NON riscriverle: ripetile con lo stesso identico testo e aggiorna solo stato e nota se le sedute dicono qualcosa di nuovo; aggiungi solo quelle che mancano davvero.
+- Ordina dalla più importante.`;
+  async function suggestIssues(p, vs, ss, ms) {
+    const data = gather(p, vs, ss, ms);
+    if (window.Api && Api.mode === 'demo') {
+      await new Promise(r => setTimeout(r, 500));
+      const out = [];
+      const m = /cosa ti porta[^:]*:\s*([^\n]+)/i.exec(p.notes || ''); if (m) out.push({ text: m[1].trim().replace(/\.$/, '').slice(0, 80), status: 'aperta', note: '', source: 'questionario' });
+      for (const f of ((vs || [])[0] || {}).findings || []) if (f.title) out.push({ text: f.title, status: 'aperta', note: '', source: 'visita del ' + longDate(vs[0].date) });
+      if (!out.length) out.push({ text: 'Dolore lombare a fine giornata', status: 'aperta', note: '', source: 'esempio' });
+      return out;
+    }
+    const d = await generate('issues', null, data, { system: ISSUES_SYSTEM, user: `Oggi è ${longDate(new Date().toISOString())}.\n\nDATI DELLA PERSONA (dalla scheda)\n${data}\n\nRicava le problematiche principali.`, schema: SCHEMA_ISSUES, effort: 'medium' });
+    return (d.result && d.result.issues) || [];
+  }
+
+  window.CPProp = { KINDS, SCHEMA, SCHEMA_SCHEDA, systemPrompt, userPrompt, gather, generate, suggestIssues, renderHtml, applyEdits, media, resolveMedia, CSS, sample, firstName };
 })();

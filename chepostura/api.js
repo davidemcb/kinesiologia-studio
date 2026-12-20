@@ -113,7 +113,9 @@
       async createPatient(d) {
         const code = newCode();
         const row = { ...d, access_code_hash: await sha256(normCode(code)), code_created_at: new Date().toISOString() };
-        const patient = await pcheck(c => sb.from('patients').insert(row).select(c).single());
+        let patient;
+        try { patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); }
+        catch (e) { if (!/issues/.test(e.message || '') || !('issues' in row)) throw e; delete row.issues; patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); }
         return { patient, code };
       },
       async updatePatient(id, d) { check(await sb.from('patients').update({ ...d, updated_at: new Date().toISOString() }).eq('id', id)); },
