@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#24493F">
 <title>Che Postura · Kinesiologia Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,42 +12,35 @@
 <style>
   /* Layout: area riservata dello studio. Barra in alto, colonna centrale di schede; stessi colori e caratteri dell'app dello studio. */
   :root {
-    --bg: #F4F3EC; --surface: #FFFFFF; --surface-2: #ECEDE3; --ink: #22302B; --muted: #5C6B64; --line: #DDE0D2;
-    --brand: #2F5D51; --brand-ink: #F2F7F3; --brand-soft: #E2ECE5; --accent: #C98632; --warn-soft: #F6ECD9;
-    --danger: #AC4530; --danger-soft: #F4E2DC; --ok: #3E7A5E; --ok-soft: #DFEDE4;
+    /* Stessi colori del sito chepostura (stile.css): verde, verde scuro, crema, carta, sabbia, arancio. */
+    --verde-scuro: #24493F; --arancio-chiaro: #F2A46C; --crema: #F6F3EA;
+    --bg: #F6F3EA; --surface: #FDFCF8; --surface-2: #ECE8DA; --ink: #22302B; --muted: #5C6B64; --line: #DDD9C9;
+    --brand: #2F5D51; --brand-ink: #F6F3EA; --brand-soft: #E3ECE6; --accent: #E8742A; --warn-soft: #FBE7D8;
+    --danger: #A6522E; --danger-soft: #F4E2DC; --ok: #3E7A5E; --ok-soft: #DFEDE4;
     --font-display: 'Fraunces', Georgia, serif; --font-body: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif; --font-data: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141A17; --surface: #1D2521; --surface-2: #242D28; --ink: #E8ECE6; --muted: #9AA79F; --line: #2E3833;
-      --brand: #7FB5A3; --brand-ink: #10201A; --brand-soft: #24352E; --accent: #DFA24C; --warn-soft: #3A3020;
-      --danger: #E07A62; --danger-soft: #3A2521; --ok: #72B894; --ok-soft: #1F3329; color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141A17; --surface: #1D2521; --surface-2: #242D28; --ink: #E8ECE6; --muted: #9AA79F; --line: #2E3833;
-    --brand: #7FB5A3; --brand-ink: #10201A; --brand-soft: #24352E; --accent: #DFA24C; --warn-soft: #3A3020;
-    --danger: #E07A62; --danger-soft: #3A2521; --ok: #72B894; --ok-soft: #1F3329; color-scheme: dark;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { margin: 0; }
   body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; padding-bottom: env(safe-area-inset-bottom, 0px); }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; color: var(--verde-scuro); }
   h1 { font-size: 1.6rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.02rem; }
   button, input, select, textarea { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   a { color: var(--brand); }
-  .bar { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--verde-scuro); color: var(--crema); padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; }
   .bar-in { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .brand { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
-  .brand small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .78rem; color: var(--muted); }
+  .brand small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .78rem; color: rgba(246, 243, 234, .72); }
+  .brand .bang { color: var(--accent); }
   .bar .sp { flex: 1; }
   .id { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .team { display: flex; flex-shrink: 0; }
-  .team img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .team img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--verde-scuro); box-shadow: 0 0 0 1px rgba(246, 243, 234, .35); }
   .team img + img { margin-left: -12px; }
-  .who { font-size: .88rem; color: var(--muted); }
+  .who { font-size: .88rem; color: rgba(246, 243, 234, .8); }
+  .bar .btn { background: transparent; color: var(--crema); border-color: rgba(246, 243, 234, .45); }
+  .bar .btn:hover { background: rgba(246, 243, 234, .12); border-color: var(--crema); }
   .wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; padding-block: 18px 48px; display: grid; gap: 16px; }
   .demo { background: var(--warn-soft); border-radius: 12px; padding: 10px 14px; font-size: .9rem; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
@@ -202,7 +196,7 @@
 <header class="bar">
   <div class="bar-in">
     <div class="id"><span class="team" aria-hidden="true"><img src="img/davide.jpg" alt=""><img src="img/morena.jpg" alt=""></span>
-    <div class="brand">Che Postura<small>Area riservata · Kinesiologia Studio · Dott. Davide Scuderi · Dott.ssa Morena Anastasi</small></div></div>
+    <div class="brand">Che Postura<span class="bang">!</span><small>Area riservata · Kinesiologia Studio · Dott. Davide Scuderi · Dott.ssa Morena Anastasi</small></div></div>
     <span class="sp"></span>
     <span class="who" id="who"></span>
     <button class="btn" id="btnPw" type="button" hidden title="Cambia password">Password</button>
