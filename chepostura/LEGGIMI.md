@@ -37,6 +37,15 @@ Ogni scheda ha una **fase** (0 ingresso, 1 sblocco, 2 ripristino, 3 consolidamen
 
 Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiunge le tre colonne (`phase`, `phase_since`, `profile`) senza toccare i dati.
 
+## Problematiche principali
+
+In cima alla scheda, sotto l'anagrafica: le 2-4 cose per cui la persona è
+venuta, ognuna con stato (aperta, in miglioramento, risolta), data, nota.
+Si aggiornano seduta dopo seduta; "Prendi dalla visita" le ricava dai
+risultati dell'ultima valutazione. Le aperte compaiono anche nell'area del
+cliente ("Su cosa stiamo lavorando") e l'assistente le legge per le
+proposte. Colonna `issues` di `patients` (in `supabase.sql`).
+
 ## Proposte scritte dall'assistente
 
 Dalla scheda del cliente, **Prepara la proposta**. Due tipi:

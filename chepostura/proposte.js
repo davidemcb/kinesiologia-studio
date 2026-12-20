@@ -196,6 +196,8 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
     if (p.birth) { const age = Math.floor((Date.now() - new Date(p.birth)) / 31557600000); L.push(`Età: ${age} anni`); }
     if (p.profile) L.push(`Profilo già scelto nella scheda: ${p.profile}`);
     if (p.phase != null) L.push(`Fase attuale del percorso: ${p.phase}`);
+    const iss = Array.isArray(p.issues) ? p.issues : [];
+    if (iss.length) L.push(`\nPROBLEMATICHE PRINCIPALI (segnate dallo studio)\n${iss.map(i => `- ${i.text} [${i.status || 'aperta'}${i.since ? ', dal ' + longDate(i.since) : ''}]${i.note ? ' · ' + i.note : ''}`).join('\n')}`);
     if (p.notes) L.push(`\nNOTE DELLO STUDIO E QUESTIONARIO\n${p.notes}`);
     const v = (vs || [])[0];
     if (v) {

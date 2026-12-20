@@ -133,6 +133,9 @@
   .mrow table { font-size: .86rem; } .mrow td, .mrow th { white-space: normal; padding: 5px 8px; }
   .movchart { width: 100%; height: auto; }
   .btn.mic { padding: 6px 12px; font-size: .9rem; }
+  .irow { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; } .irow:first-of-type { border-top: 0; }
+  .itop { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .itext { cursor: text; font-size: 1.02rem; } .inote { margin: 0; }
+  .seg.small button { padding: 4px 10px; font-size: .82rem; } .idone { margin-top: 6px; } .idone summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
   .btn.mic.on { background: #b24f2a; color: #fff; border-color: transparent; animation: pulse 1.2s infinite; }
   @keyframes pulse { 50% { opacity: .6; } }
   tr.flag td { background: var(--warn-soft); }
@@ -713,6 +716,7 @@ async function renderPatient(id) {
     <div class="row">${simple ? '' : '<button class="btn" type="button" id="bCode">Nuovo codice di accesso</button><button class="btn" type="button" id="bEdit">Modifica dati</button><button class="btn danger" type="button" id="bDel">Elimina cliente</button>'}<button class="btn" type="button" id="bView">${simple ? 'Vista completa' : 'Vista semplice'}</button></div>
     <div id="pExtra"></div>
   </div>
+  <div class="card" id="issuesCard"><div class="phero"><div><h2>Problematiche principali</h2><p class="hint">Su cosa stiamo lavorando con ${esc(firstNameOf(p.full_name))}: si aggiornano seduta dopo seduta.</p></div></div><div id="issues"></div></div>
   ${phaseCard(p)}
   <div id="pReport"></div>
   ${lastSessionCard(ss[0])}
@@ -736,6 +740,7 @@ async function renderPatient(id) {
   });
   $('#bView').addEventListener('click', () => { try { localStorage.setItem('cp-vista', simple ? 'completa' : 'semplice'); } catch (e) {} route(); });
   const s2 = $('#bSess2'); if (s2) s2.addEventListener('click', () => { sessionForm($('#sessForm'), p, vs[0]); $('#sessForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  drawIssues($('#issues'), p, vs);
   drawMovements($('#mlist'), ms, true);
   drawProposals($('#plist'), ps, true);
   if (Api.missingTables) $('#plist').insertAdjacentHTML('beforebegin', '<p class="msg err">In Supabase mancano ancora le tabelle nuove (video e proposte): va eseguito il codice di supabase.sql nell\'editor SQL. Fino ad allora salvare non funziona.</p>');
@@ -1075,10 +1080,57 @@ async function renderMyArea() {
   if (last) { fillPhotos($('#ph'), last); const b = $('#bLastPdf'); if (b) b.addEventListener('click', () => openPdf(last)); }
   const vl = $('#vlist'); if (vl) for (const v of vs) vl.appendChild(visitRow(v, false));
   if (ss.length) { const c = h('<div class="card"><h2>Le tue sedute</h2><div class="vlist"></div></div>'); app.appendChild(c); drawSessions(c.querySelector('.vlist'), ss, false); }
+  const openIssues = (Array.isArray(p.issues) ? p.issues : []).filter(i => i.status !== 'risolta');
+  if (openIssues.length) app.appendChild(h(`<div class="card"><h2>Su cosa stiamo lavorando</h2><ul class="plain">${openIssues.map(i => `<li><b>${esc(i.text)}</b>${i.status === 'meglio' ? ' <span class="pill">in miglioramento</span>' : ''}</li>`).join('')}</ul></div>`));
   const pv = ps.filter(x => x.visible_to_patient);
   if (pv.length) { const c = h('<div class="card"><h2>Le tue proposte</h2><div class="vlist"></div></div>'); app.appendChild(c); drawProposals(c.querySelector('.vlist'), pv, false); }
   const mv = ms.filter(m => m.visible_to_patient);
   if (mv.length) { const c = h('<div class="card"><h2>I tuoi video del movimento</h2><p class="hint">Con le misure fatte dal programma. Sono indizi, non diagnosi.</p><div class="vlist"></div></div>'); app.appendChild(c); drawMovements(c.querySelector('.vlist'), mv, false); }
+}
+
+/* ---------------- problematiche principali ---------------- */
+const ISSUE_ST = { aperta: ['Aperta', 'warn'], meglio: ['In miglioramento', ''], risolta: ['Risolta', 'ok'] };
+const firstNameOf = full => String(full || '').trim().split(/\s+/)[0] || '';
+function drawIssues(box, p, vs) {
+  const list = Array.isArray(p.issues) ? p.issues : [];
+  const open = list.filter(i => i.status !== 'risolta'), done = list.filter(i => i.status === 'risolta');
+  const row = (i, k) => `<div class="irow" data-k="${k}"><div class="itop"><span class="pill ${ISSUE_ST[i.status || 'aperta'][1]}">${ISSUE_ST[i.status || 'aperta'][0]}</span><b class="itext" title="Tocca per correggere">${esc(i.text)}</b><span class="hint">${i.since ? 'dal ' + itDate(i.since) : ''}${i.updated && i.updated !== i.since ? ' · aggiornata il ' + itDate(i.updated) : ''}</span></div>
+      ${i.note ? `<p class="hint inote">${esc(i.note)}</p>` : ''}
+      <div class="row"><div class="seg small">${Object.entries(ISSUE_ST).map(([st, [lab]]) => `<button type="button" data-st="${st}" aria-pressed="${(i.status || 'aperta') === st}">${lab}</button>`).join('')}</div><button class="btn" type="button" data-a="note">${i.note ? 'Cambia nota' : 'Aggiungi nota'}</button><button class="btn danger" type="button" data-a="del">Togli</button></div></div>`;
+  box.innerHTML = `${list.length ? '' : '<p class="empty">Nessuna problematica segnata. Scrivi le 2-4 cose principali per cui la persona è venuta: dolore, zona, da quanto, cosa non riesce a fare.</p>'}
+    ${open.map((i) => row(i, list.indexOf(i))).join('')}
+    ${done.length ? `<details class="idone"><summary>${done.length} risolt${done.length === 1 ? 'a' : 'e'}</summary>${done.map(i => row(i, list.indexOf(i))).join('')}</details>` : ''}
+    <div class="row" style="margin-top:8px"><input id="iNew" type="text" placeholder="Nuova problematica, es. dolore lombare a fine giornata" style="flex:1;min-width:200px"><button class="btn mic" type="button" data-mic="iNew">🎤</button><button class="btn primary" type="button" id="iAdd">Aggiungi</button>${(vs[0] && (vs[0].findings || []).length) ? '<button class="btn" type="button" id="iFromVisit">Prendi dalla visita</button>' : ''}</div>
+    <p class="hint" id="iMsg"></p>`;
+  const save = async (next, msg) => {
+    try { await Api.updatePatient(p.id, { issues: next }); p.issues = next; drawIssues(box, p, vs); if (msg) say(msg); }
+    catch (e) { $('#iMsg').textContent = /issues/.test(e.message || '') ? 'In Supabase manca ancora la colonna "issues": va eseguito il codice in supabase.sql.' : (e.message || 'Non ho potuto salvare.'); }
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  const add = text => { if (!text) return; save([...list, { text, status: 'aperta', since: today, updated: today, note: '' }]); };
+  $('#iAdd').addEventListener('click', () => add($('#iNew').value.trim()));
+  $('#iNew').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); add($('#iNew').value.trim()); } });
+  box.querySelectorAll('[data-mic]').forEach(attachMic);
+  const fv = $('#iFromVisit'); if (fv) fv.addEventListener('click', () => {
+    const titles = (vs[0].findings || []).map(f => f.title).filter(t => t && !list.some(i => i.text.toLowerCase() === t.toLowerCase()));
+    if (!titles.length) { $('#iMsg').textContent = 'Le problematiche della visita ci sono già.'; return; }
+    save([...list, ...titles.map(text => ({ text, status: 'aperta', since: vs[0].date, updated: today, note: 'dalla visita del ' + itDate(vs[0].date) }))], `${titles.length} problematiche prese dalla visita.`);
+  });
+  box.querySelectorAll('.irow').forEach(r => {
+    const k = +r.dataset.k, i = list[k];
+    r.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => { if (i.status === b.dataset.st) return; const next = list.map((x, j) => j === k ? { ...x, status: b.dataset.st, updated: today } : x); save(next); }));
+    r.querySelector('.itext').addEventListener('click', () => {
+      const inp = h(`<input type="text" value="${esc(i.text)}" style="flex:1">`); r.querySelector('.itext').replaceWith(inp); inp.focus();
+      const done = () => { const t = inp.value.trim(); if (t && t !== i.text) save(list.map((x, j) => j === k ? { ...x, text: t, updated: today } : x)); else drawIssues(box, p, vs); };
+      inp.addEventListener('blur', done); inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') inp.blur(); if (ev.key === 'Escape') { inp.value = i.text; inp.blur(); } });
+    });
+    r.querySelector('[data-a=note]').addEventListener('click', () => {
+      const f = h(`<div class="row" style="width:100%"><input type="text" value="${esc(i.note || '')}" placeholder="es. dopo la 2ª seduta scende a 3/10; resta al mattino" style="flex:1;min-width:200px"><button class="btn primary" type="button">Salva</button></div>`);
+      r.appendChild(f); const inp = f.querySelector('input'); inp.focus();
+      f.querySelector('button').addEventListener('click', () => save(list.map((x, j) => j === k ? { ...x, note: inp.value.trim(), updated: today } : x)));
+    });
+    r.querySelector('[data-a=del]').addEventListener('click', () => save(list.filter((_, j) => j !== k), 'Problematica tolta.'));
+  });
 }
 
 /* ---------------- dettatura col microfono ---------------- */
