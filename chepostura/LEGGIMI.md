@@ -37,6 +37,15 @@ Ogni scheda ha una **fase** (0 ingresso, 1 sblocco, 2 ripristino, 3 consolidamen
 
 Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiunge le tre colonne (`phase`, `phase_since`, `profile`) senza toccare i dati.
 
+## Come ci ha conosciuto
+
+In cima alla scheda cliente, sotto il nome: il canale (passaparola, Google,
+Instagram/Facebook, medico, Morena Energy, volantino, sito, già cliente,
+altro) e un dettaglio libero (da chi). Si cambia con "cambia" o da
+"Modifica dati"; dal questionario si compila da solo con la risposta a
+"Come ci hai conosciuto?". Colonne `referral` e `referral_who` di
+`patients` (in `supabase.sql`).
+
 ## Problematiche principali
 
 In cima alla scheda, sotto l'anagrafica: le 2-4 cose per cui la persona è

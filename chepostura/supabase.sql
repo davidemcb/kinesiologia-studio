@@ -138,6 +138,10 @@ create policy "sedute: quelle condivise" on public.sessions for select
 -- Problematiche principali della persona (riquadro in cima alla scheda): [{text, status: aperta|meglio|risolta, since, updated, note}]
 alter table public.patients add column if not exists issues jsonb not null default '[]';
 grant select (issues) on public.patients to authenticated;
+-- Come ci ha conosciuto (canale + dettaglio, es. chi lo ha mandato)
+alter table public.patients add column if not exists referral text;
+alter table public.patients add column if not exists referral_who text;
+grant select (referral, referral_who) on public.patients to authenticated;
 
 create table if not exists public.movements (
   id uuid primary key default gen_random_uuid(),
@@ -194,7 +198,7 @@ grant execute on function public.is_admin(), public.my_patient_id(), public.my_a
 
 -- Il codice di accesso (cifrato) non si legge da nessuna pagina: si puo' solo scrivere
 revoke select on public.patients from anon, authenticated;
-grant select (id, full_name, birth, phone, email, consent_date, notes, user_id, code_created_at, created_at, updated_at, phase, phase_since, profile, studio, issues)
+grant select (id, full_name, birth, phone, email, consent_date, notes, user_id, code_created_at, created_at, updated_at, phase, phase_since, profile, studio, issues, referral, referral_who)
   on public.patients to authenticated;
 
 -- Primo accesso del paziente: collega il suo account alla scheda con il codice dato dallo studio

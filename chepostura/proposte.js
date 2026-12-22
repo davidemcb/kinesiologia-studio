@@ -195,6 +195,7 @@ ${window.CPScheda ? CPScheda.poseList() : ''}`;
     L.push(`Nome di battesimo: ${firstName(p.full_name)}`);
     if (p.birth) { const age = Math.floor((Date.now() - new Date(p.birth)) / 31557600000); L.push(`Età: ${age} anni`); }
     if (p.profile) L.push(`Profilo già scelto nella scheda: ${p.profile}`);
+    if (p.referral || p.referral_who) L.push(`Come ci ha conosciuto: ${[(window.REFERRALS || {})[p.referral] || p.referral, p.referral_who].filter(Boolean).join(' · ')}`);
     if (p.phase != null) L.push(`Fase attuale del percorso: ${p.phase}`);
     const iss = Array.isArray(p.issues) ? p.issues : [];
     if (iss.length) L.push(`\nPROBLEMATICHE PRINCIPALI (segnate dallo studio)\n${iss.map(i => `- ${i.text} [${i.status || 'aperta'}${i.since ? ', dal ' + longDate(i.since) : ''}]${i.note ? ' · ' + i.note : ''}`).join('\n')}`);

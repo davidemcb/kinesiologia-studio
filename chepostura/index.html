@@ -192,6 +192,7 @@
   .filters { display: flex; gap: 8px; flex-wrap: wrap; }
   .filters select { width: auto; }
 .sugg{background:var(--bg,#f6f6f3);border-radius:10px;padding:8px 10px;margin-top:6px}.srow{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #e3e3dd}.srow:last-of-type{border:0}.srow input{margin-top:4px}
+.ref{margin:6px 0 0;font-size:.95rem}.link{background:none;border:0;padding:0;color:var(--verde-scuro,#1f4d3a);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
 </style>
 <!-- Cloudflare Web Analytics: statistiche di visita anonime, senza cookie -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41707bf035604efe8dce0b233f7348a5"}'></script>
@@ -253,6 +254,12 @@ const studioOf = p => (p && STUDIOS[p.studio] ? p.studio : 'chepostura');
 const me = () => (((S && S.name) || '').startsWith('Morena') ? 'Morena' : 'Davide');
 const canSee = p => { const st = STUDIOS[studioOf(p)]; return !st.owner || st.owner === me(); };
 const studioPill = p => { const k = studioOf(p); return `<span class="pill st-${k}">${esc(STUDIOS[k].name)}</span>`; };
+const REFERRALS = { passaparola: 'Passaparola di amici o parenti', google: 'Ricerca su Google', social: 'Instagram o Facebook', medico: 'Consigliato da un medico o un professionista', morena: 'Morena Energy / palestra', volantino: 'Locandina o volantino', sito: 'Sito Kinesiologia Studio', cliente: 'Già cliente', altro: 'Altro' };
+window.REFERRALS = REFERRALS;
+const referralSelect = (id, cur) => `<select id="${id}"><option value="">Non segnato</option>${Object.entries(REFERRALS).map(([k, v]) => `<option value="${k}"${cur === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+const referralText = p => { const via = REFERRALS[p.referral] || (p.referral ? p.referral : ''); return [via, p.referral_who].filter(Boolean).join(' · '); };
+// Dalla risposta del questionario ("Come ci hai conosciuto?") al canale
+const referralFromAnswer = a => { const t = String(a || '').toLowerCase(); if (!t) return ''; if (/passaparola|amic|parent/.test(t)) return 'passaparola'; if (/google|ricerca/.test(t)) return 'google'; if (/instagram|facebook|social/.test(t)) return 'social'; if (/medic|professionist/.test(t)) return 'medico'; if (/morena|palestra/.test(t)) return 'morena'; if (/locandin|volantin/.test(t)) return 'volantino'; if (/sito/.test(t)) return 'sito'; if (/gi[àa] cliente/.test(t)) return 'cliente'; return 'altro'; };
 const studioSelect = (id, cur) => `<select id="${id}">${Object.entries(STUDIOS).map(([k, st]) => `<option value="${k}"${(cur || 'chepostura') === k ? ' selected' : ''}>${esc(st.name)}</option>`).join('')}</select>`;
 // Richiami: dopo quanti giorni senza contatto un cliente va richiamato, fase per fase
 const RECALL_DAYS = { 0: 14, 1: 14, 2: 21, 3: 21, 4: 120, '4cronico': 60 };
@@ -566,9 +573,11 @@ function patientFields(p = {}) {
     <div class="field"><label class="lbl" for="fe">Email</label><input id="fe" type="email" value="${esc(p.email || '')}"></div>
     <div class="field"><label class="lbl" for="fc">Consenso privacy firmato il</label><input id="fc" type="date" value="${esc(p.consent_date || today())}" required></div>
     <div class="field"><label class="lbl" for="fs">Studio</label>${studioSelect('fs', p.studio)}</div>
+    <div class="field"><label class="lbl" for="fr">Come ci ha conosciuto</label>${referralSelect('fr', p.referral)}</div>
+    <div class="field"><label class="lbl" for="frw">Da chi / dettaglio</label><input id="frw" type="text" value="${esc(p.referral_who || '')}" placeholder="es. mandato da Giulia Rossi"></div>
   </div>`;
 }
-const readFields = () => ({ full_name: $('#fn').value.trim(), birth: $('#fb').value || null, phone: $('#fp').value.trim() || null, email: $('#fe').value.trim() || null, consent_date: $('#fc').value, studio: $('#fs').value });
+const readFields = () => ({ full_name: $('#fn').value.trim(), birth: $('#fb').value || null, phone: $('#fp').value.trim() || null, email: $('#fe').value.trim() || null, consent_date: $('#fc').value, studio: $('#fs').value, referral: $('#fr').value || null, referral_who: $('#frw').value.trim() || null });
 
 function newPatientForm(card) {
   card.hidden = false;
@@ -643,9 +652,10 @@ function importForm(card) {
     const birth = itToIso(answerOf(parsed, 'data di nascita'));
     const phone = answerOf(parsed, 'telefono').replace(/[^\d+ ]/g, '').trim();
     const reason = answerOf(parsed, 'cosa ti porta');
+    const known = answerOf(parsed, 'come ci hai conosciuto'), referral = referralFromAnswer(known);
     const notes = `Questionario${parsed.date ? ' del ' + parsed.date : ''}\n` + parsed.answers.map(x => `${x.q}: ${x.a}`).join('\n');
     card.innerHTML = `<h2>Nuovo cliente dal questionario</h2>
-      ${patientFields({ full_name: name, birth, phone })}
+      ${patientFields({ full_name: name, birth, phone, referral, referral_who: referral === 'altro' ? known : '' })}
       <p class="hint">${age ? `Età dichiarata: ${esc(age)} anni. ` : ''}Controlla data di nascita e telefono: se mancano, si prendono dal modulo di consenso.</p>
       ${reason ? `<div class="field"><span class="lbl">Motivo per cui arriva</span><p style="margin:0;white-space:pre-wrap">${esc(reason)}</p></div>` : ''}
       <div class="field"><label class="lbl" for="qNotes">Note dello studio (risposte del questionario)</label><textarea id="qNotes" rows="6">${esc(notes)}</textarea></div>
@@ -707,6 +717,7 @@ async function renderPatient(id) {
     <div class="phero">
       <div><h1>${esc(p.full_name)}</h1>
         <p class="hint">${simple ? (p.phone ? esc(p.phone) : '') : `${p.birth ? 'Nato/a il ' + itDate(p.birth) + ' · ' : ''}${p.phone ? esc(p.phone) + ' · ' : ''}${p.email ? esc(p.email) + ' · ' : ''}consenso del ${itDate(p.consent_date)}`}</p>
+        <p class="ref" id="refLine"><b>Come ci ha conosciuto:</b> <span id="refTxt">${referralText(p) ? esc(referralText(p)) : '<span class="hint">non segnato</span>'}</span> ${simple ? '' : '<button class="link" type="button" id="refEdit">cambia</button>'}</p>
         <div class="row" style="margin-top:6px">${studioPill(p)}${simple ? '' : (p.user_id ? '<span class="pill ok">Area riservata attiva</span>' : '<span class="pill warn">Il cliente non ha ancora usato il codice</span>')}<label class="hint" style="margin:0">Studio: ${studioSelect('pStudio', p.studio)}</label></div></div>
       ${simple ? '<div class="row"><button class="btn primary big" type="button" id="bSess2">Nuova seduta</button><button class="btn big" type="button" id="bProp2">Prepara la proposta</button></div>' : `<div class="row"><a class="btn primary big" href="analisi.html#p-${esc(p.id)}">Nuova visita</a><button class="btn big" type="button" id="bProp2">Prepara la proposta</button><button class="btn big" type="button" id="bReport">Report PDF</button></div>`}
     </div>
@@ -728,6 +739,15 @@ async function renderPatient(id) {
   <div class="card"><h2>Note dello studio</h2><p class="hint">Visibili solo a Davide e Morena.</p><textarea id="pNotes">${esc(p.notes || '')}</textarea><div class="row"><button class="btn" type="button" id="bNotesMic">🎤 Detta</button><button class="btn" type="button" id="bNotes">Salva note</button><span class="hint" id="nOk"></span></div></div>`;
   bindDemo();
   bindPhaseCard(p);
+  const re = $('#refEdit'); if (re) re.addEventListener('click', () => {
+    const line = $('#refLine');
+    line.innerHTML = `<b>Come ci ha conosciuto:</b> <span class="row" style="display:inline-flex;gap:6px;flex-wrap:wrap">${referralSelect('rSel', p.referral)}<input id="rWho" type="text" value="${esc(p.referral_who || '')}" placeholder="da chi / dettaglio" style="min-width:180px"><button class="btn primary" type="button" id="rOk">Salva</button><button class="btn" type="button" id="rNo">Annulla</button></span><span class="hint" id="rMsg"></span>`;
+    $('#rNo').addEventListener('click', () => route());
+    $('#rOk').addEventListener('click', async () => {
+      try { await Api.updatePatient(p.id, { referral: $('#rSel').value || null, referral_who: $('#rWho').value.trim() || null }); say('Salvato.'); route(); }
+      catch (e) { $('#rMsg').textContent = /referral/.test(e.message || '') ? 'In Supabase mancano le colonne "referral": va eseguito il codice in supabase.sql.' : (e.message || 'Non ho potuto salvare.'); }
+    });
+  });
   $('#pStudio').addEventListener('change', async () => {
     const k = $('#pStudio').value, st = STUDIOS[k];
     if (st.owner && st.owner !== me() && !confirm(`${p.full_name} passa a ${st.name}: lo vedrà solo ${st.owner} e sparirà dal tuo elenco. Confermi?`)) { $('#pStudio').value = studioOf(p); return; }
@@ -755,7 +775,7 @@ async function renderPatient(id) {
   $('#bEdit').addEventListener('click', () => {
     extra.className = 'card';
     extra.innerHTML = `<h3>Modifica dati</h3>${patientFields(p)}<div class="row"><button class="btn primary" type="button" id="eSave">Salva</button></div>`;
-    $('#eSave').addEventListener('click', async () => { await Api.updatePatient(p.id, readFields()); say('Dati aggiornati.'); route(); });
+    $('#eSave').addEventListener('click', async () => { try { await Api.updatePatient(p.id, readFields()); say('Dati aggiornati.'); route(); } catch (e) { say(/referral|issues/.test(e.message || '') ? 'In Supabase mancano colonne nuove: va eseguito il codice in supabase.sql.' : (e.userMessage || e.message), true); route(); } });
   });
   $('#bDel').addEventListener('click', () => {
     extra.className = '';

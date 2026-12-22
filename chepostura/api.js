@@ -7,11 +7,17 @@
   const ONLINE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
   const PCOLS0 = 'id,full_name,birth,phone,email,consent_date,notes,user_id,code_created_at,created_at,updated_at,phase,phase_since,profile,studio';
   // "issues" (problematiche principali) e' una colonna aggiunta dopo: se in Supabase non c'e' ancora, si rilegge senza.
-  let PCOLS = PCOLS0 + ',issues';
-  // Se la colonna "issues" non esiste ancora in Supabase, riprova senza.
+  // Colonne aggiunte dopo: se in Supabase mancano ancora, si legge senza (vedi supabase.sql).
+  let PEXTRA = ['issues', 'referral', 'referral_who'];
+  let PCOLS = PCOLS0 + (PEXTRA.length ? ',' + PEXTRA.join(',') : '');
   const pcheck = async run => {
     let r = await run(PCOLS);
-    if (r.error && /issues/.test(r.error.message || '')) { PCOLS = PCOLS0; r = await run(PCOLS); }
+    for (let i = 0; i < 3 && r.error && PEXTRA.length; i++) {
+      const miss = PEXTRA.filter(c => new RegExp('\\b' + c + '\\b').test(r.error.message || ''));
+      if (!miss.length) break;
+      PEXTRA = PEXTRA.filter(c => !miss.includes(c)); PCOLS = PCOLS0 + (PEXTRA.length ? ',' + PEXTRA.join(',') : '');
+      r = await run(PCOLS);
+    }
     if (r.error) throw err(r.error.message || 'Errore del database');
     return r.data;
   };
@@ -115,7 +121,7 @@
         const row = { ...d, access_code_hash: await sha256(normCode(code)), code_created_at: new Date().toISOString() };
         let patient;
         try { patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); }
-        catch (e) { if (!/issues/.test(e.message || '') || !('issues' in row)) throw e; delete row.issues; patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); }
+        catch (e) { const miss = ['issues', 'referral', 'referral_who'].filter(c => c in row && new RegExp('\\b' + c + '\\b').test(e.message || '')); if (!miss.length) throw e; miss.forEach(c => delete row[c]); patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); }
         return { patient, code };
       },
       async updatePatient(id, d) { check(await sb.from('patients').update({ ...d, updated_at: new Date().toISOString() }).eq('id', id)); },
