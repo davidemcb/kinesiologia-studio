@@ -106,8 +106,6 @@
     .b-cosa .tit { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 600; color: var(--inchiostro); line-height: 1.2; }
     .b-cosa .sedute { font-size: 13px; font-weight: 700; color: #8A5A1C; margin-top: 3px; }
     .b-cosa .des { font-size: 13px; color: var(--muto); margin-top: 10px; line-height: 1.45; }
-    .b-cosa .valore { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #E3CB98; font-size: 12px; font-weight: 700; color: #8A5A1C; text-transform: uppercase; letter-spacing: 0.08em; }
-    .b-cosa .valore b { font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 700; color: var(--inchiostro); letter-spacing: 0; text-transform: none; }
 
     /* le caselle delle sedute: una per seduta, si segnano in studio */
     .b-sed { margin-top: 18px; }
@@ -227,12 +225,41 @@
       .due, .tre { grid-template-columns: 1fr; }
     }
 
+    /* ─── il buono da stampare: cartoncino A5 orizzontale, senza prezzo.
+           Sullo schermo non si vede; in stampa (o "salva in PDF") esce solo lui. ─── */
+    .stampa { display: none; }
     @media print {
-      @page { margin: 12mm; }
-      body { background: #fff; padding: 0; }
-      .intro, .actions, .hint, .editor, .riep, .paga { display: none !important; }
-      .buono { box-shadow: none; border: 1px solid #999; border-radius: 12px; break-inside: avoid; }
-      .b-head, .b-cosa, .b-timbro, .b-codice { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      @page { size: A5 landscape; margin: 8mm; }
+      html, body { background: #fff; padding: 0; min-height: 0; }
+      .wrap { max-width: none; margin: 0; }
+      .intro, .actions, .hint, .editor, .riep, .paga, .buono { display: none !important; }
+      .stampa, .stampa * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .stampa {
+        display: flex; width: 194mm; height: 131mm; overflow: hidden; break-inside: avoid;
+        background: #FBF8F1; color: #1D2B26; border: 1px solid #999; border-radius: 3mm;
+        font-family: 'Instrument Sans', -apple-system, 'Segoe UI', sans-serif;
+      }
+      .st-lato { width: 62mm; flex: none; padding: 9mm 8mm; background: var(--verde); color: #FBF8F1; display: flex; flex-direction: column; justify-content: space-between; }
+      .st-studio { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--oro-chiaro); line-height: 1.5; }
+      .st-fiocco { width: 13mm; height: 13mm; color: var(--oro-chiaro); display: block; margin-bottom: 4mm; }
+      .st-titolo { font-family: 'Fraunces', Georgia, serif; font-size: 34pt; font-weight: 600; line-height: 1.02; }
+      .st-titolo em { font-style: italic; font-weight: 500; color: var(--oro-chiaro); display: block; }
+      .st-dove { font-size: 9.5pt; line-height: 1.5; color: #E6EFE9; }
+      .st-corpo { flex: 1; min-width: 0; padding: 9mm 10mm 8mm; display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; }
+      .st-occhiello { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A5A1C; }
+      .st-tit { font-family: 'Fraunces', Georgia, serif; font-size: 21pt; font-weight: 600; line-height: 1.12; color: var(--verde-scuro); margin-top: 2mm; }
+      .st-sed { font-size: 11.5pt; font-weight: 700; margin-top: 2mm; }
+      .st-des { font-size: 9.5pt; line-height: 1.45; color: #44524C; margin-top: 2mm; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+      .st-nomi { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+      .st-nomi .lbl { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6A64; }
+      .st-nomi .nome { font-family: 'Fraunces', Georgia, serif; font-size: 19pt; font-weight: 600; line-height: 1.2; color: var(--verde-scuro); min-height: 10mm; padding-bottom: 1.5mm; margin-top: 1mm; border-bottom: 1px solid #1D2B26; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .st-msg { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 12pt; line-height: 1.4; color: var(--verde-notte); text-align: center; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+      .st-cod { display: flex; justify-content: space-between; align-items: center; gap: 4mm; background: #E2ECE5; border-radius: 2mm; padding: 2.5mm 4mm; }
+      .st-cod .lbl { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #44524C; }
+      .st-cod b { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 14pt; font-weight: 600; color: var(--verde-scuro); margin-top: 0.5mm; }
+      .st-cod > div:last-child { text-align: right; }
+      .st-come { font-size: 9pt; line-height: 1.45; color: #44524C; margin-top: 3mm; }
+      .st-come strong { color: #1D2B26; }
     }
   </style>
 <!-- Cloudflare Web Analytics: statistiche di visita anonime, senza cookie -->
@@ -252,7 +279,7 @@
     <div class="intro" id="intro-regala" hidden>
       <div class="eyebrow">Un regalo per chi ti sta a cuore</div>
       <h1>Compila il buono regalo</h1>
-      <p>Scrivi il tuo nome, quello di chi lo riceve e due righe di dedica. Il buono si aggiorna qui sotto: poi lo mandi su WhatsApp o lo stampi.</p>
+      <p>Scrivi il tuo nome, quello di chi lo riceve e due righe di dedica. Il buono si aggiorna qui sotto: in fondo alla pagina lo mandi su WhatsApp oppure lo stampi. Sul buono il prezzo non compare.</p>
     </div>
 
     <!-- ── Vista di chi riceve: apre il buono ── -->
@@ -376,7 +403,6 @@
             </div>
           </div>
           <div class="des" id="b-des"></div>
-          <div class="valore"><span>Valore del buono</span><b id="b-val"></b></div>
         </div>
 
         <div class="b-sed">
@@ -401,6 +427,41 @@
       </div>
     </div>
 
+    <!-- il buono da stampare (si vede solo in stampa o nel PDF): senza prezzo -->
+    <div class="stampa" id="stampa" aria-hidden="true">
+      <div class="st-lato">
+        <div class="st-studio">Kinesiologia Studio<br>Modena</div>
+        <div>
+          <svg class="st-fiocco" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="20" width="36" height="22" rx="3"/><path d="M4 13h40v7H4z"/><path d="M24 13v29"/>
+            <path d="M24 13c-6 0-11-3-11-7 0-3 3-4 5-3 3 1 5 6 6 10z"/><path d="M24 13c6 0 11-3 11-7 0-3-3-4-5-3-3 1-5 6-6 10z"/>
+          </svg>
+          <div class="st-titolo">Buono <em>regalo</em></div>
+        </div>
+        <div class="st-dove">Dott. Davide Scuderi<br>Via Capilupi 21, Modena</div>
+      </div>
+      <div class="st-corpo">
+        <div>
+          <div class="st-occhiello">Un regalo per te</div>
+          <div class="st-tit" id="st-tit"></div>
+          <div class="st-sed" id="st-sed"></div>
+          <div class="st-des" id="st-des"></div>
+        </div>
+        <div class="st-nomi">
+          <div><div class="lbl">Per</div><div class="nome" id="st-a"></div></div>
+          <div><div class="lbl">Da parte di</div><div class="nome" id="st-da"></div></div>
+        </div>
+        <p class="st-msg" id="st-msg" hidden></p>
+        <div>
+          <div class="st-cod">
+            <div><span class="lbl">Codice</span><b id="st-k"></b></div>
+            <div><span class="lbl">Valido fino al</span><b id="st-fine"></b></div>
+          </div>
+          <p class="st-come"><strong>Per prenotare:</strong> chiama o scrivi su WhatsApp al 348&nbsp;151&nbsp;4382, oppure vai su calendly.com/infokinesiologia. Porta con te questo buono alla prima seduta.</p>
+        </div>
+      </div>
+    </div>
+
     <!-- azioni di Davide -->
     <div class="actions" id="az-studio">
       <a class="btn btn-accent" id="s-wa" href="#" target="_blank" rel="noopener">Invia il link su WhatsApp</a>
@@ -413,8 +474,8 @@
     <div class="actions" id="az-regala">
       <a class="btn btn-accent" id="c-wa" href="#" target="_blank" rel="noopener">Invia il buono su WhatsApp</a>
       <button class="btn btn-ghost" id="c-copia" type="button">Copia il link del buono</button>
-      <button class="btn btn-primary" type="button" onclick="window.print()">Stampa o salva in PDF</button>
-      <p class="hint">Il link apre il buono già compilato, con i nomi e la tua dedica. Lo puoi anche stampare e metterlo in una busta.</p>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Stampa il buono (o salvalo in PDF)</button>
+      <p class="hint">Il link apre il buono già compilato, con i nomi e la tua dedica. Se preferisci la carta, il pulsante qui sopra prepara il buono da stampare, pronto da mettere in una busta: il prezzo non compare.</p>
     </div>
     <div class="paga" id="paga" hidden>
       <h3 id="p-tit">Il pagamento</h3>
@@ -483,7 +544,7 @@
       function link(v) {
         var p = new URLSearchParams();
         p.set('v', v);
-        p.set('p', S.p); p.set('n', S.n); if (S.du) p.set('du', S.du); p.set('e', S.e); p.set('t', S.t);
+        p.set('p', S.p); p.set('n', S.n); if (S.du) p.set('du', S.du); if (v !== 'b') p.set('e', S.e); p.set('t', S.t);
         if (S.m !== 6) p.set('m', S.m);
         if (S.pay) p.set('pay', S.pay);
         if (S.da) p.set('da', S.da);
@@ -504,7 +565,6 @@
         $('b-tit').textContent = S.p || 'Il tuo percorso';
         $('b-sedute').textContent = sedute();
         $('b-des').textContent = S.t; $('b-des').hidden = !S.t;
-        $('b-val').textContent = prezzo();
         $('b-sotto').textContent = 'Buono regalo per ' + (S.n === 1 ? 'un trattamento' : 'un percorso di ' + S.n + ' trattamenti');
 
         var g = $('b-griglia'); g.innerHTML = '';
@@ -522,6 +582,15 @@
         var em = emissione(), sc = new Date(em.getFullYear(), em.getMonth() + S.m, em.getDate());
         $('b-fine').textContent = 'Buono emesso il ' + fmt(em) + ' \u00b7 le sedute vanno usate entro il ' + fmt(sc) +
           ' \u00b7 personale, non convertibile in denaro' + (S.pay || vista === 'studio' ? ', valido a pagamento avvenuto.' : ', valido una volta concordato il pagamento con lo studio.');
+        // il cartoncino da stampare: gli stessi dati, senza prezzo; i nomi vuoti restano righe da scrivere a mano
+        $('st-tit').textContent = S.p || 'Il tuo percorso';
+        $('st-sed').textContent = (S.n === 1 ? '1 trattamento' : S.n + ' trattamenti') + (S.du ? ' da ' + S.du : '') + ' in studio';
+        $('st-des').textContent = S.t; $('st-des').hidden = !S.t;
+        $('st-a').textContent = S.a; $('st-da').textContent = S.da;
+        $('st-msg').textContent = S.msg ? '\u201c' + S.msg + '\u201d' : ''; $('st-msg').hidden = !S.msg;
+        $('st-k').textContent = S.k || '\u2014';
+        $('st-fine').textContent = fmt(sc);
+
         document.title = (S.a ? 'Un regalo per ' + S.a : 'Buono regalo') + ' \u2014 Kinesiologia Studio';
       }
 
