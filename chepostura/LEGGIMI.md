@@ -122,3 +122,11 @@ Se l'area è già attiva su Supabase, rieseguire `supabase.sql` una volta: aggiu
 - Nessun backup automatico: usare **Scarica backup** dall'elenco pazienti (dati senza foto).
 
 Prima di aprire l'area ai pazienti: modulo di consenso aggiornato (area riservata, Supabase come fornitore) e DPA di Supabase firmato.
+
+## Aggiornamenti e cache del telefono
+
+I file .js sono richiamati con  nei quattro html: il browser
+del telefono tiene in memoria i file per 10 minuti, e senza quel numero dopo
+un aggiornamento poteva restare la versione vecchia (errori strani per un
+quarto d'ora). A ogni pubblicazione si aggiorna il numero, con:
+
