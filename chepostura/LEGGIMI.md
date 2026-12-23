@@ -125,8 +125,9 @@ Prima di aprire l'area ai pazienti: modulo di consenso aggiornato (area riservat
 
 ## Aggiornamenti e cache del telefono
 
-I file .js sono richiamati con  nei quattro html: il browser
+I file .js sono richiamati con `?v=AAAAMMGGhhmm` nei quattro html: il browser
 del telefono tiene in memoria i file per 10 minuti, e senza quel numero dopo
 un aggiornamento poteva restare la versione vecchia (errori strani per un
 quarto d'ora). A ogni pubblicazione si aggiorna il numero, con:
 
+    sed -i -E 's/\?v=[0-9]+/?v='$(date -u +%Y%m%d%H%M)'/g' chepostura/*.html
