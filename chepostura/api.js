@@ -119,9 +119,17 @@
       async createPatient(d) {
         const code = newCode();
         const row = { ...d, access_code_hash: await sha256(normCode(code)), code_created_at: new Date().toISOString() };
-        let patient;
-        try { patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); }
-        catch (e) { const miss = ['issues', 'referral', 'referral_who'].filter(c => c in row && new RegExp('\\b' + c + '\\b').test(e.message || '')); if (!miss.length) throw e; miss.forEach(c => delete row[c]); patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); }
+        // Se una colonna nuova (issues, referral…) manca ancora in Supabase, la scheda si crea lo stesso senza quel dato.
+        let patient; const dropped = [];
+        for (let i = 0; ; i++) {
+          try { patient = await pcheck(c => sb.from('patients').insert(row).select(c).single()); break; }
+          catch (e) {
+            const miss = ['issues', 'referral', 'referral_who'].filter(c => c in row && new RegExp('\\b' + c + '\\b').test(e.message || ''));
+            if (!miss.length || i >= 3) throw e;
+            miss.forEach(c => { delete row[c]; dropped.push(c); });
+          }
+        }
+        Api.droppedColumns = dropped;
         return { patient, code };
       },
       async updatePatient(id, d) { check(await sb.from('patients').update({ ...d, updated_at: new Date().toISOString() }).eq('id', id)); },
