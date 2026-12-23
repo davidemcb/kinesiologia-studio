@@ -667,7 +667,10 @@ function importForm(card) {
       if (!d.full_name) { er2.hidden = false; er2.textContent = 'Scrivi nome e cognome.'; return; }
       if (!$('#fok').checked || !d.consent_date) { er2.hidden = false; er2.textContent = 'Serve il consenso firmato, con la data.'; return; }
       try {
-        const t = today(), first = reason ? reason.trim().split(/\n+/)[0].replace(/\.$/, '').slice(0, 120) : '';
+        // Prima problematica dal questionario: dove fa male (lato, da quanto); se manca, il motivo scritto dalla persona.
+        const t = today(), where = answerOf(parsed, 'dove senti'), side = answerOf(parsed, 'da che lato'), since = answerOf(parsed, 'da quanto tempo');
+        const first = where ? `Dolore: ${where.toLowerCase()}${side && !/centro|entramb/i.test(side) ? ' a ' + side.toLowerCase() : side ? ' ' + side.toLowerCase() : ''}${since ? ' · da ' + since.toLowerCase() : ''}`.slice(0, 140)
+          : (reason ? reason.trim().split(/\n+/)[0].replace(/\.$/, '').slice(0, 120) : '');
         const issues = first ? [{ text: first, status: 'aperta', since: t, updated: t, note: '', source: 'questionario' }] : [];
         const { patient, code } = await Api.createPatient({ ...d, notes: $('#qNotes').value, phase: 0, phase_since: today(), profile: null, issues });
         showCode(card, patient, code);
@@ -679,7 +682,8 @@ function importForm(card) {
 function showCode(card, p, code) {
   const site = location.href.split('#')[0];
   card.hidden = false;
-  card.innerHTML = `<h2>Codice di accesso per ${esc(p.full_name)}</h2>
+  const dropped = (Api.droppedColumns || []); Api.droppedColumns = [];
+  card.innerHTML = `${dropped.length ? `<p class="msg err">Scheda creata, ma in Supabase mancano ancora le colonne ${dropped.map(c => `"${c}"`).join(', ')}: ${dropped.includes('issues') ? 'problematiche' : 'come ci ha conosciuto'} non è stato salvato. Esegui il codice in supabase.sql (sezione "${dropped.includes('issues') ? 'issues' : 'referral'}") e poi segnalo dalla scheda.</p>` : ''}<h2>Codice di accesso per ${esc(p.full_name)}</h2>
     <div class="codebox">${esc(code)}</div>
     <p class="hint">Dallo al cliente insieme a queste istruzioni. Vale 60 giorni e si usa una volta sola. Il codice non resta salvato in chiaro: se si perde, se ne crea uno nuovo.</p>
     <p style="margin:0">1. Vai su <b>${esc(site)}</b><br>2. Premi "Crea il tuo accesso" e scegli email e password.<br>3. Inserisci il codice <b>${esc(code)}</b>.</p>
