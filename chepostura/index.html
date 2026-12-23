@@ -669,7 +669,7 @@ function importForm(card) {
       try {
         // Prima problematica dal questionario: dove fa male (lato, da quanto); se manca, il motivo scritto dalla persona.
         const t = today(), where = answerOf(parsed, 'dove senti'), side = answerOf(parsed, 'da che lato'), since = answerOf(parsed, 'da quanto tempo');
-        const first = where ? `Dolore: ${where.toLowerCase()}${side && !/centro|entramb/i.test(side) ? ' a ' + side.toLowerCase() : side ? ' ' + side.toLowerCase() : ''}${since ? ' · da ' + since.toLowerCase() : ''}`.slice(0, 140)
+        const first = where ? `Dolore: ${where.toLowerCase()}${/destro/i.test(side) ? ' a destra' : /sinistro/i.test(side) ? ' a sinistra' : /entramb/i.test(side) ? ' da entrambi i lati' : /centro/i.test(side) ? ' al centro' : ''}${since ? ' · da ' + since.toLowerCase() : ''}`.slice(0, 140)
           : (reason ? reason.trim().split(/\n+/)[0].replace(/\.$/, '').slice(0, 120) : '');
         const issues = first ? [{ text: first, status: 'aperta', since: t, updated: t, note: '', source: 'questionario' }] : [];
         const { patient, code } = await Api.createPatient({ ...d, notes: $('#qNotes').value, phase: 0, phase_since: today(), profile: null, issues });
